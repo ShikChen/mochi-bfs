@@ -53,7 +53,7 @@ $$
 | 最新下界怎麼來的？ | [兩支各提早兩步](studies/summit/README.md)，逐層拼接，再由[獨立驗證器](studies/summit/verify.py)核對每次合併。 |
 | 如何限制任何盤面的得分？ | [全域上界](studies/loft/README.md)把高分視窗從 4×4 逐層拼到 7×7，用相鄰窗共用的資訊限制得分。[歷史比較表](studies/overnight/README.md)整理每一步的改善。 |
 | Thue–Morse 序列為何出現？ | [五種符號與精確級數](studies/signal/README.md)用它辨別時間差。這個證明沒有要求最佳盤面本身呈現這個序列。 |
-| 現在研究到哪裡？ | [固定斜框的 144 種加枝](studies/sprout/README.md)在額外讓三格時最多換到六個新位置，再讓一格就可以拿八個。[互動圖](studies/sprout/sprout.html)可對照左右互換的差別。 |
+| 現在研究到哪裡？ | [固定斜框最多 131 顆](studies/harbor/README.md)，恰有 96 種滿分末層。[互動圖](studies/harbor/harbor.html)可試拼 144 種加枝，看哪 20 種可以靠繞路多一顆。 |
 
 ## 動手試試
 
@@ -69,12 +69,12 @@ python3 tools/check.py
 
 ## 一起研究
 
-[待解問題](OPEN_PROBLEMS.md)分成兩組。喜歡小盤搜尋，可以試著在固定斜框裡找到第九個新位置的最低代價，或把第 38 回合推到 132 顆。想直接縮小漸近密度的範圍，可以挑戰 20.28% 的下界，或改進現有的全域上界。
+[待解問題](OPEN_PROBLEMS.md)分成兩組。喜歡小盤搜尋，可以試著找出新位置數何時能達到上限，或放開第 21 回合的兩個指定位置，挑戰 132 顆。想直接縮小漸近密度的範圍，可以挑戰 20.28% 的下界，或改進現有的全域上界。
 
-第一次參加，可以先驗[這張有八個新位置的盤面](studies/sprout/eight.txt)。改幾格再跑一次，看看總顆數和新位置數是否一起增加。
+第一次參加，可以先驗[這張有九個新位置的盤面](studies/harbor/nine.txt)。改幾格再跑一次，看看總顆數和新位置數是否一起增加。
 
 ```bash
-python3 -B tools/frame.py studies/sprout/eight.txt
+python3 -B tools/frame.py studies/harbor/nine.txt
 ```
 
 [共同研究指南](CONTRIBUTING.md)說明如何提交盤面、證明、排除結果或驗證錯誤。討論時用「086 plume」這樣的編號與目錄名，就能找到同一篇研究。

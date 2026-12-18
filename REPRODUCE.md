@@ -18,7 +18,7 @@ python3 tools/check.py
 
 ## 檢查自己畫的斜框
 
-針對[問題 Q1a、Q2](OPEN_PROBLEMS.md)，可直接檢查一張盤面。把指令末尾的路徑換成你自己的檔案即可。
+針對[問題 Q1b 與原 Q2](OPEN_PROBLEMS.md)，可直接檢查一張盤面。把指令末尾的路徑換成你自己的檔案即可。
 
 ```bash
 python3 -B tools/frame.py studies/plume/six0.txt
@@ -39,6 +39,7 @@ python3 -B tools/frame.py studies/plume/six0.txt
 | [全域上界](studies/loft/README.md) | `(cd studies/loft && python3 -B verify.py)` | 重新解壓、編譯並枚舉，結果為 `588413/2560000`。 |
 | [固定斜框](studies/plume/README.md) | `(cd studies/plume && bash replay.sh)` | `all 2 271357114` 和 `Only optimal first probe [(29, -1)]`。 |
 | [固定斜框的加枝上限](studies/sprout/README.md) | `python3 -B studies/sprout/verify.py` | 實盤 2,160 組，720 個上界全部吻合，依序得到 4、4、5、6、8。 |
+| [放開第 23 回合和外邊](studies/harbor/README.md) | `python3 -B studies/harbor/verify.py` | 144 組上下界相符，20 組繞路可多拿一顆，總數最多 131。加 `--examples` 可只驗盤面和分區。 |
 | [歷史上界的變化](studies/overnight/README.md) | `(cd studies/overnight && python3 -B interval.py)` | 讀入 14 份整數報告。這張歷史表使用當時的 pivot 下界。 |
 
 ### 下界怎麼驗？
@@ -54,6 +55,10 @@ $$
 ### 上界怎麼驗？
 
 [verify.py](studies/loft/verify.py) 會解開兩張整數表，比對實盤、座標與枚舉三份報告。它沿用 [055](studies/stone/README.md) 的 1,847,613,186 種距離標記，重新計算邊長 5、6、7 的費用和上限。只想核對數值時，可讀[完整報告](studies/loft/upper-report.txt)最後三個 `upper`。每多拼一次，分母乘四。最後得到 $29420650000/128000000000=588413/2560000$，即 22.9848828125%。
+
+### 斜框的 131 顆怎麼驗？
+
+[089 的輕量驗證](studies/harbor/verify.py) 加上 `--examples` 只需要 Python 標準函式庫。省略此參數就會編譯三支 C++17 程式，從空表重建[全部上界](studies/harbor/checks.txt)。每個掃描程序的兩張主表合計約 1.52 GiB。在 Apple Silicon 上以 `--jobs 2` 同時跑兩批下段，實測約 50 分鐘，實際耗時依機器及其他負載而異。
 
 ### 兩億多種末層怎麼驗？
 

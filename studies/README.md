@@ -13,7 +13,7 @@
 | Thue–Morse 序列能幫忙算出多少位？ | [022 邊界誤差](rate/README.md) → [025 精確級數](signal/README.md) → [027 指定精度](precision/README.md) → [028 反例](nested/README.md) |
 | 同樣 79 顆，早兩步有什麼用？ | [037 接線與時間差](atlas/README.md) → [041 合併樹](pivot/README.md) → [076 下界構造](summit/README.md) → [077 已排除的小改法](north/README.md) |
 | 怎麼限制所有盤面？ | [007 相鄰視窗](flow/README.md) → [045 最後兩步](routes/README.md) → [055 整數驗證](stone/README.md) → [057 歷次上界](overnight/README.md) |
-| 第 38 回合還能多一顆嗎？ | [078 原先的 96 種末層](latch/README.md) → [083 舊位置聯集](cove/README.md) → [084 必要條件](shoal/README.md) → [086 新位置的代價](plume/README.md) |
+| 第 38 回合還能多一顆嗎？ | [078 原先的 96 種末層](latch/README.md) → [083 舊位置聯集](cove/README.md) → [084 必要條件](shoal/README.md) → [086 新位置的代價](plume/README.md) → [089 放開外邊](harbor/README.md) |
 
 ## 讀到一半怎麼跳？
 

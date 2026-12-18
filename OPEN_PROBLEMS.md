@@ -2,36 +2,36 @@
 
 [研究首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [參與研究](CONTRIBUTING.md) · [現有討論](https://github.com/aacpschool/mochi-bfs/issues)
 
-截至 2026-12-18，Q1 與原 Q4 已解，下面列出後續問題。討論時請附問題編號、盤面條件與能重現結果的檔案。反例或排除一個分支也很有用。
+截至 2026-12-18，[087](studies/sprout/README.md) 解答 Q1，[088](studies/loft/README.md) 解答 Q4，[089](studies/harbor/README.md) 解答 Q1a 與 Q2。下面列出後續問題。討論時請附問題編號、盤面條件與能重現結果的檔案。反例或排除一個分支也很有用。
 
 | 問題 | 適合的方向 | 可以先做的一步 |
 |---|---|---|
-| Q1a 拿到第九個新位置至少要讓幾格？ | 小盤搜尋 | 改一張有八個新位置的盤面，跑一次 BFS。 |
-| Q2 這個斜框能拿 132 顆嗎？ | 前緣 DP、排除證明 | 先處理剛好使用 13 個新位置的兩種邊界。 |
+| Q1b 什麼時候能讓 $e$ 格換到 $e+4$ 個新位置？ | 小盤搜尋、前緣 DP | 在七種加枝中任選一種，試著找十個新位置。 |
+| Q2a 放開第 21 回合的兩個指定位置，能拿 132 顆嗎？ | 前緣 DP、排除證明 | 保留左邊，移掉右邊的 $(14,6)$。 |
 | Q3 漸近下界能到 20.28% 嗎？ | 構造、同步與拼接 | 找同分卻能提早接回上一層的模組。 |
 | Q4a 全域上界能低於 22.98% 嗎？ | 組合證明、整數驗證 | 改進缺角估計，或排除無法往外延伸的高分圖案。 |
 
-## Q1a　拿到第九個新位置至少要讓幾格？
+## Q1b　哪些 $e$ 可以讓 $M=e+4$？
 
 **固定斜框。** 請沿用 [086 plume](studies/plume/README.md)「研究範圍」的所有條件。第 38 回合是距離 37 的末層。把 [078 latch](studies/latch/README.md) 的 96 種末層取聯集，得到 143 個舊位置。末層落在聯集外的格數記為 $M$，總顆數記為 $F$。固定第 21 回合的加枝方式後，相對於能保留的最多舊位置，額外少了幾格就記為 $e$。
 
-**原問題 Q1 與原 Q4 已解。** [087 sprout](studies/sprout/README.md)證明多讓三格換不到第七個新位置。再讓一格可直接拿到八個，因此第九個至少要讓五格。
+[087 sprout](studies/sprout/README.md) 證明多讓三格換不到第七個新位置。再讓一格可直接拿到八個。[089 harbor](studies/harbor/README.md) 找到讓五格拿九個的盤面，並證明所有 $e$ 都滿足 $M\le e+4$。
 
-| $e$ | 0 | 1 | 2 | 3 | 4 |
-|---|---:|---:|---:|---:|---:|
-| $M$ 的最大值 | [4](studies/shoal/README.md) | [4](studies/kite/README.md) | [5](studies/plume/README.md) | [6](studies/sprout/six.txt) | [8](studies/sprout/eight.txt) |
+| $e$ | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| $M$ 的最大值 | [4](studies/shoal/README.md) | [4](studies/kite/README.md) | [5](studies/plume/README.md) | [6](studies/sprout/six.txt) | [8](studies/sprout/eight.txt) | [9](studies/harbor/nine.txt) |
 
 ```bash
-python3 -B tools/frame.py studies/sprout/eight.txt
+python3 -B tools/frame.py studies/harbor/nine.txt
 ```
 
-應得到 `F = 127`、`old = 119`、`M = 8`、`e = 4`。可以先在[互動圖](studies/sprout/sprout.html)試拼實盤，再修改下載的文字檔。若要證明做不到，記得把可能借道下段中線的盤面也算進去。
+應得到 `F = 127`、`old = 118`、`M = 9`、`e = 5`。按 [089 的編號](studies/harbor/README.md)，等號只可能出現在左 3 或 7 配右 3、7 或 11，以及左 11 配右 7 這七種加枝。逐組求出哪些 $M$ 能達到該組最高分，就能知道等號何時成立。
 
-## Q2　這個斜框能拿 132 顆嗎？
+## Q2a　放開第 21 回合的兩個指定位置，能拿 132 顆嗎？
 
-**與 Q1 相同的斜框，放開 $e$，改看總數。** [084 shoal 第二節](studies/shoal/README.md)證明，達到 132 顆至少得用 13 個新位置。增加 $M$ 時可能同時失去舊位置，因此仍得另算 $F$。
+**原問題 Q2 已解。** 在與 Q1 相同的斜框裡，即使任意放棄舊位置，[089](studies/harbor/README.md) 已證明最多 131 顆。達到 131 顆的末層恰有原來的 96 種。
 
-先試 $F=132$、$M=13$ 的情形。此時只有一側往下加一格，底邊缺兩格。依該文定義，左右兩區的損失數只能是 $(13,7)$ 或 $(3,17)$。可以交一張符合條件的盤面，或給出能重跑的排除證明。即使兩種都排除，仍要處理 $M\ge14$。
+現在保留原有的入口、早到九格和 $`L_{18}=\{(16,-4),(14,4)\}`$，讓 $L_{20}$ 自由。第 38 回合能否吃到 132 顆？可以先移掉 $(14,6)$，只保留 $(16,-6)$。若能排除這一類，還要檢查只留右邊或兩邊都移掉的情形。這個問題放寬了舊條件，驗盤時請一併修改 [tools/frame.py](tools/frame.py) 對 $L_{20}$ 的要求。
 
 ## Q3　漸近下界能到 20.28% 嗎？
 

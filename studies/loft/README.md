@@ -3,7 +3,7 @@
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
 <!-- study-nav -->
-**088 · loft**　[← 087 sprout](../sprout/README.md) · [研究年表](../00-timeline/README.md#s088)
+**088 · loft**　[← 087 sprout](../sprout/README.md) · [研究年表](../00-timeline/README.md#s088) · [089 harbor →](../harbor/README.md)
 
 建議先讀 [055 stone](../stone/README.md)、[052 inlet](../inlet/README.md)
 <!-- /study-nav -->
