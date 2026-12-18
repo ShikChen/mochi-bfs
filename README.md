@@ -2,7 +2,9 @@
 
 *A single-source BFS layer in a rectangular grid with obstacles. Constructions, bounds, interactive examples and reproducible certificates.*
 
-[研究年表](studies/00-timeline/README.md) · [主題索引](INDEX.md) · [待解問題](OPEN_PROBLEMS.md) · [參與研究](CONTRIBUTING.md) · [重跑驗證](REPRODUCE.md) · [離線互動圖集](index.html)
+[原始題目](PROBLEM.md) · [研究年表](studies/00-timeline/README.md) · [主題索引](INDEX.md) · [待解問題](OPEN_PROBLEMS.md) · [參與研究](CONTRIBUTING.md) · [重跑驗證](REPRODUCE.md) · [離線互動圖集](index.html)
+
+這份研究源自 **AA 競程 2026 TOI 特訓營 Day 1 E 題[《糰子大家族》](PROBLEM.md)**。原賽中，只要盤面符合規定，且有一回合吃掉的糰子數達到總格數的 10%，就能拿滿分。
 
 給你一張長方形方格紙，可以挖掉任意格子，再從一個起點出發。每一步只能往上下左右移動。能不能讓全圖超過五分之一的格子，在**同一步第一次被走到**？
 
@@ -23,7 +25,7 @@ S##          123
 #..          3..
 ```
 
-三回合分別有 1、3、5 顆，峰值 $T=5$，整張圖的面積是 15，比例為 $1/3$。小圖的邊界很有利，把紙換成任意大的長方形還能維持多高的比例？
+三回合分別有 1、3、5 顆，峰值 $T=5$，整張圖的面積是 15，比例為 $1/3$。這張示意圖小於原賽的面積下限，實際提交會得 0 分。小圖的邊界很有利，把紙換成任意大的長方形還能維持多高的比例？
 
 用 $L_d$ 表示從起點出發最短距離是 $d$ 的格子。第 $d+1$ 回合恰好吃到 $L_d$。對每個給定的 $H,W$，任選起點及障礙，定義
 
@@ -85,4 +87,6 @@ python3 -B tools/frame.py studies/plume/six0.txt
 
 ## 來源與範圍
 
-這個問題源自 TOI 初選模擬賽的輸出題《糰子大家族》。早期比較基準為 [ShikChen 分享的 144/988 構造](https://gist.github.com/ShikChen/fed89b77524e7a606cda99fdecfc7b15)。本倉庫以繁體中文整理人與 AI 共同探索的結果、證明、公開用程式與驗證資料。早期文章保留當時的數值和猜想，現況以本頁連結的最新證明為準。
+[AA 競程 2026 TOI 特訓營 Day 1 E 題《糰子大家族》](PROBLEM.md)要求選手輸出一張初始盤面。原始題面依賽時內容重新排版，保留逐回合範例與計分公式。本研究沿用遊戲規則，移除面積限制與分數上限，直接探討單一回合的最高比例。
+
+早期比較基準為 [ShikChen 分享的 144/988 構造](https://gist.github.com/ShikChen/fed89b77524e7a606cda99fdecfc7b15)。本倉庫以繁體中文整理人與 AI 共同探索的結果、證明、公開用程式與驗證資料。早期文章保留當時的數值和猜想，現況以本頁連結的最新證明為準。
