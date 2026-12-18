@@ -18,7 +18,7 @@ python3 tools/check.py
 
 ## 檢查自己畫的斜框
 
-針對[問題 Q1c、原 Q2 與 Q2a](OPEN_PROBLEMS.md)，可直接檢查一張盤面。把指令末尾的路徑換成你自己的檔案即可。
+針對[問題 Q1d 與 Q2b](OPEN_PROBLEMS.md)，可直接檢查一張盤面。把指令末尾的路徑換成你自己的檔案即可。
 
 ```bash
 python3 -B tools/frame.py studies/plume/six0.txt
@@ -56,6 +56,7 @@ python3 -B tools/frame.py --free-l18 studies/lantern/early.txt
 | [放開第 23 回合和外邊](studies/harbor/README.md) | `python3 -B studies/harbor/verify.py` | 144 組上下界相符，20 組繞路可多拿一顆，總數最多 131。加 `--examples` 可只驗盤面和分區。 |
 | [新位置上限的所有等號](studies/wharf/README.md) | `python3 -B studies/wharf/verify.py` | 逐組核對七組加枝的 85 種配對，得到 `All seven sets match exactly.`。加 `--examples` 可快驗 90 張實盤和分區。 |
 | [第 21 回合自由](studies/lantern/README.md) | `python3 -B studies/lantern/verify.py` | 575 種排法都有實盤，四個上限是 131、130、130、129。加 `--examples` 可只驗盤面、可達範圍和分區。 |
+| [69 個新位置的兩條路](studies/ford/README.md) | `python3 -B studies/ford/verify.py` | 對上 132 種讓格數和 25 張反向實盤。加 `--examples` 可快驗幾何、實盤與儲存的上界。 |
 | [歷史上界的變化](studies/overnight/README.md) | `(cd studies/overnight && python3 -B interval.py)` | 讀入 14 份整數報告。這張歷史表使用當時的 pivot 下界。 |
 
 ### 下界怎麼驗？
@@ -83,6 +84,8 @@ $$
 [092 的驗證器](studies/wharf/verify.py) 另記錄同一最高分下所有新位置數。每個掃描程序兩張主表合計約 2.02 GiB，另請留 2 GiB 暫存空間。加 `--jobs 2` 在同一台機器實測約 40 分鐘。
 
 [093 的驗證器](studies/lantern/verify.py) 把九種時間放在同一張分數表。上段主表合計約 3.1 GiB，下段每批約 1.6 GiB，另需分數表和約 1 GiB 暫存空間。下段可加 `--jobs 2` 同時跑兩批。
+
+[094 的驗證器](studies/ford/verify.py) 在每份邊界保存一整條新舊位置取捨曲線，單批主表最多約 4.03 GiB，另需曲線表與暫存檔。重算要數小時，記憶體足夠時可加 `--jobs 2` 同時跑兩批下段。
 
 ### 兩億多種末層怎麼驗？
 

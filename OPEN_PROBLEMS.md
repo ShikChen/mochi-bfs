@@ -2,32 +2,26 @@
 
 [研究首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [參與研究](CONTRIBUTING.md) · [現有討論](https://github.com/aacpschool/mochi-bfs/issues)
 
-截至 2026-12-18，[087](studies/sprout/README.md) 解答 Q1，[088](studies/loft/README.md) 解答 Q4，[089](studies/harbor/README.md) 解答 Q1a 與 Q2，[090](studies/nook/README.md) 解答 Q4a，[092](studies/wharf/README.md) 解答 Q1b，[093](studies/lantern/README.md) 解答 Q2a。下面列出後續問題。討論時請附問題編號、盤面條件與能重現結果的檔案。反例或排除一個分支也很有用。
+截至 2026-12-18，[087](studies/sprout/README.md) 解答 Q1，[088](studies/loft/README.md) 解答 Q4，[089](studies/harbor/README.md) 解答 Q1a 與 Q2，[090](studies/nook/README.md) 解答 Q4a，[092](studies/wharf/README.md) 解答 Q1b，[093](studies/lantern/README.md) 解答 Q2a，[094](studies/ford/README.md) 解答 Q1c。下面列出後續問題。討論時請附問題編號、盤面條件與能重現結果的檔案。反例或排除一個分支也很有用。
 
 | 問題 | 適合的方向 | 可以先做的一步 |
 |---|---|---|
-| Q1c 多讓 38 格以後，最多能換到幾個新位置？ | 小盤搜尋、前緣 DP | 從 40 個新位置的實盤出發，挑戰第 41 個。 |
+| Q1d 留住 69 個新位置，能吃到 95 顆嗎？ | 小盤搜尋、前緣 DP | 左右各加一個角，試著留下 26 個舊位置。 |
 | Q2b 再放開第 19 回合，能拿 132 顆嗎？ | 前緣 DP、排除證明 | 保留兩個原位，在第 19 回合多加一格。 |
 | Q3 漸近下界能到 20.28% 嗎？ | 構造、同步與拼接 | 找同分卻能提早接回上一層的模組。 |
 | Q4b 全域上界能低於 22.97% 嗎？ | 組合證明、整數驗證 | 找出邊長 6 的高分窗裡，哪些無法向外延伸。 |
 
-## Q1c　多讓 38 格以後，最多能換到幾個新位置？
+## Q1d　留住 69 個新位置，能吃到 95 顆嗎？
 
-**固定斜框。** 請沿用 [086 plume](studies/plume/README.md)「研究範圍」的所有條件。第 38 回合是距離 37 的末層。把 [078 latch](studies/latch/README.md) 的 96 種末層取聯集，得到 143 個舊位置。末層落在聯集外的格數記為 $M$，總顆數記為 $F$。固定第 21 回合的加枝方式後，相對於能保留的最多舊位置，額外少了幾格就記為 $e$。
+**固定斜框。** 沿用 [086 plume](studies/plume/README.md) 的條件。把 [078](studies/latch/README.md) 的 96 種滿分末層取聯集，得到 143 個舊位置。第 38 回合落在聯集內、外的格數分別記為 $O,M$，總顆數是 $F=O+M$。第 21 回合的加枝會擋住 $d$ 個舊位置。除了這筆代價以外，多讓的格數是 $e=131-d-O$。
 
-[087 sprout](studies/sprout/README.md) 證明多讓三格換不到第七個新位置。再讓一格可直接拿到八個。[089 harbor](studies/harbor/README.md) 找到讓五格拿九個的盤面，並證明所有 $e$ 都滿足 $M\le e+4$。
-
-**Q1b 已解。** [092 wharf](studies/wharf/README.md) 列出七組加枝的所有等號。恰在 $e=0$ 或 $4\le e\le31$ 時能達到 $M=e+4$。再犧牲一顆後，已找到 36 到 40 個新位置的盤面。
-
-| $e$ | 0 | 1 | 2 | 3 | 4 至 31 | 32 | 33 至 37 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| $M$ 的最大值 | [4](studies/shoal/README.md) | [4](studies/kite/README.md) | [5](studies/plume/README.md) | [6](studies/sprout/six.txt) | $e+4$ | 35 | $e+3$ |
+**Q1c 已解。** [094 ford](studies/ford/README.md) 給出[每個 $e$ 的最大 $M$](studies/ford/ford.html)。第 41 個新位置需要 $e=39$，最多的 69 個恰在 $101\le e\le127$ 能達到。要有 69 個，左右都得加枝，所以 $d\ge4$，最多還能保留 26 個舊位置。
 
 ```bash
-python3 -B tools/frame.py studies/wharf/forty.txt
+python3 -B tools/frame.py studies/ford/high.txt
 ```
 
-應得到 `F = 124`、`old = 84`、`M = 40`、`e = 37`。刪去一個舊的末層格就能在 $e=38$ 保留 40 個新位置，上界是 41。能否達到 41？更一般地，可以試著求出後面整段的最佳值。
+這張圖有 69 新、25 舊，$d=5$。想多保留一個舊位置，必須 $e=101,d=4$，左右各加一個角，新位置分成左 32、右 37。能做到嗎？更一般地，給定新位置數 $M$，舊位置數 $O$ 最大能有多少？[092](studies/wharf/README.md) 的取等清單可以處理其中一部分。
 
 ## Q2b　再放開第 19 回合，能拿 132 顆嗎？
 
