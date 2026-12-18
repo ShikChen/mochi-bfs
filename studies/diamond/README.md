@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md) · [離線互動圖](explore.html)
 
+<!-- study-nav -->
+**035 · diamond**　[← 034 rise](../rise/README.md) · [研究年表](../00-timeline/README.md#s035) · [036 fold →](../fold/README.md)
+
+建議先讀 [034 rise](../rise/README.md)、[012 limit](../limit/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 [本篇所有檔案](./) · [前次的七步限制](../rise/README.md) · [全域上界](../tilt/README.md) · [極限存在的證明](../limit/README.md)

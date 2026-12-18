@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**004 · graft**　[← 003 bounds](../bounds/README.md) · [研究年表](../00-timeline/README.md#s004) · [005 joints →](../joints/README.md)
+
+建議先讀 [003 bounds](../bounds/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 把原賽面積限制拿掉，令 $R$ 為自由選擇長寬和盤面時，最大單回合人數除以面積的上極限。這次的進展在下界，右端沿用[上次的證明](../bounds/README.md)。

@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**015 · neighbors**　[← 014 marked](../marked/README.md) · [研究年表](../00-timeline/README.md#s015) · [016 radii →](../radii/README.md)
+
+建議先讀 [014 marked](../marked/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 [三頁圖解](mochi-neighbors.pdf) · [本篇所有檔案](./) · [前篇的視窗方法](../marked/README.md) · [角落起點與極限](../limit/README.md) · [長寬定理](../crossings/README.md) · [八圖拼接](../joints/README.md)

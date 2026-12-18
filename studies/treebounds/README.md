@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**019 · treebounds**　[← 018 squaretree](../squaretree/README.md) · [研究年表](../00-timeline/README.md#s019) · [020 witness →](../witness/README.md)
+
+建議先讀 [018 squaretree](../squaretree/README.md)、[016 radii](../radii/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 [本篇所有檔案](./) · [路徑樹的幾何定理](../squaretree/README.md) · [前篇的局部證明](../radii/README.md) · [極限的定義](../limit/README.md)

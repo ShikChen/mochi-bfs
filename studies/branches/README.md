@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md) · [離線互動圖](explore.html)
 
+<!-- study-nav -->
+**032 · branches**　[← 031 late](../late/README.md) · [研究年表](../00-timeline/README.md#s032) · [033 tilt →](../tilt/README.md)
+
+建議先讀 [031 late](../late/README.md)、[018 squaretree](../squaretree/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 [本篇所有檔案](./) · [前篇的單條長路](../late/README.md) · [原問題的極限](../limit/README.md) · [下界構造](../sixsteps/README.md)

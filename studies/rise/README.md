@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md) · [離線互動圖](explore.html)
 
+<!-- study-nav -->
+**034 · rise**　[← 033 tilt](../tilt/README.md) · [研究年表](../00-timeline/README.md#s034) · [035 diamond →](../diamond/README.md)
+
+建議先讀 [024 sixsteps](../sixsteps/README.md)、[033 tilt](../tilt/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 [本篇所有檔案](./) · [上次的全域上界](../tilt/README.md) · [前一版下界](../sixsteps/README.md) · [八種底圖的拼接方式](../joints/README.md)

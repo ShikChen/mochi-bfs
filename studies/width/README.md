@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md) · [離線互動圖](explore.html)
 
+<!-- study-nav -->
+**010 · width**　[← 009 strips](../strips/README.md) · [研究年表](../00-timeline/README.md#s010) · [011 ancestors →](../ancestors/README.md)
+
+建議先讀 [009 strips](../strips/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 拿掉比賽的面積限制，允許任意障礙和一個起點。把短邊記成 $H$，長邊記成 $W$。令 $M(H,W)$ 為所有盤面中最大的單回合人數，$`\rho=M/(HW)`$。本文以 $W\to\infty$ 為準，所有 $\ln$ 都是自然對數。

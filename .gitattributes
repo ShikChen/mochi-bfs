@@ -11,3 +11,4 @@
 *.hex -text
 *.csv -text
 *.json -text
+*.tsv text eol=lf

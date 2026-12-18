@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**011 · ancestors**　[← 010 width](../width/README.md) · [研究年表](../00-timeline/README.md#s011) · [012 limit →](../limit/README.md)
+
+建議先讀 [008 overlap](../overlap/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 拿掉原賽的面積限制。令 $M(H,W)$ 是 $H\times W$ 盤面上最大的單回合人數，允許任意障礙和一個起點。這次同時收緊了兩端。

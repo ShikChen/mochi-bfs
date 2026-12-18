@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**005 · joints**　[← 004 graft](../graft/README.md) · [研究年表](../00-timeline/README.md#s005) · [006 windows →](../windows/README.md)
+
+建議先讀 [004 graft](../graft/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 移除原賽面積限制，令 $R$ 為長寬可自由選擇、面積趨於無限時，最佳單回合人數占比的上極限。本次改進下界，右端沿用[先前的上界證明](../bounds/README.md)。

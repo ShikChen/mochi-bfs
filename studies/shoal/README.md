@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**084 · shoal**　[← 083 cove](../cove/README.md) · [研究年表](../00-timeline/README.md#s084) · [085 kite →](../kite/README.md)
+
+建議先讀 [083 cove](../cove/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 [六個新位置互動圖（HTML）](shoal.html) · [本篇所有檔案](./) · [驗證紀錄](checks.txt)

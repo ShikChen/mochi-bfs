@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**014 · marked**　[← 013 crossings](../crossings/README.md) · [研究年表](../00-timeline/README.md#s014) · [015 neighbors →](../neighbors/README.md)
+
+建議先讀 [011 ancestors](../ancestors/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 [三頁圖解](mochi-marked.pdf) · [本篇所有檔案](./) · [前次的長寬定理](../crossings/README.md) · [角落起點與極限](../limit/README.md)

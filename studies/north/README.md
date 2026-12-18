@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**077 · north**　[← 076 summit](../summit/README.md) · [研究年表](../00-timeline/README.md#s077) · [078 latch →](../latch/README.md)
+
+建議先讀 [076 summit](../summit/README.md)、[042 fiftyfour](../fiftyfour/README.md)
+<!-- /study-nav -->
+
 [九張互動盤面（HTML）](layers.html) · [本篇所有檔案](./) · [驗證紀錄](checks.txt)
 
 **接縫的答案**　[131 顆的最佳排法為什麼分成兩群？](../latch/README.md) 指定前段條件下，所有最佳圖都必須留空七個中線格。文中列出 96 種計分位置，附四組可自由切換的互動圖。

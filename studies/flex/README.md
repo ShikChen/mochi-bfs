@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**038 · flex**　[← 037 atlas](../atlas/README.md) · [研究年表](../00-timeline/README.md#s038) · [039 ceiling →](../ceiling/README.md)
+
+建議先讀 [037 atlas](../atlas/README.md)
+<!-- /study-nav -->
+
 [本篇所有檔案](./) · [answer.cpp](answer.cpp) · [離線互動圖](explore.html)
 
 **從右上角唯一的 S 出發，第 13,896 回合有 6,376,492 顆糰子。** 這張正方形邊長 5,645，符合原題的 $10^6\le HW\le32\times10^6$。只用整數就能判定它嚴格超過五分之一。

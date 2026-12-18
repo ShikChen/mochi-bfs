@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**057 · overnight**　[← 056 switches](../switches/README.md) · [研究年表](../00-timeline/README.md#s057) · [058 tricolor →](../tricolor/README.md)
+
+建議先讀 [055 stone](../stone/README.md)、[041 pivot](../pivot/README.md)
+<!-- /study-nav -->
+
 [最新上界與驗證包](../stone/README.md) · [當時的下界](../pivot/README.md) · [更新的下界](../summit/README.md) · [極限與角落起點](../limit/README.md)
 
 **12 月 17 日更新**　[同樣 79 顆，快兩回合有什麼用？](../summit/README.md) 新構造已把漸近下界推至 **20.278922534816666…%**，附可改格子的互動圖與兩個挑戰。下文保留當時的研究數據。

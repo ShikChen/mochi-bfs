@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**076 · summit**　[← 075 strands](../strands/README.md) · [研究年表](../00-timeline/README.md#s076) · [077 north →](../north/README.md)
+
+建議先讀 [041 pivot](../pivot/README.md)、[037 atlas](../atlas/README.md)
+<!-- /study-nav -->
+
 [互動圖與兩個挑戰（HTML）](compare.html) · [本篇所有檔案](./) · [驗證紀錄](checks.txt)
 
 **小挑戰已解**　[第 72 顆只能放在哪裡？](../north/README.md) 已證明指定條件下 A 最多 63 顆、B 留白最多 71 顆。早期的 53 顆圖在第 20 回合也無法再多一顆。新文附互動盤面與上界驗證包，下文保留當時的研究進度。

@@ -1,0 +1,52 @@
+# 可以接手的研究問題
+
+[研究首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [參與研究](CONTRIBUTING.md) · [現有討論](https://github.com/aacpschool/mochi-bfs/issues)
+
+截至 2026-12-18，以下四題在本倉庫仍待解。討論時請附問題編號、盤面條件與能重現結果的檔案。反例或排除一個分支也很有用。
+
+| 問題 | 適合的方向 | 可以先做的一步 |
+|---|---|---|
+| Q1 多讓三格，換得到第七個新位置嗎？ | 小盤搜尋 | 改一張 126 顆的盤面，跑一次 BFS。 |
+| Q2 這個斜框能拿 132 顆嗎？ | 前緣 DP、排除證明 | 先處理剛好使用 13 個新位置的兩種邊界。 |
+| Q3 漸近下界能到 20.28% 嗎？ | 構造、同步與拼接 | 找同分卻能提早接回上一層的模組。 |
+| Q4 全域上界能再降嗎？ | 組合證明、整數驗證 | 檢查三個位置的衝突能否排除現有上界裡的高分局部圖。 |
+
+## Q1　多讓三格，換得到第七個新位置嗎？
+
+**固定斜框。** 請沿用 [086 plume](studies/plume/README.md)「研究範圍」的所有條件。第 38 回合是距離 37 的末層。把 [078 latch](studies/latch/README.md) 的 96 種末層取聯集，得到 143 個舊位置。末層落在聯集外的格數記為 $M$，總顆數記為 $F$。固定第 21 回合的加枝方式後，相對於能保留的最多舊位置，額外少了幾格就記為 $e$。
+
+| $e$ | 0 | 1 | 2 | 3 |
+|---|---:|---:|---:|---:|
+| $M$ 的最大值 | [4](studies/shoal/README.md) | [4](studies/kite/README.md) | [5](studies/plume/README.md) | 至少 6 |
+
+直接在倉庫根目錄試一張已知盤面，只需 Python 標準函式庫。
+
+```bash
+python3 -B tools/frame.py studies/plume/six0.txt
+```
+
+應得到 `F = 126`、`old = 120`、`M = 6`、`e = 3`。試著改動[左側](studies/plume/six0.txt)或[右側](studies/plume/six1.txt)的例子，保留 $e=3$。**找到一張 $M\ge7$ 的盤面就能回答「可以」。** 要回答「不行」，須涵蓋所有允許的加枝與末層。單張盤面的[檢查工具](tools/frame.py)只驗證可行性和得分。
+
+## Q2　這個斜框能拿 132 顆嗎？
+
+**與 Q1 相同的斜框，放開 $e$，改看總數。** [084 shoal 第二節](studies/shoal/README.md)證明，達到 132 顆至少得用 13 個新位置。增加 $M$ 時可能同時失去舊位置，所以 Q1 即使成功，仍得另算 $F$。
+
+先試 $F=132$、$M=13$ 的情形。此時只有一側往下加一格，底邊缺兩格。依該文定義，左右兩區的損失數只能是 $(13,7)$ 或 $(3,17)$。可以交一張符合條件的盤面，或給出能重跑的排除證明。即使兩種都排除，仍要處理 $M\ge14$。
+
+## Q3　漸近下界能到 20.28% 嗎？
+
+**任意大盤面。** [076 summit](studies/summit/README.md)證到 20.278922534816666% 以上，離目標還差約 0.00107747 個百分點。先跑[下界驗證器](studies/summit/verify.py)，比較同樣 79 顆的兩種抵達時間，再嘗試修改接線或模組的外框。
+
+請給出可無限延伸的構造、起點、同步方式、接線面積和完整分母。比較時用精確分數 $507/2500$。一張高分有限圖可以作為搜尋線索。[038 flex](studies/flex/README.md)另處理原賽尺寸。
+
+## Q4　全域上界能低於 22.998953825% 嗎？
+
+**所有單一起點的四鄰盤面。** [055 stone](studies/stone/README.md)目前得到 $919958153/4000000000$。先讀[整數報告](studies/stone/upper-report.txt)最後的三類上限，找出最大的那一類。只縮小其中一項時，記得檢查其他兩項是否仍決定上界。
+
+一個可試的方向是從 [056 switches](studies/switches/README.md) 和 [058 tricolor](studies/tricolor/README.md) 的三點衝突出發，找出能加入 [045 routes](studies/routes/README.md) 的必要條件。請證明條件對所有合法盤面都成立，並交付可重跑的整數檢查或完整推導。局部反例本身還不能推出全域改善。
+
+## 有些舊文的問題已有後續
+
+- [041 pivot](studies/pivot/README.md) 的第 54 顆與 [076 summit](studies/summit/README.md) 的兩個小挑戰，請先看 [077 north](studies/north/README.md) 排除的範圍。
+- [066 still](studies/still/README.md) 與 [071 parity](studies/parity/README.md) 分別處理固定前段後重畫末十步、晚一回合的限制。若更動前段，請列出放寬了哪些條件。
+- [057 overnight](studies/overnight/README.md) 的比較表保留當時的下界。最新兩界與差距見[研究首頁](README.md)。

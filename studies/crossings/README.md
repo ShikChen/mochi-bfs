@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md) · [離線互動圖](explore.html)
 
+<!-- study-nav -->
+**013 · crossings**　[← 012 limit](../limit/README.md) · [研究年表](../00-timeline/README.md#s013) · [014 marked →](../marked/README.md)
+
+建議先讀 [010 width](../width/README.md)、[012 limit](../limit/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 [上一篇](../limit/README.md)證明，把唯一的起點固定在正方形左上角，漸近最佳密度仍然等於不限長寬的 $`R_*`$。這次補上反方向。**就算允許任選起點，短邊也必須比長邊的對數長得更快，才能達到 $`R_*`$。**

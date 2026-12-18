@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**012 · limit**　[← 011 ancestors](../ancestors/README.md) · [研究年表](../00-timeline/README.md#s012) · [013 crossings →](../crossings/README.md)
+
+建議先讀 [010 width](../width/README.md)、[011 ancestors](../ancestors/README.md)
+<!-- /study-nav -->
+
 > 本文保留當時的數值。最新上下界請見[研究首頁](../../README.md)。
 
 假如可以讓很多條路從盤面四邊進來，還能分別指定每條路何時出發，最多能多出多少顆糰子？

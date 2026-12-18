@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**027 · precision**　[← 026 clocks](../clocks/README.md) · [研究年表](../00-timeline/README.md#s027) · [028 nested →](../nested/README.md)
+
+建議先讀 [025 signal](../signal/README.md)、[022 rate](../rate/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 [本篇所有檔案](./) · [精確級數](../signal/README.md) · [邊界放寬定理](../limit/README.md) · [有限尺寸的誤差](../rate/README.md)

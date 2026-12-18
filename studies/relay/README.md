@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**030 · relay**　[← 029 link](../link/README.md) · [研究年表](../00-timeline/README.md#s030) · [031 late →](../late/README.md)
+
+建議先讀 [029 link](../link/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 [本篇所有檔案](./) · [前篇的循環變差與移交規則](../link/README.md) · [指定回合定理](../precision/README.md) · [極限的定義](../limit/README.md)

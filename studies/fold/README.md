@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md) · [離線互動圖](explore.html)
 
+<!-- study-nav -->
+**036 · fold**　[← 035 diamond](../diamond/README.md) · [研究年表](../00-timeline/README.md#s036) · [037 atlas →](../atlas/README.md)
+
+建議先讀 [035 diamond](../diamond/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 [本篇所有檔案](./) · [斜向模組與正方形鋪法](../diamond/README.md) · [全域上界](../tilt/README.md) · [極限存在的證明](../limit/README.md)

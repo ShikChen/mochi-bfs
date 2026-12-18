@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**064 · hinge**　[← 063 core](../core/README.md) · [研究年表](../00-timeline/README.md#s064) · [065 crossing →](../crossing/README.md)
+
+建議先讀 [063 core](../core/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 [本篇所有檔案](./) · [整數分數表](prices.txt) · [驗證紀錄](checks.txt)

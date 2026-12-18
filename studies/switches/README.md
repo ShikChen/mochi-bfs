@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**056 · switches**　[← 055 stone](../stone/README.md) · [研究年表](../00-timeline/README.md#s056) · [057 overnight →](../overnight/README.md)
+
+建議先讀 [045 routes](../routes/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 [本篇所有檔案](./) · [實測報告與三張盤面](checks.txt)

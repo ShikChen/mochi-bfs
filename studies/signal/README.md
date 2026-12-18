@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**025 · signal**　[← 024 sixsteps](../sixsteps/README.md) · [研究年表](../00-timeline/README.md#s025) · [026 clocks →](../clocks/README.md)
+
+建議先讀 [012 limit](../limit/README.md)、[022 rate](../rate/README.md)
+<!-- /study-nav -->
+
 > 本文保留當時的數值。最新上下界請見[研究首頁](../../README.md)。
 
 [本篇所有檔案](./) · [接線引理](../rate/README.md) · [七步上界的整數驗證](../seams/README.md) · [末六步的精確最佳化](../sixsteps/README.md)

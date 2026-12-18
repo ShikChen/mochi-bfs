@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**083 · cove**　[← 082 bay](../bay/README.md) · [研究年表](../00-timeline/README.md#s083) · [084 shoal →](../shoal/README.md)
+
+建議先讀 [082 bay](../bay/README.md)、[078 latch](../latch/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 [四區與加枝互動圖（HTML）](cove.html) · [本篇所有檔案](./) · [驗證紀錄](checks.txt)

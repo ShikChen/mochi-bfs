@@ -2,11 +2,13 @@
 
 *A single-source BFS layer in a rectangular grid with obstacles. Constructions, bounds, interactive examples and reproducible certificates.*
 
-[全部研究](INDEX.md) · [重跑驗證](REPRODUCE.md) · [離線互動圖集](index.html) · [原賽尺寸的構造](studies/flex/README.md)
+[研究年表](studies/00-timeline/README.md) · [主題索引](INDEX.md) · [待解問題](OPEN_PROBLEMS.md) · [參與研究](CONTRIBUTING.md) · [重跑驗證](REPRODUCE.md) · [離線互動圖集](index.html)
 
 給你一張長方形方格紙，可以挖掉任意格子，再從一個起點出發。每一步只能往上下左右移動。能不能讓全圖超過五分之一的格子，在**同一步第一次被走到**？
 
 **可以。** 甚至可以從角落出發。現在還不知道能逼近的最高比例是多少。
+
+想看我們怎麼從六分之一走到五分之一，可以沿著[研究年表](studies/00-timeline/README.md)讀 [002](studies/sixth/README.md) → [034](studies/rise/README.md) → [035](studies/diamond/README.md)。也可以按興趣[選一條閱讀路線](studies/README.md)。
 
 ## 一分鐘看懂題目
 
@@ -53,7 +55,7 @@ $$
 
 ## 動手試試
 
-複製倉庫後，用瀏覽器開啟根目錄的 **index.html** 就能離線選擇 34 份互動圖。在 GitHub 上點 HTML 連結會看到原始碼。也可以直接[下載整份 ZIP](https://github.com/aacpschool/mochi-bfs/archive/refs/heads/main.zip)，解壓後開啟。
+複製倉庫後，用瀏覽器開啟根目錄的 **index.html** 就能用研究編號、篇名或目錄名搜尋離線互動圖。在 GitHub 上點 HTML 連結會看到原始碼。也可以直接[下載整份 ZIP](https://github.com/aacpschool/mochi-bfs/archive/refs/heads/main.zip)，解壓後開啟。
 
 ```bash
 git clone https://github.com/aacpschool/mochi-bfs.git
@@ -62,6 +64,18 @@ python3 tools/check.py
 ```
 
 快速檢查會實際跑範例和百萬格盤面的 BFS，並核對兩端的有理數、檔案指紋及站內連結。若要重算證明，請見[重現指南](REPRODUCE.md)。
+
+## 一起研究
+
+[四個待解問題](OPEN_PROBLEMS.md)分成兩組。喜歡小盤搜尋，可以試著在固定斜框裡找到第七個新位置，或把第 38 回合推到 132 顆。想直接縮小漸近密度的範圍，可以挑戰 20.28% 的下界，或改進現有的全域上界。
+
+第一次參加，可以先驗[這張有六個新位置的盤面](studies/plume/six0.txt)。改幾格再跑一次，看看總顆數和新位置數是否一起增加。
+
+```bash
+python3 -B tools/frame.py studies/plume/six0.txt
+```
+
+[共同研究指南](CONTRIBUTING.md)說明如何提交盤面、證明、排除結果或驗證錯誤。討論時用「086 plume」這樣的編號與目錄名，就能找到同一篇研究。
 
 ## 從哪一篇讀起
 

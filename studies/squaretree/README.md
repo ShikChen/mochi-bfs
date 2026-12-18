@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**018 · squaretree**　[← 017 passing](../passing/README.md) · [研究年表](../00-timeline/README.md#s018) · [019 treebounds →](../treebounds/README.md)
+
+建議先讀 [011 ancestors](../ancestors/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 這裡證明一個不限半徑的新上界。它限制的是整棵路徑樹需要多少格，不必枚舉盤面，也不必解線性規劃。證明的核心是第三節的兩個正方形不等式。

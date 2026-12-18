@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**020 · witness**　[← 019 treebounds](../treebounds/README.md) · [研究年表](../00-timeline/README.md#s020) · [021 vacant →](../vacant/README.md)
+
+建議先讀 [019 treebounds](../treebounds/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 [本篇所有檔案](./) · [重疊位置的轉移](../treebounds/README.md) · [路徑樹定理](../squaretree/README.md) · [正方形與角落起點](../limit/README.md)

@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**085 · kite**　[← 084 shoal](../shoal/README.md) · [研究年表](../00-timeline/README.md#s085) · [086 plume →](../plume/README.md)
+
+建議先讀 [084 shoal](../shoal/README.md)
+<!-- /study-nav -->
+
 [八組交換實例與末層查詢圖（HTML）](kite.html) · [本篇所有檔案](./) · [驗證紀錄](checks.txt)
 
 **第五顆和第六顆**　[多讓兩格的 271,357,114 種末層](../plume/README.md)。固定斜框內，拿五個新位置至少要多讓兩格，拿六個至少要多讓三格。另有 21,372 種末層必須借道中線，只看底邊三格就能辨認。

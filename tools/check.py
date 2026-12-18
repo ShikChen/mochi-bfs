@@ -3,10 +3,15 @@ from collections import deque
 from decimal import Decimal, localcontext
 from fractions import Fraction
 import csv
-import hashlib
 from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
+
+if __package__:
+    from . import catalog, frame
+else:
+    import catalog
+    import frame
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "studies"
@@ -55,6 +60,15 @@ def boards():
     print(f"BFS verified  5/15 and {t}/{h*w} at round {n}")
 
 
+def frames():
+    for name, expected in [("base", (131, 131, 0, 0)), ("six0", (126, 120, 6, 3)),
+                           ("six1", (126, 120, 6, 3))]:
+        rows = (DATA / "plume" / (name + ".txt")).read_text().splitlines()
+        scores = frame.score(rows)
+        require(tuple(scores[k] for k in ("F", "old", "M", "e")) == expected, name)
+    print("Fixed-frame examples verified  base, six0, six1")
+
+
 def interval():
     log = (DATA / "summit/checks.txt").read_text()
     lo = Fraction(1875540489953098994293643422263, 9248718647319666452716314411088)
@@ -81,13 +95,14 @@ def check_percent_escapes(path, text):
 
 
 def links():
-    docs = list(ROOT.glob("*.md")) + list(DATA.glob("*/README.md"))
+    studies = catalog.check()
+    docs = list(ROOT.glob("*.md")) + list(DATA.rglob("*.md")) + list((ROOT / ".github").rglob("*.md"))
     index = (ROOT / "INDEX.md").read_text()
     gallery = (ROOT / "index.html").read_text()
-    pages = {p.relative_to(ROOT).as_posix() for p in DATA.glob("*/README.md")}
+    pages = {f"studies/{slug}/README.md" for slug in studies}
     html = {p.relative_to(ROOT).as_posix() for p in DATA.glob("*/*.html")}
-    require(len(pages) == 86 and all("]("+p+")" in index for p in pages), "study index")
-    require(len(html) == 34 and set(re.findall(r'href="([^"]+)"', gallery)) == html, "gallery")
+    require(all("]("+p+")" in index for p in pages), "study index")
+    require(set(re.findall(r'href="([^"]+)"', gallery)) == html, "gallery")
     count = 0
     for path in docs:
         text = path.read_text()
@@ -110,20 +125,23 @@ def links():
 
 def digests():
     lines = (ROOT / "SHA256SUMS").read_text().splitlines()
+    names = set()
     for line in lines:
         digest, name = line.split("  ", 1)
+        require(name not in names, f"duplicate checksum for {name}")
+        names.add(name)
         path = (ROOT / name).resolve()
         require(path.is_relative_to(ROOT), name)
-        h = hashlib.sha256()
-        with path.open("rb") as f:
-            for block in iter(lambda: f.read(1024 * 1024), b""):
-                h.update(block)
-        require(h.hexdigest() == digest, name)
+        require(catalog.digest(path) == digest, name)
+    for pattern in ("README.md", "*/README.md", "00-timeline/catalog.tsv", "*/*.html", "*/*.pdf"):
+        for path in DATA.glob(pattern):
+            require(path.relative_to(ROOT).as_posix() in names, f"missing checksum for {path}")
     print(f"SHA-256 verified  {len(lines)} files")
 
 
 if __name__ == "__main__":
     boards()
+    frames()
     interval()
     links()
     digests()

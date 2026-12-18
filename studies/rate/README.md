@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
+<!-- study-nav -->
+**022 · rate**　[← 021 vacant](../vacant/README.md) · [研究年表](../00-timeline/README.md#s022) · [023 seams →](../seams/README.md)
+
+建議先讀 [012 limit](../limit/README.md)、[020 witness](../witness/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 **新進展**　[最佳密度的精確級數與可達構造](../signal/README.md) · [最後六步的最佳化與新下界](../sixsteps/README.md)

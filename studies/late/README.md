@@ -2,6 +2,12 @@
 
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md) · [離線互動圖](explore.html)
 
+<!-- study-nav -->
+**031 · late**　[← 030 relay](../relay/README.md) · [研究年表](../00-timeline/README.md#s031) · [032 branches →](../branches/README.md)
+
+建議先讀 [030 relay](../relay/README.md)、[027 precision](../precision/README.md)
+<!-- /study-nav -->
+
 > 本文保留該階段的數值與猜想。最新上下界與已解問題請見[研究首頁](../../README.md)。
 
 [本篇所有檔案](./) · [前篇的跨層移交](../relay/README.md) · [指定回合的線性尺度](../precision/README.md) · [極限的定義](../limit/README.md)
