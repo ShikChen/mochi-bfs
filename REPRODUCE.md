@@ -18,7 +18,7 @@ python3 tools/check.py
 
 ## 檢查自己畫的斜框
 
-針對[問題 Q1b 與原 Q2](OPEN_PROBLEMS.md)，可直接檢查一張盤面。把指令末尾的路徑換成你自己的檔案即可。
+針對[問題 Q1c 與原 Q2](OPEN_PROBLEMS.md)，可直接檢查一張盤面。把指令末尾的路徑換成你自己的檔案即可。
 
 ```bash
 python3 -B tools/frame.py studies/plume/six0.txt
@@ -42,6 +42,7 @@ python3 -B tools/frame.py studies/plume/six0.txt
 | [固定斜框](studies/plume/README.md) | `(cd studies/plume && bash replay.sh)` | `all 2 271357114` 和 `Only optimal first probe [(29, -1)]`。 |
 | [固定斜框的加枝上限](studies/sprout/README.md) | `python3 -B studies/sprout/verify.py` | 實盤 2,160 組，720 個上界全部吻合，依序得到 4、4、5、6、8。 |
 | [放開第 23 回合和外邊](studies/harbor/README.md) | `python3 -B studies/harbor/verify.py` | 144 組上下界相符，20 組繞路可多拿一顆，總數最多 131。加 `--examples` 可只驗盤面和分區。 |
+| [新位置上限的所有等號](studies/wharf/README.md) | `python3 -B studies/wharf/verify.py` | 逐組核對七組加枝的 85 種配對，得到 `All seven sets match exactly.`。加 `--examples` 可快驗 90 張實盤和分區。 |
 | [歷史上界的變化](studies/overnight/README.md) | `(cd studies/overnight && python3 -B interval.py)` | 讀入 14 份整數報告。這張歷史表使用當時的 pivot 下界。 |
 
 ### 下界怎麼驗？
@@ -65,6 +66,8 @@ $$
 ### 斜框的 131 顆怎麼驗？
 
 [089 的輕量驗證](studies/harbor/verify.py) 加上 `--examples` 只需要 Python 標準函式庫。省略此參數就會編譯三支 C++17 程式，從空表重建[全部上界](studies/harbor/checks.txt)。每個掃描程序的兩張主表合計約 1.52 GiB。在 Apple Silicon 上以 `--jobs 2` 同時跑兩批下段，實測約 50 分鐘，實際耗時依機器及其他負載而異。
+
+[092 的驗證器](studies/wharf/verify.py) 另記錄同一最高分下所有新位置數。每個掃描程序兩張主表合計約 2.02 GiB，另請留 2 GiB 暫存空間。加 `--jobs 2` 在同一台機器實測約 40 分鐘。
 
 ### 兩億多種末層怎麼驗？
 

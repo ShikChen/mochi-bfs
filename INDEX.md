@@ -2,7 +2,7 @@
 
 [首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [待解問題](OPEN_PROBLEMS.md) · [重現方式](REPRODUCE.md) · [離線互動圖集](index.html)
 
-共 89 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
+共 90 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
 
 ## 01 極限、長寬與指定回合
 
@@ -126,6 +126,7 @@
 | [086](studies/00-timeline/README.md#s086) | [第五顆和第六顆在哪裡？](studies/plume/README.md) | [plume](studies/plume/) | [互動圖](studies/plume/plume.html) |
 | [087](studies/00-timeline/README.md#s087) | [第七個新位置，還差多少？](studies/sprout/README.md) | [sprout](studies/sprout/) | [互動圖](studies/sprout/sprout.html) |
 | [089](studies/00-timeline/README.md#s089) | [放開整圈外邊，多一顆還得走同一條路嗎？](studies/harbor/README.md) | [harbor](studies/harbor/) | [互動圖](studies/harbor/harbor.html) |
+| [092](studies/00-timeline/README.md#s092) | [多讓 31 格，換到 35 個新位置](studies/wharf/README.md) | [wharf](studies/wharf/) | [互動圖](studies/wharf/wharf.html) |
 
 ## 08 研究紀錄
 

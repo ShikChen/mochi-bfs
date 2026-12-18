@@ -2,30 +2,32 @@
 
 [研究首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [參與研究](CONTRIBUTING.md) · [現有討論](https://github.com/aacpschool/mochi-bfs/issues)
 
-截至 2026-12-18，[087](studies/sprout/README.md) 解答 Q1，[088](studies/loft/README.md) 解答 Q4，[089](studies/harbor/README.md) 解答 Q1a 與 Q2，[090](studies/nook/README.md) 解答 Q4a。下面列出後續問題。討論時請附問題編號、盤面條件與能重現結果的檔案。反例或排除一個分支也很有用。
+截至 2026-12-18，[087](studies/sprout/README.md) 解答 Q1，[088](studies/loft/README.md) 解答 Q4，[089](studies/harbor/README.md) 解答 Q1a 與 Q2，[090](studies/nook/README.md) 解答 Q4a，[092](studies/wharf/README.md) 解答 Q1b。下面列出後續問題。討論時請附問題編號、盤面條件與能重現結果的檔案。反例或排除一個分支也很有用。
 
 | 問題 | 適合的方向 | 可以先做的一步 |
 |---|---|---|
-| Q1b 什麼時候能讓 $e$ 格換到 $e+4$ 個新位置？ | 小盤搜尋、前緣 DP | 在七種加枝中任選一種，試著找十個新位置。 |
+| Q1c 多讓 38 格以後，最多能換到幾個新位置？ | 小盤搜尋、前緣 DP | 從 40 個新位置的實盤出發，挑戰第 41 個。 |
 | Q2a 放開第 21 回合的兩個指定位置，能拿 132 顆嗎？ | 前緣 DP、排除證明 | 保留左邊，移掉右邊的 $(14,6)$。 |
 | Q3 漸近下界能到 20.28% 嗎？ | 構造、同步與拼接 | 找同分卻能提早接回上一層的模組。 |
 | Q4b 全域上界能低於 22.97% 嗎？ | 組合證明、整數驗證 | 找出邊長 6 的高分窗裡，哪些無法向外延伸。 |
 
-## Q1b　哪些 $e$ 可以讓 $M=e+4$？
+## Q1c　多讓 38 格以後，最多能換到幾個新位置？
 
 **固定斜框。** 請沿用 [086 plume](studies/plume/README.md)「研究範圍」的所有條件。第 38 回合是距離 37 的末層。把 [078 latch](studies/latch/README.md) 的 96 種末層取聯集，得到 143 個舊位置。末層落在聯集外的格數記為 $M$，總顆數記為 $F$。固定第 21 回合的加枝方式後，相對於能保留的最多舊位置，額外少了幾格就記為 $e$。
 
 [087 sprout](studies/sprout/README.md) 證明多讓三格換不到第七個新位置。再讓一格可直接拿到八個。[089 harbor](studies/harbor/README.md) 找到讓五格拿九個的盤面，並證明所有 $e$ 都滿足 $M\le e+4$。
 
-| $e$ | 0 | 1 | 2 | 3 | 4 | 5 |
-|---|---:|---:|---:|---:|---:|---:|
-| $M$ 的最大值 | [4](studies/shoal/README.md) | [4](studies/kite/README.md) | [5](studies/plume/README.md) | [6](studies/sprout/six.txt) | [8](studies/sprout/eight.txt) | [9](studies/harbor/nine.txt) |
+**Q1b 已解。** [092 wharf](studies/wharf/README.md) 列出七組加枝的所有等號。恰在 $e=0$ 或 $4\le e\le31$ 時能達到 $M=e+4$。再犧牲一顆後，已找到 36 到 40 個新位置的盤面。
+
+| $e$ | 0 | 1 | 2 | 3 | 4 至 31 | 32 | 33 至 37 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| $M$ 的最大值 | [4](studies/shoal/README.md) | [4](studies/kite/README.md) | [5](studies/plume/README.md) | [6](studies/sprout/six.txt) | $e+4$ | 35 | $e+3$ |
 
 ```bash
-python3 -B tools/frame.py studies/harbor/nine.txt
+python3 -B tools/frame.py studies/wharf/forty.txt
 ```
 
-應得到 `F = 127`、`old = 118`、`M = 9`、`e = 5`。按 [089 的編號](studies/harbor/README.md)，等號只可能出現在左 3 或 7 配右 3、7 或 11，以及左 11 配右 7 這七種加枝。逐組求出哪些 $M$ 能達到該組最高分，就能知道等號何時成立。
+應得到 `F = 124`、`old = 84`、`M = 40`、`e = 37`。刪去一個舊的末層格就能在 $e=38$ 保留 40 個新位置，上界是 41。能否達到 41？更一般地，可以試著求出後面整段的最佳值。
 
 ## Q2a　放開第 21 回合的兩個指定位置，能拿 132 顆嗎？
 
