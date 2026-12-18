@@ -36,7 +36,7 @@ python3 -B tools/frame.py studies/plume/six0.txt
 |---|---|---|
 | [原賽大盤](studies/flex/README.md) | `(cd studies/flex && bash run.sh)` | 兩張盤面都超過 20%，佇列與位元模擬一致。 |
 | [漸近下界](studies/summit/README.md) | `(cd studies/summit && python3 -B verify.py)` | 兩種第 96 層構造得到相同分數，最後顯示 `All independent checks passed.` |
-| [全域上界](studies/stone/README.md) | `(cd studies/stone && python3 -B verify.py)` | 重新解壓、編譯並枚舉，結果為 `919958153/4000000000`。 |
+| [全域上界](studies/loft/README.md) | `(cd studies/loft && python3 -B verify.py)` | 重新解壓、編譯並枚舉，結果為 `588413/2560000`。 |
 | [固定斜框](studies/plume/README.md) | `(cd studies/plume && bash replay.sh)` | `all 2 271357114` 和 `Only optimal first probe [(29, -1)]`。 |
 | [固定斜框的加枝上限](studies/sprout/README.md) | `python3 -B studies/sprout/verify.py` | 實盤 2,160 組，720 個上界全部吻合，依序得到 4、4、5、6、8。 |
 | [歷史上界的變化](studies/overnight/README.md) | `(cd studies/overnight && python3 -B interval.py)` | 讀入 14 份整數報告。這張歷史表使用當時的 pivot 下界。 |
@@ -53,7 +53,7 @@ $$
 
 ### 上界怎麼驗？
 
-[verify.py](studies/stone/verify.py) 會從兩個 .xz 檔還原整數表。這是耗時最長的核心檢查，包含 1,847,613,186 種距離標記。只想核對最後換算時，可讀[完整報告](studies/stone/upper-report.txt)末段。取三個整數上限的最大值 1,839,916,306，直接除以 8,000,000,000 即得 22.998953825%。原報告最後一行另採先進位的舊格式，較精確的數值見[換算結果](studies/stone/exact-report.txt)。
+[verify.py](studies/loft/verify.py) 會解開兩張整數表，比對實盤、座標與枚舉三份報告。它沿用 [055](studies/stone/README.md) 的 1,847,613,186 種距離標記，重新計算邊長 5、6、7 的費用和上限。只想核對數值時，可讀[完整報告](studies/loft/upper-report.txt)最後三個 `upper`。每多拼一次，分母乘四。最後得到 $29420650000/128000000000=588413/2560000$，即 22.9848828125%。
 
 ### 兩億多種末層怎麼驗？
 

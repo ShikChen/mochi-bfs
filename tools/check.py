@@ -86,7 +86,26 @@ def interval():
     hi = Fraction(max(vals), 8 * 10**9)
     record = (DATA / "stone/exact-report.txt").read_text().strip()
     require(record == f"upper {hi}" and hi == Fraction(919958153, 4000000000), "upper report")
-    require(Fraction(1, 5) < lo < hi < Fraction(23, 100), "interval")
+    previous = hi
+    report = (DATA / "loft/upper-report.txt").read_text()
+    widths = re.findall(r"^width (\d+) bias (\d+) cap (\d+)$", report, re.M)
+    limits = re.findall(r"^missing (\d+) excluded (\d+) listed (\d+) high (\d+)$", report, re.M)
+    bounds = re.findall(r"^upper (\d+)/(\d+)$", report, re.M)
+    require(len(widths) == len(limits) == len(bounds) == 3, "three overlaps")
+    offset, denominator = 405000000, 2 * 10**9
+    excess = int(re.search(r"small cap \d+ reached (\d+)", report)[1]) - offset
+    for n, (step, scores, result) in enumerate(zip(widths, limits, bounds), 5):
+        width, bias, cap = map(int, step)
+        missing, excluded, listed, positive = map(int, scores)
+        require(width == n and cap > 0 and 3 * excess <= missing <= bias, "missing corner")
+        require(excluded <= bias and (positive > 0) == (listed > bias), "overlap threshold")
+        offset, denominator = 4 * offset + bias, 4 * denominator
+        excess = max(0, listed - bias)
+        require(tuple(map(int, result)) == (offset + excess, denominator), "overlap bound")
+    hi = Fraction(offset + excess, denominator)
+    record = (DATA / "loft/exact-report.txt").read_text().strip()
+    require(record == f"upper {hi}" and hi == Fraction(588413, 2560000), "loft report")
+    require(Fraction(1, 5) < lo < hi < previous < Fraction(23, 100), "interval")
     with localcontext() as ctx:
         ctx.prec = 30
         for k, x in [("lower", lo), ("upper", hi)]:
