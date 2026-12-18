@@ -2,12 +2,12 @@
 
 [研究首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [參與研究](CONTRIBUTING.md) · [現有討論](https://github.com/aacpschool/mochi-bfs/issues)
 
-截至 2026-12-18，[087](studies/sprout/README.md) 解答 Q1，[088](studies/loft/README.md) 解答 Q4，[089](studies/harbor/README.md) 解答 Q1a 與 Q2，[090](studies/nook/README.md) 解答 Q4a，[092](studies/wharf/README.md) 解答 Q1b。下面列出後續問題。討論時請附問題編號、盤面條件與能重現結果的檔案。反例或排除一個分支也很有用。
+截至 2026-12-18，[087](studies/sprout/README.md) 解答 Q1，[088](studies/loft/README.md) 解答 Q4，[089](studies/harbor/README.md) 解答 Q1a 與 Q2，[090](studies/nook/README.md) 解答 Q4a，[092](studies/wharf/README.md) 解答 Q1b，[093](studies/lantern/README.md) 解答 Q2a。下面列出後續問題。討論時請附問題編號、盤面條件與能重現結果的檔案。反例或排除一個分支也很有用。
 
 | 問題 | 適合的方向 | 可以先做的一步 |
 |---|---|---|
 | Q1c 多讓 38 格以後，最多能換到幾個新位置？ | 小盤搜尋、前緣 DP | 從 40 個新位置的實盤出發，挑戰第 41 個。 |
-| Q2a 放開第 21 回合的兩個指定位置，能拿 132 顆嗎？ | 前緣 DP、排除證明 | 保留左邊，移掉右邊的 $(14,6)$。 |
+| Q2b 再放開第 19 回合，能拿 132 顆嗎？ | 前緣 DP、排除證明 | 保留兩個原位，在第 19 回合多加一格。 |
 | Q3 漸近下界能到 20.28% 嗎？ | 構造、同步與拼接 | 找同分卻能提早接回上一層的模組。 |
 | Q4b 全域上界能低於 22.97% 嗎？ | 組合證明、整數驗證 | 找出邊長 6 的高分窗裡，哪些無法向外延伸。 |
 
@@ -29,11 +29,17 @@ python3 -B tools/frame.py studies/wharf/forty.txt
 
 應得到 `F = 124`、`old = 84`、`M = 40`、`e = 37`。刪去一個舊的末層格就能在 $e=38$ 保留 40 個新位置，上界是 41。能否達到 41？更一般地，可以試著求出後面整段的最佳值。
 
-## Q2a　放開第 21 回合的兩個指定位置，能拿 132 顆嗎？
+## Q2b　再放開第 19 回合，能拿 132 顆嗎？
 
-**原問題 Q2 已解。** 在與 Q1 相同的斜框裡，即使任意放棄舊位置，[089](studies/harbor/README.md) 已證明最多 131 顆。達到 131 顆的末層恰有原來的 96 種。
+**Q2 與 Q2a 已解。** [089](studies/harbor/README.md) 證明固定原先兩個第 21 回合的位置時最多 131 顆。[093](studies/lantern/README.md) 再放開第 21 回合。每缺一個指定位置，最高分就少一顆。滿分末層仍恰有 96 種。
 
-現在保留原有的入口、早到九格和 $`L_{18}=\{(16,-4),(14,4)\}`$，讓 $L_{20}$ 自由。第 38 回合能否吃到 132 顆？可以先移掉 $(14,6)$，只保留 $(16,-6)$。若能排除這一類，還要檢查只留右邊或兩邊都移掉的情形。這個問題放寬了舊條件，驗盤時請一併修改 [tools/frame.py](tools/frame.py) 對 $L_{20}$ 的要求。
+現在保留斜框、入口與早到九格，要求它們仍在距離 18 之前抵達。讓 $L_{18}$ 和 $L_{20}$ 都自由。第 38 回合能否吃到 132 顆？可以先從[九種達標排法](studies/lantern/lantern.html)出發，要求第 19 回合吃到 $(16,-4),(14,4)$ 和一個額外位置。
+
+```bash
+python3 -B tools/frame.py --free-l18 studies/lantern/early.txt
+```
+
+這張[130 顆實盤](studies/lantern/early.txt)的第 19 回合多吃了 $(12,4)$。只要從 093 左側原位、右側上移的範例多開一格即可。其他格子的最短距離完全不變。
 
 ## Q3　漸近下界能到 20.28% 嗎？
 

@@ -53,7 +53,7 @@ $$
 | 最新下界怎麼來的？ | [重排分岔](studies/crest/README.md)，第 97 層多 4 顆。一路到第 352 層，這套拼法有 [557 次刷新紀錄](studies/crest/crest.html)，都能[獨立驗算](studies/crest/verify.py)。 |
 | 如何限制任何盤面的得分？ | [全域上界](studies/nook/README.md)把高分視窗從 4×4 逐層拼到 7×7，利用相鄰兩窗重建缺角。[互動小圖](studies/nook/nook.html)可以試算。[歷史比較表](studies/overnight/README.md)整理每一步的改善。 |
 | Thue–Morse 序列為何出現？ | [五種符號與精確級數](studies/signal/README.md)用它辨別時間差。這個證明沒有要求最佳盤面本身呈現這個序列。 |
-| 現在研究到哪裡？ | [固定斜框最多 131 顆](studies/harbor/README.md)，恰有 96 種滿分末層。[七組加枝的完整清單](studies/wharf/README.md)解答何時能讓 $e$ 格換到 $e+4$ 個新位置。 |
+| 現在研究到哪裡？ | [放開第 21 回合仍最多 131 顆](studies/lantern/README.md)，恰有 96 種滿分末層。[七組加枝的完整清單](studies/wharf/README.md)解答何時能讓 $e$ 格換到 $e+4$ 個新位置。 |
 
 ## 動手試試
 
@@ -69,7 +69,7 @@ python3 tools/check.py
 
 ## 一起研究
 
-[待解問題](OPEN_PROBLEMS.md)分成兩組。喜歡小盤搜尋，可以從[40 個新位置](studies/wharf/wharf.html)挑戰第 41 個，或放開第 21 回合的兩個指定位置，挑戰 132 顆。想直接縮小漸近密度的範圍，可以挑戰 20.28% 的下界，或改進現有的全域上界。
+[待解問題](OPEN_PROBLEMS.md)分成兩組。喜歡小盤搜尋，可以從[40 個新位置](studies/wharf/wharf.html)挑戰第 41 個，或從[第 21 回合的 575 種走法](studies/lantern/lantern.html)再往前放開兩回合，挑戰 132 顆。想直接縮小漸近密度的範圍，可以挑戰 20.28% 的下界，或改進現有的全域上界。
 
 第一次參加，可以先驗[這張有九個新位置的盤面](studies/harbor/nine.txt)。改幾格再跑一次，看看總顆數和新位置數是否一起增加。
 

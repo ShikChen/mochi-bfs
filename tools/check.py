@@ -77,6 +77,27 @@ def frames():
         scores = frame.score(rows)
         require(tuple(scores[k] for k in ("F", "old", "M", "e")) == expected, name)
     print("Fixed-frame examples verified ", ", ".join(name for _, name, _ in cases))
+    relaxed = (DATA / "lantern/both.txt").read_text().splitlines()
+    result = frame.score(relaxed, free_l20=True)
+    require(result == {"F": 129, "L20": [(12, 4), (12, 6), (14, -6), (14, -4)],
+                       "missing": [(14, 6), (16, -6)]}, "free L20")
+    try:
+        frame.score(relaxed)
+    except ValueError as error:
+        require("distance 20" in str(error), "fixed L20 diagnostic")
+    else:
+        raise AssertionError("A fixed-L20 board must retain both roots")
+    early = (DATA / "lantern/early.txt").read_text().splitlines()
+    require(frame.score(early, free_l18=True) == {
+        "F": 130, "L18": [(12, 4), (14, 4), (16, -4)], "L20": [(12, 6), (16, -6)]
+    }, "free L18")
+    try:
+        frame.score(early, free_l20=True)
+    except ValueError as error:
+        require("distance 18" in str(error), "fixed L18 diagnostic")
+    else:
+        raise AssertionError("Free L20 must keep the L18 check")
+    print("Relaxed frame examples verified  129 with both roots absent, 130 after adding an L18 cell")
 
 
 def overlap(slug, expected):

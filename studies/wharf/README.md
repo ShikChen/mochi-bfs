@@ -3,7 +3,7 @@
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
 <!-- study-nav -->
-**092 · wharf**　[← 091 crest](../crest/README.md) · [研究年表](../00-timeline/README.md#s092)
+**092 · wharf**　[← 091 crest](../crest/README.md) · [研究年表](../00-timeline/README.md#s092) · [093 lantern →](../lantern/README.md)
 
 建議先讀 [089 harbor](../harbor/README.md)、[087 sprout](../sprout/README.md)
 <!-- /study-nav -->
