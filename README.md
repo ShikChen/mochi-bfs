@@ -44,13 +44,13 @@ $$
 \boxed{20.278922534816666\%\ \le R_*\le\ 22.979296875\%}.
 ```
 
-下界的小數向下截取。兩界相差約 **2.70037434 個百分點**，$`R_*`$ 的精確數值仍未知。
+下界的小數向下截取。最近一次[改善](studies/crest/README.md)約 $2.27\times10^{-30}$ 個百分點，在此顯示精度下看不出來。兩界相差約 **2.70037434 個百分點**，$`R_*`$ 的精確數值仍未知。
 
 | 想知道什麼 | 結論與證明 |
 |---|---|
 | 為什麼有一個共同的極限？ | [正方形與角落起點](studies/limit/README.md)都收斂到同一個值。極窄的長方形另見[短邊條件](studies/crossings/README.md)。 |
 | 如何超過五分之一？ | [斜向分岔](studies/diamond/README.md)給出漸近構造。[原賽可輸出的盤面](studies/flex/README.md)在 $5645\times5645$ 格裡，第 13,896 回合拿到 6,376,492 顆。 |
-| 最新下界怎麼來的？ | [兩支各提早兩步](studies/summit/README.md)，逐層拼接，再由[獨立驗證器](studies/summit/verify.py)核對每次合併。 |
+| 最新下界怎麼來的？ | [重排分岔](studies/crest/README.md)，第 97 層多 4 顆。一路到第 352 層，這套拼法有 [557 次刷新紀錄](studies/crest/crest.html)，都能[獨立驗算](studies/crest/verify.py)。 |
 | 如何限制任何盤面的得分？ | [全域上界](studies/nook/README.md)把高分視窗從 4×4 逐層拼到 7×7，利用相鄰兩窗重建缺角。[互動小圖](studies/nook/nook.html)可以試算。[歷史比較表](studies/overnight/README.md)整理每一步的改善。 |
 | Thue–Morse 序列為何出現？ | [五種符號與精確級數](studies/signal/README.md)用它辨別時間差。這個證明沒有要求最佳盤面本身呈現這個序列。 |
 | 現在研究到哪裡？ | [固定斜框最多 131 顆](studies/harbor/README.md)，恰有 96 種滿分末層。[互動圖](studies/harbor/harbor.html)可試拼 144 種加枝，看哪 20 種可以靠繞路多一顆。 |

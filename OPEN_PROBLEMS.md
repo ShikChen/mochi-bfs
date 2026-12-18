@@ -35,7 +35,7 @@ python3 -B tools/frame.py studies/harbor/nine.txt
 
 ## Q3　漸近下界能到 20.28% 嗎？
 
-**任意大盤面。** [076 summit](studies/summit/README.md)證到 20.278922534816666% 以上，離目標還差約 0.00107747 個百分點。先跑[下界驗證器](studies/summit/verify.py)，比較同樣 79 顆的兩種抵達時間，再嘗試修改接線或模組的外框。
+**任意大盤面。** [091 crest](studies/crest/README.md) 將 [076](studies/summit/README.md) 的下界再提高約 $2.27\times10^{-30}$ 個百分點，離目標仍差約 0.00107747 個百分點。用 [041 的 4,371 張基本圖](studies/pivot/library.txt) 和現有的分岔、八圖規則，即使左右子樹任意不同高也無法到 20.28%。可以找新圖、改接線，或換一種放大的方式。
 
 請給出可無限延伸的構造、起點、同步方式、接線面積和完整分母。比較時用精確分數 $507/2500$。一張高分有限圖可以作為搜尋線索。[038 flex](studies/flex/README.md)另處理原賽尺寸。
 

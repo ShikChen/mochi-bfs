@@ -106,6 +106,19 @@ def interval():
     log = (DATA / "summit/checks.txt").read_text()
     lo = Fraction(1875540489953098994293643422263, 9248718647319666452716314411088)
     require(log.count("ratio " + str(lo) + " percent") == 2, "two lower certificates")
+    crest = (DATA / "crest/checks.txt").read_text()
+    packs = re.findall(r"^record (\d+) height (\d+) W (\d+) B (\d+) D \d+\ntotal (\d+)$", crest, re.M)
+    require(len(packs) == 2, "first and last records")
+    first, height, w, b, n = map(int, packs[0])
+    require((first, height) == (1, 97) and n - 8*w*b*lo == 4, "first gain")
+    last, height, w, b, n = map(int, packs[1])
+    require((last, height) == (557, 352) and "candidate packs 21303 records 557" in crest,
+            "arbitrary tree enumeration")
+    lo = Fraction(n, 8*w*b)
+    cap = lo + Fraction(1, 10**108)
+    require(f"lower {lo}\n" in crest and f"family upper {cap}\n" in crest
+            and int(lo * 10**107) == int(cap * 10**107) and cap < Fraction(507, 2500),
+            "restricted family interval")
     report = (DATA / "stone/upper-report.txt").read_text()
     vals = [int(re.search(word + r" bound (\d+)", report)[1])
             for word in ("missing", "skipped", "listed")]
@@ -117,7 +130,7 @@ def interval():
     hi = overlap("nook", Fraction(58827, 256000))
     require(Fraction(1, 5) < lo < hi < previous < stone < Fraction(23, 100), "interval")
     with localcontext() as ctx:
-        ctx.prec = 30
+        ctx.prec = 36
         for k, x in [("lower", lo), ("upper", hi)]:
             print(k, 100 * Decimal(x.numerator) / x.denominator, "%")
     print("Report arithmetic only. See REPRODUCE.md for full verification.")

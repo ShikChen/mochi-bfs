@@ -35,7 +35,8 @@ python3 -B tools/frame.py studies/plume/six0.txt
 | 目標 | 指令 | 成功時要看到什麼 |
 |---|---|---|
 | [原賽大盤](studies/flex/README.md) | `(cd studies/flex && bash run.sh)` | 兩張盤面都超過 20%，佇列與位元模擬一致。 |
-| [漸近下界](studies/summit/README.md) | `(cd studies/summit && python3 -B verify.py)` | 兩種第 96 層構造得到相同分數，最後顯示 `All independent checks passed.` |
+| [漸近下界與分岔拼法的極限](studies/crest/README.md) | `(cd studies/crest && python3 -B verify.py)` | `candidate packs 21303 records 557` 和 `All checks passed.`。加 `--lower` 可只驗構造。 |
+| [第 96 層下界](studies/summit/README.md) | `(cd studies/summit && python3 -B verify.py)` | 兩種第 96 層構造得到相同分數，最後顯示 `All independent checks passed.` |
 | [逐層拼窗](studies/loft/README.md) | `(cd studies/loft && python3 -B verify.py)` | 重新解壓、編譯並枚舉，結果為 `588413/2560000`。 |
 | [全域上界](studies/nook/README.md) | `python3 -B studies/nook/verify.py` | 比對四份報告，得到 `58827/256000`。加 `--quick` 可只跑三色小圖與報告算術。 |
 | [固定斜框](studies/plume/README.md) | `(cd studies/plume && bash replay.sh)` | `all 2 271357114` 和 `Only optimal first probe [(29, -1)]`。 |
@@ -45,7 +46,9 @@ python3 -B tools/frame.py studies/plume/six0.txt
 
 ### 下界怎麼驗？
 
-[verify.py](studies/summit/verify.py) 逐一檢查小盤面與模組的合併，利用重複結構驗算大盤的總數。第 96 層的下界是
+[091 的驗證器](studies/crest/verify.py) 對 4,371 張基本圖跑 BFS，再沿著共用的 11,107 個節點重算 557 組八圖。第 352 層的 [完整分數](studies/crest/checks.txt) 由最後一組的 `total` 除以 $8W_0B_0$ 得到。接著 [upper.py](studies/crest/upper.py) 檢查任意樹形，證明這套拼法的極限與新下界相差至多 $10^{-106}$ 個百分點。這一步的上界只適用於該家族。整套重跑約 10 至 15 秒，另跑 `(cd studies/crest && python3 -B find.py)` 可重建證書。
+
+作為比較，[076 的驗證器](studies/summit/verify.py) 算出的第 96 層下界是
 
 $$
 \frac{1875540489953098994293643422263}{9248718647319666452716314411088}.
