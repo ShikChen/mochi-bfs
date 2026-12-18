@@ -61,12 +61,19 @@ def boards():
 
 
 def frames():
-    for name, expected in [("base", (131, 131, 0, 0)), ("six0", (126, 120, 6, 3)),
-                           ("six1", (126, 120, 6, 3))]:
-        rows = (DATA / "plume" / (name + ".txt")).read_text().splitlines()
+    cases = [
+        ("plume", "base", (131, 131, 0, 0)),
+        ("plume", "six0", (126, 120, 6, 3)),
+        ("plume", "six1", (126, 120, 6, 3)),
+        ("sprout", "six", (128, 122, 6, 3)),
+        ("sprout", "seven", (128, 121, 7, 4)),
+        ("sprout", "eight", (127, 119, 8, 4)),
+    ]
+    for slug, name, expected in cases:
+        rows = (DATA / slug / (name + ".txt")).read_text().splitlines()
         scores = frame.score(rows)
         require(tuple(scores[k] for k in ("F", "old", "M", "e")) == expected, name)
-    print("Fixed-frame examples verified  base, six0, six1")
+    print("Fixed-frame examples verified ", ", ".join(name for _, name, _ in cases))
 
 
 def interval():
