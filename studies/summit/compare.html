@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族｜同樣 79 顆，快兩回合有什麼用？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ef;color:#173635;font:16px/1.6 system-ui,"PingFang TC",sans-serif}
+main{max-width:1060px;margin:auto;padding:26px clamp(12px,3vw,32px)}
+h1{font-size:clamp(23px,4vw,36px);line-height:1.25;margin:.28em 0}
+p{margin:.7em 0}small,.muted{color:#496360}small{letter-spacing:.09em;font-weight:700}
+nav,.bar,.group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav{margin:20px 0 10px}
+button{border:1px solid #bccdc7;color:inherit;background:white;cursor:pointer;border-radius:9px;padding:9px 12px;font:inherit;font-weight:600;font-size:14px}
+button[aria-pressed=true]{background:#124e48;color:white;border-color:#124e48}
+button:hover{box-shadow:0 0 0 2px #7eada5}button:disabled{opacity:.45;cursor:auto}
+section,article{background:white;border:1px solid #deded7;border-radius:15px;padding:15px}
+#boards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+article{min-width:0}
+.bar{justify-content:space-between}
+strong{font-weight:750;font-size:21px;font-variant-numeric:tabular-nums}
+#round{font-size:20px}#slider{width:100%;accent-color:#126559;cursor:pointer;margin:14px 0 6px}
+canvas{outline:none;width:100%;display:block;border-radius:8px;background:#fafaf8;margin:8px auto}
+canvas.edit{cursor:crosshair}
+#boards.single{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+#action{margin-top:6px}.label{font-weight:700}#hint{min-height:2em}
+#message{color:#88411d;font-weight:700}#message.good{color:#00644d}#explain{font-size:15px}
+.key{display:inline-block;width:.85em;height:.85em;margin:0 5px 0 12px;border-radius:2px}
+.key:first-child{margin-left:0}.legend{font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:650px){#boards,#boards.single{grid-template-columns:1fr}main{padding-top:14px}button{font-size:13px;padding:9px}nav{gap:5px}section,article{padding:11px}#round{font-size:17px}.group{gap:5px}}
+</style>
+<main>
+<small>糰子大家族　／　下界實驗室</small>
+<h1>同樣 79 顆，快兩回合有什麼用？</h1>
+<nav id="tabs"><button>兩張小圖</button><button>拼成 64 張</button><button>挑戰 A</button><button>挑戰 B</button></nav>
+<p id="intro"></p>
+<section>
+<div class="bar"><strong id="round"></strong><div class="group"><button id="back">上回合</button><button id="next">下回合</button><button id="jump"></button></div></div>
+<input id="slider" type="range" min="1" aria-label="回合">
+<div class="legend"><i class="key" style="background:#f47437"></i>本回合<i class="key" style="background:#2f8179"></i>已吃掉<i class="key" style="background:#b6c7ce"></i>還沒到<i class="key" style="background:#782f72"></i>走不到</div>
+</section>
+<div id="boards">
+<article><div class="bar"><span class="label" id="label0"></span><strong id="count0"></strong></div><canvas id="c0"></canvas><div class="muted" id="summary0"></div></article>
+<article id="panel1"><div class="bar"><span class="label" id="label1"></span><strong id="count1"></strong></div><canvas id="c1"></canvas><div class="muted" id="summary1"></div></article>
+<article id="controls" hidden>
+<strong id="goal"></strong>
+<p id="message" aria-live="polite"></p>
+<p>點格子可開關糯米粉。黑框標出起點，斜線是鎖定格。最遠距離必須恰為 23，所有可走格都要連通。</p>
+<div class="group" id="action"><button id="undo">復原一步</button><button id="reset">回原圖</button><button id="save">下載盤面</button></div>
+<p id="hint" class="muted"></p><p id="prefix"></p>
+<p class="muted">下載格式與驗證包的示例一致。原圖的距離 2、4、…、16 若全部維持原位，後面再怎麼改也不會破紀錄。</p>
+</article></div>
+<div id="explain" class="muted"></div>
+</main>
+<script>
+'use strict';
+const data=["22 16 16 005fc05fff7ffeb3feffcd5fdfd7ea2f5c5f47876ff8f17eef7d1b7af7feb9fff5f366fffffeeefffe", "22 16 16 005fc05ffffffeb3ff7fcd5ffdf7ea2f77df4b8777f8e17eff7d1b7bf5feb97ffdf3667fff7eeefffe", "168 120 124 000000000000000bffffffffffffffc000000000000002fdddfbbbbbf7eeeff7ffffffffffff7fffffffffffffffb9fbf7efdfbbbf59b1b3636366cd9bffffffffffffffeffcfdffffffffebe6b366cd9b36366bd5f5afeeab5eb9fafdfbffffdf9ffdbf6fdedefefd7bfe75eb57bd5afabd681631eda04346deaf5ffd7affedfbbf2fffd7ffefddefb62c20b6821a05a1fe158c03fb0f17eb8ffd7febffa7f75bff25fdeefb7fc21c37701dd87f85a22b6ed688ed1e1eef7a7bf797fb5edaaffb5f5dfeb8bf7c7712da475116baaf7d26f575ea2fabefbabd5dfaaddceffffff7bfefebd0aeb57bd5af55d635e02fd9af3357fdbfffefdfffee7bfdf80ffff7dfdff7564eb366b9eb1aee81fc03f407eb3ef7f7fffffefdff7fa1fefffd03fbff1ae017efd00177401fc0bf00fe017ffef807fff400bfefebd7ffffdf80bff7407e0003f3e00bf409d66fd02fe03fd03fbeff7debfdfff3ffbfffd7eff00fd02f3f4182fd66b95abd9ae605fff5f5efffdf5fffbbff7babeffd7dfffa0675d64ba759af56ae25bd5a9eb3ff7d7dffbff7fef6aeee9efabbdfbdf35e56aefb356af5a475bb8691d5d5fdefdeb5e93eeeaeef2dfd7fbcbbf75fabab92dbeab896877684161ddae22f5dfbb77efdda7bdf5fbff5fd7f6ef7d11d6f804216ee168215abda085bf877bb7b2fbebbf5fb5ff7bffd7feeffe1fda10b5aaa105af56acd9bd5a840bffeeedaffff7fd77feeffffffbdefef408574ecdb56af59b35fbf66cd5aafbfbdffbfffeeffefffdfffffffbffff55ab1b5fbeb366bf7e8000fdfacd8ffffbffffffdfffdfffa0007fff7fffc6cd77700017efd0001fffc0005fbbffff7ffd0007fffbfffbfff0002ffffddfa000fffe0002fdfa0007fff8000fffe8005fff7fff7ffefffdfffafffc0007fff0005fbf59b35f7e8000bf7ffffafff7ffefffeffddfffdfffdffffefd0002fdeb366bd5ab6cd7efd66cffff7ffefffddffdaffbfffbfffbbffcd9afbf59bd5abd6821556acd9ab57ffeefffdef7bfebbebf75f77fef7fd7ead5b66ad2a105a1dda1085ead420bd7fdfffbe977ebf7796efded7fefd7f410aab509c5bb85a4755f6b410b771f5fbafb7ffed3ded5ddf25df5fda7b8eed0842dcab896bd5ab37d0eed712fbcb77eee9bddd5ddffbff7bbcbbbabd23aafb5cbd5abd66b9749ad23ab57eaeef92debfbff7bffe7eff6aef7fefead59bead7a759afd020bf5ead4eb3effdffbbfbf3fff7f5f7bfeeffe7fff35cba4d3a040bf401fff00b35c817ffff3f7f5ebdf5feff410bfdfff5ebffe8105fa03ffe00bba002fd7e81fc03fafbdfebe8417fdfefdfffbfbfc2ff00fff804f4005dd635e759a01fc0bbffa085fdfef7effb9dfffef7f80fdffdd0017eaeb9eb1aeabd6af5fa03d63ff7efffbfdffdcf6d57eeaefffffb9f1af3acd756bd575a22b896b25f7aafceffff775afd56eeb7fa7bdd6ffaadf55eb57ad27511687f86ee15bb6a22f6abf756f76ff6bdf97ff5fbd27fed7d115c4b41f61fe16816105a18d43fc75bfd3dde9bfd3fb7edffd775fffa7e3fc3770b421a05af57d6af5bc6340bfcbffafbadbdbf77fe7effedbdfb7ef40b082d72ebeaf59b1b366bfad7d5fbf6ffeb7bffcffefffffffdffdf9fffabeb57ab636366bf777efd6366c6cfff3f7fefffffffdfffffffbfffffffcd8d9b34eeeeefd00000002eefdddffffffffd7ffffff7fffffff7ffffffffbbbf7e80000003fffffff80000000fffffffdfffffff00000002fffffbfc0000001fffffff80000000bf7efceffeffffe40000001fefffffdffffffff73f77720000000773f7efd66cd9acfffffffefffffffffffffffbff7efd7cd66c6d5fbf777ecd66cd9af56bd73f5fbffddffffffff5fbf7ff6bffaf57cebd74eb366c6cdcebd6af5a0868dbd5ebdb5bffbf3ffd5ebffaefaffc75f6c5842d7ab5f57b6c5841687761c21d71fd9775ffdbf7d71ffafdde5ef7784386f82d04340b04386ee1691dc7dfddef6eefd7ff4ffddef4f7b577df57ef8ee4b43bb0ff0ef8ee25af56ba85f57df5adef2ff6bf57df75777fffdbfa15d6aeb48ea22da15d6af59ae4d5dfb7ffbfbabbf55bfb7fffdefffbfbdeeac9d757ab5eabaeac9d66bf403ac7defef7f7bfffdcfdefefffdfe09f7fe35c02f2cd73d63635c02fd00fe05dffdf217cfffdfbfffdf00ff9f7e82ffee81fc05fa002eeee80fc027a07f807fa0bd79fe8417fffa07f7d7f79fafe01fa05c807ffc0001fa05e575c80bffebebdfbfef7d7ffebebdfefefcfbfff40ceb57e8205fbf40cebabab53d67fefafb77fbf3ffffefafbfdad7bf7be6bcad3ac974eb366bcad5d693ababfbdfbd76f7feffdfbdfbd6bbbb77eebf57572b5f66ad5ef575725a0fb5c45ebbf77fdd27ddd5ebbf76ef74deddefa23ada0b7d5712da23adf05a10b7f0ef76f7fbdfbb4f7ef76f65ed6dddffc3fb422d0842ddc03fb4216b9750817ffdddeb77d77ebfffdddb5ddffbdfde810ad3ab55420b6810ae9d5b1ab55f7f7bfeefffeffaf7f7bff7bfff7fffeab566d59b6ad5eeab5636a77759b1ffff7ffdfffddffffff7ffebffeffff8d9afdcbf7d66cd8d9aeee6000bf77fffefff3fffbffffffefffafffdffffbbf40010002fdfbbbf40013ffe0001fffefffbffb7ffffffdfff8000bfff8000fffffff800000007ffc0002fddffffa0008009fffffffa0007fff7fffeefd00000027eeeeefd0001fbf59b1ffff5fffffebfffffff7ffffffeffef8d9a7bf7ef2cd8d8d9afdfb366bd7ffffefffffff7ffffffeffffffbdaf6faad5766cdd56abbaad59b37ab568d7bfbdffffffef7f7bfbdefff5ffbe6be810babdeae840b6810ad5ed0421c43ffbbbebd7dddfffffbbff5fd7f7f7f0fed705b41d6fe00fed082c3bb5a7bf7bb771fe3bb77bf7bb7f5fef2ed72fa23a3f80fe2e22da23addc348eba8bd77ef1ef78f7eebd77ee9efabbdfbffd5d548ee255757bd5d5c4b7ab55d5bdefdefdefdefdefdefdeeafbffbf7fe6bcbd5dd5e9eb366bcad5ecd727acffdf5f7ffefafbfffdf5ffbfffcbefffd037aeaebd817efd033acdfa0605fffbf7efffdfbf7fff5f5fffff7efafe03fa05e3d02fe0001f905f807f3f00fe80fef9f7f017fff407dfffd000bfff403f0001f805fbba01f807e8002effefe07fff81fdfffef805fffdf1f7fe6bf02fdfa07eb3635c017ecd78758ffdfff7ffefffbffbdfdf7fffbffef7f566f59b35ecd5ebab27acd6aea6aeebfbfeefddff7f5fdbffef7ff7ffdbfa2bdeaf7abdea2da15d757b457750be8ebedaf5b7d717eafbfdd7d3af7d5c3c5a916d12b4783be3b88b7796e3efff6fd7bf7afdbffeef7bbdffbfef77f4781fc01fc0f1704386fe008e03843bddf717e8efbbdfae3fbfff59ff1d7db16e05b40ed1b6db16102dac5b46dfef5efb7b7debdfeaf5fbfbdbd7af57cebdd5f7d5deb9dcebd6abbfaf7ae7ebffff9f9ffffd7ebf7ffffdfffbf5ecd9b6c6c6db366b359b3636366cd67ffffffffffffffffffffffffffffffbbbf7dddddf7eee773f7eeeeefdf9ddffffffffffffffbfdffffffffffeff", "168 120 124 000000000000000bffffffffffffffc000000000000002fdddfbbbbbf7eee7ffffffffffffff7ffffffffffffff9ddfbf7efdfbbbf59b1b3636366cd98ffffffffffffffeffcfdfffffffffb99b366cd9b36366bd5f5afeeab5eb97bfffbffffdf9ffdbf6fdedefefdfafa75eb57bd5afabd681631eda04346dfafdffd7affedfbbf2fffd7ffefdfefb62c20b6821a05a1fe158c03fb0e17eff7fd7febffa7f75bff25fdeefbbffa1c37701dd87f85a22b6ed688ed2e1feefa7bf797fb5edaaffb5f5dfeefb874b712da475116baaf7d26f575ea2fbeefbabd5dfaaddceffffff7bffefbd15eb57bd5af55d635e02fd9af3357efbfffefdfffee7bfdf80ffff7dfeffeacceb366b9eb1aee80fc03f407eb3feff7fffffefdff7fa07efffd03ffff35f817efd00177401fa0bf00fc017ffffe07fff400bfefebf7ffffdf00bffe807e0003f3e00bf409d66fd04fc03fa03fbeff7debfdfff3ffbfffd7f7f00fd02f3f4182fd66b95abd9ae605fff7f5efffdf5fffbbff7babeffd7dfffa0675d64ba759af56ae25bd5a9eb3ff7d7dffbff7fef6aeee9efabbdfbdf35e56aefb356af5a475bb8691d5d5fdefdeb5e93eeeaeef2dfd7fbcbbf75fabab92dbeab896877684161ddae22f5dfbb77efdda7bdf5fbff5fd7f6ef7d11d6f804216ee168215abda085bf877bb7b2fbebbf5fb5ff7bffd7feeffe1fda10b5aaa105af56acd9bd5a840bffeeedaffff7fd77feeffffffbdefef408574ecdb56af59b35fbf66cd5aafbfbdffbfffeeffefffdfffffffbffff55ab1b5fbeb366bf7e8000fdfacd8ffffbffffffdfffdfffa0007fff7fffc6cd77700017efd0000fffc0005fbbffff7ffd0007fffbfff7fff0002ffffddfa000fffe0002fdfa0007fff8000fffe8005fff7fff7ffefffdfffafffc0007fff0005fbf59b35f7e8000bf7ffffafff7ffefffeffddfffdfffdffffefd0002fdeb366bd5ab6cd7efd66cffff7ffefffddffdaffbfffbfffbbffcd9afbf59bd5abd6821556acd9ab57ffeefffdef7bfebbebf75f77fef7fd7ead5b66ad2a105a1dda1085ead420bd7fdfffbe977ebf7796efded7fefd7f410aab509c5bb85a4755f6b410b771f5fbafb7ffed3ded5ddf25df5fda7b8eed0842dcab896bd5ab37d0eed712fbcb77eee9bddd5ddffbff7bbcbbbabd23aafb5cbd5abd66b9749ad23ab57eaeef92debfbff7bffe7eff6aef7fefead59bead7a759afd020bf5ead4eb3effdffbbfbf3fff7f5f7bfeeffe7fff35cba4d3a040bf401fff00b35c817ffff3f7f5ebdf5feff410bfdfff7ebffe8105fa03ffe00bba002fd7e82fc03fafbdfebe8417fdfefdfffbfbf02ff00fff804f4005dd635e759a01f80bbffa085fdfef7effb9dfffef7f80fdffdd0017eaeb9eb1aeabd6af5fa03d63ff7efffbfdffdcf6d57eeaefffffb9f1af3acd756bd575a22b896b25f7aafceffff775afd56eeb7fa7bdd6ffaadf55eb57ad27511687f86ee15bb6a22f6abf756f76ff6bdf97ff5fbd27fed7d115c4b41f61fe16816105a18d43fc75bfd3dde9bfd3fb7edffd775fffa7e3fc3770b421a05af57d6af5bc6340bfcbffafbadbdbf77fe7effedbdfb7ef40b082d72ebeaf59b1b366bfad7d5fbf6ffeb7bffcffefffffffdffdf9fffabeb57ab636366bf777efd6366c6cfff3f7fefffffffdfffffffbfffffffcd8d9b34eeeeefd00000002eefdddffffffffd7ffffff7ffffffefffffffffbbbf7e80000003fffffffc0000000fffffffbffffffe80000002fffffff80000000fffffffc0000000bf7efddcfffffffc0000002fffffffdfffffff3bbf7efd00000003bbf7efd66cd9b31fffffff5ffffffdfffffffbff7fff73366cd9a777777e3366cd9af56bd72f7fff7feffffffff7fff7ff6bffbf5f4ebd6af56c6c6cd4ebd6af5a0868dbf5fbffadefff3fff5fbffaefaffbfdf6c58416b975f57b6c5841687761c2fdfeffafbadbdbf7dfeffafdde5f77ff4386ee1684340b74386ee1691da5c3fddf4f77a6ff4fffddf4f7b577ddf70e96e25a0fb0ff00e96e25af56bd45f7ddf756f76ff6bf7ddf75777fffdf7a2bd6af5a4ea22da2bd6af59ae66afdf7fffddd6bf55bdf7fffdefffbfdffd599d66bab5eabbd599d66bf40fd67fdfefffbfdffdcffdfefffdfe07fffe6bf02fd5d73d6366bf02fd00fc02fffffc0ff7fbdfbfffffc0ff9f7f017ffd00fc027a002eefd00fc027a05f807f407f7cbe8417fff407f7d7f7afefe01fa05e407ffc0001fa05e575cc0bffefebdfd7af7d7ffefebdfefefafbfff40ceba9d0205fbf40cebabab53d67fefafbfbfbf3ffffefafbfdad7bf7be6bcad5d5af4eb366bcad5d693ababfbdfbd6b7afeffdfbdfbd6bbbb77eebf575725ae5ead5ef575725a0fb5c45ebbf76eee9bddd5ebbf76ef74deddefa23adf05b95712da23adf05a10b7f0ef76f65dfffb4f7ef76f65ed6dddffc3fb421684e2ddc03fb4216b9750817ffdddb5be977ebfffdddb5ddffbdfde810ae9d5a5420b6810ae9d5b1ab55f7f7bff77bdeffaf7f7bff7bfff7fffeab5636acdead5eeab5636a77759b1ffff7ffefffddffffff7ffebffeffff8d9aeee5fbd66cd8d9aeee6000bf77fffefffafffbffffffefffafffbffffbbf40018002fdfbbbf40013fff0001fffdfffdfff7ffffffdfff8000bfff80007ffdfff800000007ffc0002fddffffa0004002fffffffa0007fff7fffeefd0000000bf7eeefd0001fbf59b1ffff7fff7ffdfffffff7ffffffeffef8d9afdf9ddd66cd8d9afdfb366bd7ffffefffffffbbfffffeffffffbdaf6faad59b35b1ab57baad59b37ab568d7bfbdefffbff7fd7bfbdefff5ffbe6be810ad5ee5d420b6810ad5ed0421c43ffbbff5eb6efd7fffbbff5fd7f7f7f0fed082da10b7700fed082c3bb5a7bf7bb7f5fe9bda7bf7bb7f5fef2ed72fa23addc03ed712da23addc348eba8bd77ee9efddbbbabd77ee9efabbdfbffd5d5c4b693ab57bd5d5c4b7ab55d5bdefdeeaf5af7fefdefdeeafbffbf7fe6bcad5eead4eb366bcad5ecd727acffdf5ffbff7d7ffffdf5ffbfffcbefffd033acd75cc17efd033acdfa0605fff7f5ffffef5f7fff7f5fffff7efefe01f905f9e827e0001f905f807f3f00fe807dfefbf017ffe807dfffd0005fff401f8000f805fbf401f807e80017ffffe05fffc07dfffffe05fffdf7fffe6bf017efd01eb366bf017ecd79facffbfdf7ffffdfbfffbfdf7fffbfff7ff5667acd9ae5d5af5667acd6aeb357efbffef7effff7fefbffef7ff7ffdf7a2bd757bd5aea2da2bd757b4577a8befbbfdd7abbeb97efbbfdd7d3af77dc3a5b88b691da7b83a5b88b7796d2e1feefbbdfbcbfefffeefbbdffbff77ff4386fe01dd871074386fe008e0385fbfdfbfffd7ff35fbfdfbfff59feff7db16102da0868d6db16102dac5b46dfafdfbfbd7ff5edfafdfbfbdbd7bf5f4ebd6abbd5af5fd4ebd6abbfaf7ae5efffffffffbfff7efffffffdfffffdccd9b36366cd9b18cd9b3636366cd98ffffffffffffffefffffffffffffff3bbf7eeefdfbf773bbf7eeeeefdfbb9ffffffffffffffdffffffffffffffe", "20 14 14 005f817ff7ffafff7fb57ffee88fbad8fe3fefd05ebd7eafefdf367ffffefffff", "20 16 16 00bf80bf7ffffd67feff9abffdaec45ebfb8ff8e837d817bbf7cabfafdecd9ffffbbbf7fff"], $=id=>document.getElementById(id);
+const tabs=Array.from($('tabs').children);
+let mode,panes,historyList,reference;
+function decode(raw){
+ const [w,b,c,h]=raw.split(' '),sites=[],used=new Set();
+ let k=0;
+ for(let i=1;i<+w;i++)for(let j=1-b;j<+c;j++)if(!((i+j)&1))
+  sites.push({i,j,x:(i+j)/2,y:(i-j)/2,z:512*((i+j)/2)+(i-j)/2});
+ const bits=BigInt('0x'+h).toString(2).padStart(sites.length,'0');
+ for(const p of sites)if(bits[k++]==='1')used.add(p.z);
+ sites.push({i:0,j:0,x:0,y:0,z:0});used.add(0);
+ let xs=sites.map(p=>p.x),ys=sites.map(p=>p.y),x0=Math.min(...xs)-1,y0=Math.min(...ys)-1;
+ return {sites,used,x0,y0,n:2+Math.max(Math.max(...xs)-x0,Math.max(...ys)-y0)};
+}
+function bfs(p){
+ let q=[0],d=new Map([[0,0]]),counts=[1];
+ for(let i=0;i<q.length;i++){
+   let z=q[i],v=d.get(z)+1;
+   for(let u of [z-1,z+1,z-512,z+512])if(p.used.has(u)&&!d.has(u)){
+     d.set(u,v);q.push(u);counts[v]=(counts[v]||0)+1;
+   }
+ }
+ Object.assign(p,{d,counts,missing:p.used.size-q.length});
+ return p;
+}
+function locked(p){return (p.i<=2&&p.j<=2)||(mode===3&&p.i===3&&p.j===-15)}
+function render(){
+ let r=+$('slider').value;
+ $('round').textContent='第 '+r+' 回合';
+ $('next').disabled=r===+$('slider').max;$('back').disabled=r===1;
+ panes.forEach((p,k)=>{
+   let canvas=$('c'+k),ctx=canvas.getContext('2d'),u=Math.max(4,Math.ceil(910/p.n)),pad=u>=12?1:0;
+   canvas.width=canvas.height=u*p.n;
+   for(let cell of p.sites){
+     const {x,y,z}=cell,s=(x-p.x0)*u,t=(y-p.y0)*u,v=p.d.get(z);
+     ctx.fillStyle=!p.used.has(z)?'#eeeee8':v===undefined?'#782f72':v+1===r?'#f47437':v+1<r?'#2f8179':'#b6c7ce';
+     ctx.fillRect(s+pad,t+pad,u-pad*2,u-pad*2);
+     if(mode>=2&&locked(cell)){
+       ctx.beginPath();ctx.strokeStyle='#928a74';ctx.lineWidth=2;ctx.moveTo(s+2,t+u-2);ctx.lineTo(s+u-2,t+2);ctx.stroke();
+     }
+     if(!z){ctx.strokeStyle='#132524';ctx.lineWidth=Math.max(1,u/9);ctx.strokeRect(s+u*.1,t+u*.1,u*.8,u*.8)}
+   }
+   $('count'+k).textContent=(p.counts[r-1]||0).toLocaleString('en-US')+' 顆';
+   const max=Math.max(...p.counts);
+   $('summary'+k).textContent='第 '+(p.counts.indexOf(max)+1)+' 回合達到峰值 '+max.toLocaleString('en-US')+' 顆';
+ });
+ if(mode<2)return;
+ let p=panes[0],n=p.counts[23]||0,goal=mode===2?64:72,last=p.counts.length-1;
+ $('undo').disabled=$('reset').disabled=historyList.length===0;
+ const valid=!p.missing&&last===23;
+ $('message').textContent=p.missing?'有 '+p.missing+' 格走不到':!valid?'目前最遠距離為 '+last:'第 24 回合有 '+n+' 顆，'+(n>=goal?'成功！':'還差 '+(goal-n)+' 顆');
+ $('message').className=valid&&n>=goal?'good':'';
+ let first=0;
+ for(let i=2;i<=16;i+=2)if(p.sites.some(c=>(p.d.get(c.z)===i)!==(reference.d.get(c.z)===i))){first=i;break}
+ $('prefix').textContent=first?'與原圖不同的第一個正偶數距離層為 '+first+'。':'距離 2、4、…、16 仍和原圖相同。';
+}
+function change(k){
+ mode=k;tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
+ $('intro').textContent=['先看第 24 回合。新版已到峰值，舊版還要走兩步。按右邊的按鈕切換兩張圖的峰值回合。','兩邊都用 64 張小圖重新拼接，外框、最遠距離完全相同。右側那組用了 8 份較快的小圖。','試著在第 24 回合拿到 64 顆。斜座標範圍為 0 < i < 20、−14 < j < 14，另加起點。','試著在第 24 回合拿到 72 顆。斜座標範圍為 0 < i < 20、−16 < j < 16，另加起點，並鎖定 (3, −15) 為空。'][k];
+ $('explain').textContent=k<2?'畫面按原題的上下左右相鄰規則重新跑 BFS。圖中深色外框是起點。這些是用於拼接的斜框，外接正方形的空白不參與密度公式。':'挑戰 A、B 只要任一成功，套用對應的八圖拼法即可保證漸近下界達 20.28256704…%。切換分頁會還原盤面，請先下載想保留的結果。';
+ $('panel1').hidden=k>=2;$('controls').hidden=k<2;$('boards').className=k>=2?'single':'';
+ $('c0').className=k>=2?'edit':'';
+ $('goal').textContent='挑戰 '+(k===2?'A · 64 顆':'B · 72 顆');
+ $('label0').textContent=['舊版','舊圖庫','你的盤面','你的盤面'][k];$('label1').textContent=k===0?'提早兩步':'加入新版';
+ $('slider').max=[26,262,24,24][k];$('slider').value=k===1?262:24;
+ $('jump').textContent=k===0?'切換峰值':'回到第 '+$('slider').max+' 回合';
+ historyList=[];$('hint').textContent='';
+ panes=(k<2?[k*2,k*2+1]:[k+2]).map(i=>bfs(decode(data[i])));
+ if(k>=2)reference=bfs(decode(data[k+2]));
+ render();
+}
+function at(ev){
+ let p=panes[0],rect=$('c0').getBoundingClientRect();
+ let x=p.x0+Math.floor((ev.clientX-rect.left)*p.n/rect.width),y=p.y0+Math.floor((ev.clientY-rect.top)*p.n/rect.height);
+ return p.sites.find(c=>c.x===x&&c.y===y);
+}
+function flip(z){
+ let p=panes[0];if(p.used.has(z))p.used.delete(z);else p.used.add(z);
+ bfs(p);render();
+}
+$('c0').onpointermove=e=>{
+ if(mode<2)return;const a=at(e);$('hint').textContent=a?'斜座標 ('+a.i+', '+a.j+')　'+(locked(a)?'鎖定':panes[0].used.has(a.z)?'可走':'空格'):'';
+};
+$('c0').onclick=e=>{if(mode<2)return;let a=at(e);if(!a||locked(a))return;historyList.push(a.z);flip(a.z)};
+$('undo').onclick=()=>{if(historyList.length)flip(historyList.pop())};
+$('reset').onclick=()=>change(mode);
+function exportText(){
+ const p=panes[0];let rows=Array(19).fill('');
+ for(let a of p.sites)if(a.i)rows[a.i-1]+=p.used.has(a.z)?'#':'.';
+ return rows.join('\n')+'\n';
+}
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportText()],{type:'text/plain'}));
+ a.download=mode===2?'tryA.txt':'tryB.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+$('slider').oninput=render;
+$('jump').onclick=()=>{$('slider').value=mode===0&&+$('slider').value===26?24:$('slider').max;render()};
+for(let [name,delta] of [['back',-1],['next',1]])$(name).onclick=()=>{$('slider').value=+$('slider').value+delta;render()};
+tabs.forEach((b,k)=>b.onclick=()=>change(k));change(0);
+</script></html>

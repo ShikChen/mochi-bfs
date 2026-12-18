@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>糰子大家族 · 兩步的差距</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#112e36;font:16px/1.6 system-ui,sans-serif}
+main{width:min(1040px,94%);margin:24px auto 40px}header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #ccdad4;padding:8px 0 18px}h1{font-size:clamp(21px,3vw,32px);margin:0}small{color:#45655f}
+article{display:grid;grid-template-columns:1fr 320px;gap:24px;margin:22px 0}figure{margin:0;background:#112e36;border-radius:18px;padding:14px;color:#f9fbf1;display:flex;flex-direction:column;justify-content:center}
+canvas{display:block;width:100%;max-height:59vh;aspect-ratio:1;object-fit:contain}figcaption{font-size:14px;text-align:center;padding-top:10px}
+section{padding:3px}h2{font-size:15px;margin:0 0 6px;font-weight:600}button{border:1px solid #b9cec6;color:#164844;background:#fff;font:inherit;cursor:pointer;border-radius:9px;min-height:37px}button:hover{border-color:#235f52;background:#e7f3ee}button[aria-pressed=true]{color:white;background:#136956;border-color:#136956}button:focus-visible{outline:3px solid #e7883f}
+.btns{display:grid;gap:5px;margin-bottom:18px;grid-template-columns:repeat(4,1fr)}#level{grid-template-columns:repeat(3,1fr)}#level button{font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#e2eae1;padding:12px 8px;border-radius:12px;margin:6px 0 12px;text-align:center;font-size:13px}b{display:block;font-size:24px;font-variant-numeric:tabular-nums}#num{color:#aa4909}
+input{width:100%;accent-color:#136956;margin:14px 0}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}nav button{font-size:14px}p{margin:12px 0;font-size:15px}.math{font:600 24px Georgia,serif}.detail{font-size:14px;border-top:1px solid #ccdad4;padding-top:14px}#hint{min-height:3.2em}
+@media(max-width:760px){article{display:flex;flex-direction:column;gap:12px;margin:12px 0}main{margin-top:4px}canvas{max-height:42vh}figure{padding:8px}#state{grid-template-columns:repeat(8,1fr)}.math{font-size:18px}header small{display:none}.btns{margin-bottom:8px}figcaption{font-size:12px}}
+</style>
+<main>
+<header><div><small>糰子大家族　／　斜向模組實驗</small><h1>早到兩步，怎麼一起抵達？</h1></div><div><small>漸近下界</small><div class="math">29 / 144</div></div></header>
+<article>
+<figure><canvas id="map" width="1080" height="1080" aria-label="模組格子與所選距離的糰子分布"></canvas>
+<figcaption><span style="color:#69e8b9">● 起點</span>　<span style="color:#ffb75e">● 當回合</span>　<span style="color:#94b2b6">■ 已吃掉</span>　<span style="color:#6f9094">■ 還沒到</span></figcaption></figure>
+<section>
+<h2>合併次數</h2><div id="level" class="btns"></div>
+<h2>邊界狀態 m</h2><div id="state" class="btns"></div>
+<div class="stats"><div>距離<b id="dist"></b></div><div>最遠距離<b id="far"></b></div><div>當回合顆數<b id="num"></b></div></div>
+<input id="seek" type="range" min="0" aria-label="與起點的距離">
+<nav><button id="prev">上一步</button><button id="play">播放</button><button id="next">下一步</button><button id="last">最後</button></nav>
+<p id="hint"></p><small id="stats"></small></section></article>
+<div class="detail">試試「合併一次」的狀態 2，再按播放。兩支分別需要走 41 步和 43 步，較短的一支經過中央多走兩步，因此同時抵達。切到「合併兩次」，更換狀態時注意最遠距離。圖中每個點都是原盤面的一格，瀏覽器從唯一的綠點重新做四鄰 BFS。這裡只展示模組，完整正方形的面積和峰值請見驗證包。</div>
+</main>
+<script>
+const rows=["000bff800beffff7fffdd7dfffefef99aa9fbbdeaec5465fbbb7f8faaf8fdf7bba4d64bd7efefebaebfffdfffd0417fdffff81f7c0fe007ff4005ffbff7febdebfbfffdf97bd3ef3f3ded555beffff7110111afffd74b5697bdfbdfd9b37fffffffbf7efffffff", "000bff800bdffff7fffdd7b7ffeedf91aa37efdfbedd57c6a7bdfde6b25ebf7d7e5d75fffefbfe820bfffff7c0fbe07f003ffa002ffbffdff5ef5fd7ffaf4bde97f9f9fc6eaec77defbe8c18bd6ff6bf4aa5ffefdff9bdecffffffff7bdfffffff800000000000", "000bff800bef7ff7ff7bd7deffefeef7aa9dd3dead4d465bffb7f86aaf86af7bb54d64aefefeecbaebdf7dffdd0417bdffff81f7c07e007f7a005efdff7ef5debdd7ffdd49bd3b73f3d87555b7ffff7698110d5ffd6e95695fdfbddf7b37bfffffbef7ef7fffff", "000bff800bdf7ff7ff7bd7b6ffeedef7aa35dbdfbd4557c34bbdf8dab256ef7d754d75efbefbecba0bdffff7dd07e03df83f81f02f7e0fdf7a0f5efdffaee5de95eff9fd59aec3fbefb8cd18b7abf6b55aa5eeffdfeccdecdfffffddfbdfbfffff800000000000", "000bfe000bdcfff7fefdd7b5ffeedd99aa3bbbdb5ac542b7bbbf70faab0fdf75ea4d655d7efddebae9bffdffbd04177dffff01f7c0fe007ef400bdfbfefdebdd7bbffebb97b256f3f3b6d5570effffe11032daffead4b54bbbdfbfbd9bdf7fffff7bf7befffffe", "000bfe000bdcfff7fefdd7b5ffeedd99aa3bbbdb5ac542b7bbbf70faab0fdf75ea4d655d7efddebae9bffdffbd04177dffff01f7c0fe007efa00bdfbfffdf5dd7bcfffbab1b257fbf2b19d5f0d4bdfeb4aa15feffdd9bdf7bfffffbf7bef7fffff000000000000", "000bfe000bdc7ff7fe7bd7b4ffeedcf7aa39d3db594d42b3ffbf706aab06af75e54d654efefdccbae99f7dff9d04173dffff01f7c07e007e7a00bcfdfefcf5dd79d7feb949b25373f3b0755707ffffe69832cd5feace954b9fdfbf9f7bdf3fffff3ef7be7ffffe", "000bff000bde7ff7fe7bd7bcffeedcf7aa29dbdff94547834bb770daab66ef77654d69cfbeedccbad69ffdff9d042e3dffde01f7807e00fe7a00bcfdfefce5dd79effeb959b253fbfbf0cd5f07abdde55aa14effdfcccded9fffff9dfbdf3fffff000000000000"], $=id=>document.getElementById(id);
+const ctx=$('map').getContext('2d');
+let k=1,m=2,t=0,data,timer;
+function bfs(a,b,cells){
+ const id=(x,y)=>x*1024+y, todo=[[-a/2,-a/2,0]], left=new Set(), counts=[];
+ for(const [u,v] of cells) left.add(id((u+v)/2,(u-v)/2));
+ left.delete(id(-a/2,-a/2));
+ for(const [x,y,d] of todo){
+  counts[d]=(counts[d]||0)+1;
+  for(const [i,j] of [[0,1],[0,-1],[1,0],[-1,0]]) if(left.delete(id(x+i,y+j)))todo.push([x+i,y+j,d+1]);
+ }
+ if(left.size||todo.length!==cells.length)throw Error("disconnected");
+ return {a,b,cells,todo,counts,D:counts.length-1}
+}
+function build(n,z){
+ let c=[];
+ if(!n){
+  let seq=BigInt('0x'+rows[z]).toString(2).padStart(823,'0'), i=0;
+  for(let u=-17;u<=17;u++)for(let v=-23;v<=23;v++)if(!((u-v)&1)&&seq[i++]==='1')c.push([u,v]);
+  c.push([-18,0]);return bfs(18,24,c)
+ }
+ let A=build(n-1,2+((z>>1)&1)+4*(z&1)),B=build(n-1,(z>>2)+4*(z&1));
+ for(let u=-A.b;u<=-2;u++)c.push([u,-(u&1)]);
+ if(A.D!==B.D)c.push([0,0]);
+ for(const child of [A,B])for(let [u,v] of child.cells){
+  if(u===-A.a)continue;
+  if(child.D<Math.max(A.D,B.D)&&u===1-A.a&&v===-1)v=1;
+  c.push([v,(child===A?-1:1)*(u+A.a)])
+ }
+ return {...bfs(A.b,2*A.a,c), pair:[A.D,B.D]};
+}
+function draw(d){
+ t=Math.max(0,Math.min(data.D,d));$('seek').value=t;
+ $('dist').textContent=t;$('num').textContent=data.counts[t].toLocaleString('en-US');
+ ctx.clearRect(0,0,1080,1080);const step=1050/(data.a+data.b);
+ for(let [x,y,r] of data.todo){
+  let X=540+x*step,Y=540+y*step;
+  if(r===t||r===0){ctx.fillStyle=r===0?'#69e8b9':'#ffb75e';ctx.beginPath();ctx.arc(X,Y,step*.48,0,2*Math.PI);ctx.fill()}
+  else{ctx.fillStyle=r<t?'#94b2b6':'#315058';ctx.fillRect(X-step*.37,Y-step*.37,step*.74,step*.74)}
+ }
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+function reset(){
+ stop(); data=build(k,m);$('far').textContent=data.D;$('seek').max=data.D;
+ for(const [name,i] of [['state',m],['level',k]])[...$(name).children].forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
+ const p=data.pair;
+ $('hint').textContent=!p?'這是八種基本圖案之一。改變 m 會改變外側需要預留給接線的位置。':p[0]===p[1]?'兩支的最遠距離都是 '+p[0]+'，可以直接在中央分岔。':'兩支的最遠距離是 '+p[0]+' 和 '+p[1]+'。較短的一支繞過中央，補齊兩步。';
+ $('stats').textContent='已檢查 '+data.todo.length.toLocaleString('en-US')+' 個可達格。第 '+(data.D+1)+' 回合共有 '+data.counts[data.D]+' 顆。';
+ draw(data.D)
+}
+for(const [id,names] of [['level',['基本圖案','合併一次','合併兩次']],['state','01234567'.split('')]]){
+ names.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>{if(id==='state')m=i;else k=i;reset()};$(id).append(b)})
+}
+$('seek').oninput=e=>{stop();draw(+e.target.value)};
+$('prev').onclick=()=>{stop();draw(t-1)};$('next').onclick=()=>{stop();draw(t+1)};$('last').onclick=()=>{stop();draw(data.D)};
+$('play').onclick=()=>{if(timer){stop();return}if(t===data.D)draw(0);$('play').textContent='暫停';timer=setInterval(()=>{draw(t+1);if(t===data.D)stop()},105)};
+reset()
+</script></html>

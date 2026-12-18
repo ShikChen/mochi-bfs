@@ -1,0 +1,1 @@
+nested sets 531441 connected 107686 tight 106901 holes 905

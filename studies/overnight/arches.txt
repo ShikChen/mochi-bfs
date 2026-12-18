@@ -1,0 +1,84 @@
+3x3 321773
+3x4 10371323 prices 2591046
+4x4 after first comparisons 208051791 orbits 100479044 admitted 75088445
+scale 1000000000
+level 1 term 0 weight 4668112
+level 1 term 1 weight 2344169
+level 1 term 3 weight 1988676
+level 1 term 5 weight 61669980
+level 1 term 12 weight 3838561
+level 2 term 0 weight 6633064
+level 2 term 1 weight 7630626
+level 2 term 3 weight 21247618
+level 2 term 4 weight 20296484
+level 2 term 10 weight 713988
+level 2 term 11 weight 1218398
+level 2 term 12 weight 6266547
+level 3 term 0 weight 29727
+level 3 term 1 weight 3233260
+level 3 term 3 weight 838158
+level 3 term 4 weight 751389
+level 3 term 10 weight 443877
+level 3 term 11 weight 6639436
+level 3 term 12 weight 1506986
+level 4 term 0 weight 4701209
+level 4 term 1 weight 2754733
+level 4 term 3 weight 973630
+level 4 term 4 weight 51791
+level 4 term 10 weight 499101
+level 4 term 11 weight 3209709
+level 4 term 12 weight 842871
+level 5 term 0 weight 8734
+level 5 term 1 weight 9238648
+level 5 term 3 weight 6345812
+level 5 term 4 weight 75016
+level 5 term 10 weight 4061105
+level 5 term 11 weight 3535304
+level 5 term 12 weight 183769
+level 6 term 0 weight 15943
+level 6 term 1 weight 5778706
+level 6 term 3 weight 866038
+level 6 term 4 weight 554863
+level 6 term 9 weight 4448655
+level 6 term 10 weight 4688007
+level 6 term 12 weight 1755521
+level 7 term 0 weight 6386672
+level 7 term 1 weight 73488725
+level 7 term 2 weight 37893319
+level 7 term 3 weight 8495845
+level 7 term 4 weight 71773808
+level 7 term 5 weight 22269103
+level 7 term 10 weight 13417236
+level 7 term 11 weight 107959
+level 8 term 1 weight 21055835
+level 8 term 2 weight 17614321
+level 8 term 3 weight 27150244
+level 8 term 5 weight 1284028
+level 8 term 6 weight 14328
+level 8 term 7 weight 4038165
+level 8 term 11 weight 565481
+level 9 term 0 weight 58887048
+level 9 term 1 weight 61405232
+level 9 term 3 weight 48963118
+level 9 term 4 weight 2062952
+level 9 term 7 weight 1479648
+level 10 term 0 weight 25258019
+level 10 term 1 weight 1465569
+level 10 term 2 weight 4103101
+level 10 term 3 weight 282234
+level 10 term 4 weight 1213626
+level 10 term 5 weight 5449067
+level 10 term 6 weight 1099041
+level 10 term 7 weight 2161462
+level 10 term 11 weight 504010
+level 10 term 12 weight 16626226
+stage 7 priority 33653300 ordinary 41435145
+expanded 8 trials 412923947 prices 2818095
+stage 8 priority 9296658 ordinary 70557540
+expanded 9 trials 565451168 prices 4186985
+stage 9 priority 13451025 ordinary 112962283
+expanded 10 trials 756105361 prices 5972567
+stage 10 priority 18664498 ordinary 172402668
+terminal 9323171 adjacent 152029011
+worst 471469592 claimed 471469592
+upper 471469592/2000000000

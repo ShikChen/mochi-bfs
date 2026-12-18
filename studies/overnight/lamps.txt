@@ -1,0 +1,72 @@
+3x3 321773
+3x4 10371323 prices 2591046
+path 9 slack 2 weight 0 contexts 644
+path 9 slack 0 weight 5311587 contexts 888
+path 8 slack 1 weight 2097144 contexts 1248
+exterior 0 weight 35956532 A 163 B 114
+4x4 after first comparisons 208051791 orbits 100479044 admitted 75088445
+scale 1000000000
+level 1 term 0 weight 132455
+level 1 term 1 weight 4996699
+level 1 term 3 weight 21147
+level 1 term 5 weight 61489749
+level 2 term 0 weight 408920
+level 2 term 1 weight 14195761
+level 2 term 2 weight 245034
+level 2 term 3 weight 19900610
+level 2 term 4 weight 20490304
+level 2 term 11 weight 430790
+level 2 term 12 weight 3121305
+level 3 term 0 weight 634817
+level 3 term 1 weight 3587913
+level 3 term 3 weight 1650318
+level 3 term 4 weight 561888
+level 3 term 5 weight 123292
+level 3 term 11 weight 48319
+level 3 term 12 weight 2023292
+level 4 term 0 weight 11144486
+level 4 term 1 weight 39502
+level 4 term 3 weight 34968
+level 4 term 4 weight 89812
+level 4 term 11 weight 179268
+level 5 term 0 weight 101888
+level 5 term 1 weight 5592509
+level 5 term 3 weight 6350981
+level 5 term 4 weight 1832892
+level 5 term 5 weight 1403322
+level 5 term 12 weight 5331007
+level 6 term 0 weight 9093969
+level 6 term 1 weight 21581107
+level 7 term 0 weight 3133472
+level 7 term 1 weight 54734853
+level 7 term 2 weight 2289823
+level 7 term 3 weight 5998953
+level 7 term 4 weight 65524369
+level 7 term 5 weight 331311
+level 7 term 11 weight 621513
+level 8 term 0 weight 1063880
+level 8 term 1 weight 18552721
+level 8 term 2 weight 21292924
+level 8 term 3 weight 37748962
+level 8 term 4 weight 100668
+level 8 term 5 weight 625568
+level 8 term 12 weight 8529814
+level 9 term 0 weight 58211760
+level 9 term 1 weight 63094860
+level 9 term 2 weight 39403877
+level 9 term 3 weight 51389497
+level 9 term 4 weight 16264993
+level 9 term 5 weight 15753218
+level 9 term 6 weight 114472
+level 9 term 7 weight 2460846
+level 9 term 10 weight 76492380
+level 9 term 11 weight 14691429
+level 9 term 12 weight 56128259
+stage 7 priority 33653300 ordinary 41435145
+expanded 8 trials 412923947 prices 2818095
+stage 8 priority 9296658 ordinary 70557540
+expanded 9 trials 565451168 prices 4186985
+stage 9 priority 13451025 ordinary 112962283
+terminal 6280674 adjacent 99873325
+worst 468145816 claimed 468145816
+upper 468145816/2000000000

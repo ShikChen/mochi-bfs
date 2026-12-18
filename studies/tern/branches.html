@@ -1,0 +1,155 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>糰子大家族 · 多分一支，少幾顆？</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 system-ui,"Noto Sans TC",sans-serif;color:#1a343b;background:#f7f6f1;margin:0 auto;padding:22px 24px;max-width:1120px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+small{font:600 12px/1.6 system-ui;letter-spacing:.13em;color:#44635d}h1{margin:4px 0;font-size:clamp(23px,3vw,32px);line-height:1.3;letter-spacing:.02em}
+main{display:grid;grid-template-columns:1.62fr 1fr;gap:18px;align-items:start}
+article,aside{background:#fff;border:1px solid #d8e0da;border-radius:15px;padding:18px;min-width:0}
+.row{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}button{background:white;font:inherit;font-size:14px;color:#264650;border:1px solid #b9c8c7;border-radius:7px;padding:7px 12px;cursor:pointer;line-height:1.3}
+button:hover{background:#ecf1ef}button[aria-pressed=true]{background:var(--c,#1b514f);color:white;border-color:transparent}button:focus-visible{outline:3px solid #d19126;outline-offset:2px}
+#chart{display:block;width:100%;aspect-ratio:42/33;margin:8px auto;overflow:visible}
+#count{font:700 26px/1.3 system-ui;color:#124945}
+label{font-weight:650}input{width:100%;margin:16px 0 10px;accent-color:#146557}
+p{margin:7px 0;color:#475f60;font-size:14px}h2{font-size:18px;margin:0}strong{color:#103e3a}
+#switches>div{padding:13px 0;border-bottom:1px solid #e2e6e1}
+#switches button{margin:0 0 0 4px;min-width:35px}
+#switches b{color:var(--c);font-size:15px}
+#switches span{display:block;font:13px/1.55 ui-monospace,monospace;color:#476168;margin-top:6px;overflow-wrap:anywhere}
+#legend{display:flex;gap:8px 14px;flex-wrap:wrap;margin:10px 0 2px;font-size:13px}
+i{display:inline-block;width:11px;height:11px;background:var(--ink);border-radius:6px;margin-right:4px}
+#view{margin-top:10px}footer{font-size:13px;color:#475e60;margin:16px 0}
+@media(max-width:795px){main{display:flex;flex-direction:column}article,aside{width:100%;padding:13px}body{padding:14px}#switches>div{padding:9px 0}h1{margin:0}header{gap:8px}button{padding:7px 9px}}
+@media(max-width:380px){body{padding:8px}#switches button{min-width:30px}article,aside{padding:10px}}
+
+#switches button{padding:7px 10px;min-width:38px}#switches .options{margin-top:7px;display:flex;gap:7px}
+#switches .options button{margin:0;flex:1}
+button:disabled{color:#acb3b3;background:repeating-linear-gradient(-45deg,#fff,#fff 3px,#ecefee 4px,#ecefee 5px);cursor:not-allowed}
+#mode{display:flex;gap:6px;margin:10px 0}#mode button{flex:1}
+#summary{background:#eff5ef;border-left:3px solid #196251;padding:9px 12px;font-size:14px}
+#loss{font-size:14px;color:#b24025;font-weight:bold}#switches>div{padding:9px 0}
+@media(max-width:380px){#switches button{padding:8px 5px}}
+</style>
+<header><div><small>糰子大家族　／　30 × 20 × 20 斜框　·　第 21 回合固定兩點</small><h1>第 23 回合多分一支，最後會少幾顆？</h1></div><button id="download">下載斜框盤面 ↓</button></header>
+<main><article>
+<div class="row"><label id="round" for="time"></label><strong id="count"></strong><button id="rotate">切換直角座標</button></div>
+<div style="font-size:14px;margin-top:8px">選第 23 回合的顆數。下排是第 38 回合的上限。</div><div id="maximum" style="display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-top:9px"></div>
+<div class="row" style="margin-top:8px"><span id="hows" style="font-size:14px"></span><button id="cycle">下一種最佳排法 →</button></div>
+<svg id="chart" role="img" aria-label="入口、糰子和新增分支"></svg>
+<div id="legend"><span><i style="--ink:#184362"></i>本回合</span><span><i style="--ink:#afbfbf"></i>已通過</span><span><i style="--ink:#e9edeb"></i>未抵達</span><span>◇ 原端點</span><span>◆ 新端點</span></div>
+<input id="time" aria-label="回合" type="range" min="1" max="38" value="38">
+<div class="row"><button id="prev">上一回合</button><button id="early">第 21 回合</button><button id="gate">第 23 回合</button><button id="end">第 38 回合</button><button id="next">下一回合</button></div>
+<p id="note"></p>
+</article>
+<aside>
+<div class="row"><h2 id="index"></h2><button id="advance">下一種 →</button></div>
+<p>內側靠近中線，外側遠離中線。同側的上、下兩組不能同時選內側，否則第 21 回合的糰子無路可達。</p>
+<div id="switches"></div>
+<div class="row" style="margin-top:8px"><button id="shift0">左端移位</button><button id="shift1">右端移位</button></div>
+<div id="mode"><button id="plain">直接加枝</button><button id="improve">重排後段</button></div>
+<div id="summary" aria-live="polite"></div>
+<div class="row" style="margin-top:10px"><button id="reset">回原圖</button><button id="demo">試試左上內側</button></div>
+</aside></main><footer>圖上方按鈕可按第 23 回合的顆數，直接載入第 38 回合的最佳盤面。每側的移位鈕會將原端點沿 i 增加 2，清除同側其他新增分支。預設圖中 i 向下、j 向右。菱形指出第 23 回合的位置，切換其他回合仍保留。每次切換都從頭跑四鄰 BFS。下載的文字盤面有 29 列，入口另計。</footer>
+<script>
+const solo=[".........#..########", ".........#..#.#.#.#", ".........##.########", ".........#...##..#.", ".........#####.#.###", ".........#.#.#..#.#", ".........######.#.##", ".........#..#.###.#", ".........#####.#####", ".........#.#.##..#.", ".........#####.#####", ".........#....#.#.#", ".........#.##.######", ".........####.#....", ".......########.####", "......###....##.#.#", ".......##...##.#####", "...........##.#..#.", "......####.##.#.####", "......#.#.#...###.#", "......###.#.#####.##", ".......#.#..#.##...", "......####.##.#.#.##", "......#.#..###..#.#", "......###.####.#.###", ".......###.#.##..#.", "......##############", "......##.#..#.#.#.#", "......#####.########"],input=[".........#..########", ".........#..#.#.#.#", "########.#..########", "#.#.#.#..#...##..#.", "########.#####.#.###", ".#..##...#.#.#..#.#", "###.#.#########.#.##", "#.#..#.#.#..#.###.#", "##.#.#########.#####", "#.###.#..#.#.##..#.", "##############.#####", ".#..#.##.#....#.#.#", "##########.###.#####", "#.#.#....######....", "#####.#########.####", "....#####.....#.#.#", "####.####.##########", "#.#.#.....#.#.#..#.", "################.###", "##..#.#.#..#..#.#.#", "####.############.##", "..###..#..#.##.#...", "##.#########.#..#.##", "#.#..##.#.#.#...#.#", "###.#..######.##.###", ".###..##...###.###.", "####################", "##.#.##.#.##.#.##.#", "####################"],$=id=>document.getElementById(id),key=(x,y)=>(x+2)*64+22+y,moves=[-65,-63,63,65];
+const cells=[];for(let i=1;i<=29;i++)for(let j=-19;j<=19;j++)if(!((i+j)&1))cells.push([i,j,key(i,j)]);
+const bfs=sites=>{
+ let start=key(0,0),queue=[start],d=new Map([[start,1]]);
+ for(let z of queue)for(let t of moves)if(sites.has(z+t)&&!d.has(z+t)){
+    d.set(z+t,d.get(z)+1);queue.push(z+t)
+ }
+ if(d.size!==sites.size+1)throw Error('BFS');return d
+};
+const prevSites=new Set(cells.filter(([i,j])=>input[i-1][Math.floor((j+19)/2)]==='#').map(z=>z[2])),base=bfs(prevSites);
+const tips=new Set([key(16,-8),key(14,8)]),coords=[[14,-8],[14,-6],[18,-8],[18,-6],[12,8],[12,6],[16,8],[16,6]];
+const fixes=[[[12,-6,2],[10,-8,3],[10,-6,0],[4,-4,1],[6,-6,2]],[[4,6,2],[10,6,2],[8,6,0],[8,8,3],[2,4,1],[10,8,0]]];
+const patterns=[];
+for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let c=0;c<4;c++)for(let d=0;d<4;d++)if(Math.min(a,b)<2&&Math.min(c,d)<2)patterns.push([a,b,c,d]);
+const preset=patterns.slice();for(const p of patterns)p.push(0,0);
+for(let l=0;l<2;l++)for(let r=0;r<2;r++)if(l+r)for(let p of preset)if((!l||(!p[0]&&p[1]===1))&&(!r||(!p[2]&&p[3]===1)))patterns.push([...p.slice(0,4),l,r]);
+const table=[75,131,130,130,129,129,128,127];
+const valid=[10,43,104,155,146,85,28,4],best=table.map(()=>[]);
+const value=p=>131-p.slice(0,4).reduce((a,v,j)=>a+(j%2===0?Number(v>0):[0,1,2,2][v]),0);
+patterns.forEach((p,i)=>{
+ let n=2-p[4]-p[5]+p.slice(0,4).reduce((a,b)=>a+[0,1,1,2][b],0);
+ if(value(p)===table[n-1])best[n-1].push(i)
+});
+let shift=[0,0],lone=false,choice=[2,0,0,0],improved=true,round=38,straight=false,added,points,rows,id;
+function build(){
+ const k=new Map();for(let [v,t]of base)if(t>1&&t%2===1)k.set(v,(39-t)/2);
+ added=new Set();
+ coords.forEach(([x,y],i)=>{if(choice[i>>1]&(1<<(i&1))){k.set(key(x,y),8);added.add(key(x,y))}});
+ for(let j=0;j<2;j++)if(improved&&(choice[j*2]&2))for(let [x,y,t]of fixes[j])k.set(key(x,y),t);
+ if(shift[0])k.delete(key(16,-8));if(shift[1])k.delete(key(14,8));
+ let sites=new Set([key(1,-1)]);for(let [v,t] of k)if(t)sites.add(v);
+ for(let [i,j,z]of cells)if(i%2===1&&(i>1||j>2)){
+    let a=moves.map(t=>k.get(z+t)).filter(Boolean);
+    if(Math.max(...a)===1||Math.max(...a)-Math.min(...a)===1)sites.add(z)
+ }
+ rows=Array(29).fill('');for(let [x,y,t]of cells)rows[x-1]+=sites.has(t)?'#':'.';
+ if(lone){rows=solo;sites=new Set(cells.filter(([i,j])=>rows[i-1][Math.floor((j+19)/2)]==='#').map(z=>z[2]));added=new Set([key(16,8)])}
+ points=bfs(sites);id=patterns.findIndex(p=>String(p)===String([...choice,...shift]));
+ let size=[...points.values()].filter(n=>n===23).length;
+ $('maximum').innerHTML='';
+ table.forEach((v,i)=>{
+   let b=document.createElement('button');b.style.padding='6px 0';b.style.fontSize='13px';
+   b.innerHTML=(i+1)+' 顆<br><b>'+v+'</b>';b.setAttribute('aria-pressed',size===i+1);
+   b.title='第 23 回合有 '+(i+1)+' 顆時，第 38 回合最多 '+v+' 顆';
+   b.onclick=()=>{lone=i===0;shift=[0,0];choice=[[0,0,0,0],[0,0,0,0],[1,0,0,0],[3,0,0,0],[3,0,1,0],[3,0,3,0],[3,1,3,0],[3,1,3,1]][i];round=38;improved=true;build()};
+   $('maximum').append(b)
+ });
+ const score=[...points.values()].filter(t=>t===38).length;
+ const optimum=lone?75:value(choice);
+ const list=best[size-1],idx=list.indexOf(id);
+ $('hows').textContent=valid[size-1]+' 種排法，'+(lone?1:list.length)+' 種能達上限'+(!lone&&idx>=0&&list.length>1?'（第 '+(idx+1)+' 種）':'');
+ $('cycle').style.display=lone||list.length===1&&idx===0&&score===optimum?'none':'';
+ $('cycle').textContent=idx>=0&&list.length>1?'下一種最佳排法 →':'看最佳排法';
+ $('cycle').onclick=()=>{round=38;improved=true;select(list[(idx+1)%list.length])};
+ if(improved&&score!==optimum)throw Error('score');
+ $('index').textContent=lone?'單端點範例':'第 '+(id+1)+' ／ 169 種';
+ $('summary').innerHTML='第 23 回合有 <b>'+size+' 顆</b>，第 38 回合有 <b>'+score+' 顆</b>。<br>這組端點的最大值是 <b>'+optimum+' 顆</b>。'+(score<optimum?'重排可多得 '+(optimum-score)+' 顆。':'已達到上限。');
+ $('switches').innerHTML='';
+ choice.forEach((v,i)=>{
+    let g=document.createElement('div'),cls=['左上','左下','右上','右下'][i],x=coords[i*2][0],sign=i<2?'−':'';
+    g.innerHTML='<div class="row"><b>'+cls+'　i = '+x+'</b><small>外 '+sign+'8　內 '+sign+'6</small></div>';
+    let line=document.createElement('div');line.className='options';
+    ['不加','外','內','內外'].forEach((txt,j)=>{
+       let b=document.createElement('button');b.textContent=txt;b.setAttribute('aria-label',cls+txt);b.setAttribute('aria-pressed',v===j);
+       b.disabled=(j>=2&&choice[i^1]>=2);
+       b.onclick=()=>{lone=false;shift[i>>1]=0;choice[i]=j;build();$('switches').children[i].querySelectorAll('button')[j].focus({preventScroll:true})};
+       line.append(b)
+    });g.append(line);$('switches').append(g)
+ });
+ for(let i=0;i<2;i++)$('shift'+i).setAttribute('aria-pressed',!!shift[i]);
+ for(let name of ['mode','switches','shift0','shift1'])$(name).style.display=lone?'none':(name==='mode'?'flex':'');
+ $('advance').textContent=lone?'回到雙端點':'下一種 →';
+ $('plain').setAttribute('aria-pressed',!improved);$('improve').setAttribute('aria-pressed',improved);draw()
+}
+function draw(){
+ let parts=[],n=0;
+ for(let [i,j,z]of [[0,0,key(0,0)],...cells]){
+   let [x,y]=straight?[(i+j)/2+11,(i-j)/2+11]:[j+21,i+2],v=points.get(z),hot=v===round;
+   if(hot)n++;
+   let c=hot?'#184362':v?(v<round?'#b6c7c4':'#e6ebe8'):'#f1f2ef',radius=(hot?.62:v?.49:.25)*(straight?.74:1);
+   let mark='<circle fill="'+c+'" r="'+radius+'"/>';
+   if((tips.has(z)&&v===23)||added.has(z))mark='<path d="M0 -.65L.65 0 0 .65 -.65 0Z" stroke="'+(added.has(z)?'#ae371f':'#246850')+'" stroke-width=".14" fill="'+(hot?'#184362':added.has(z)?'#ec7453':'white')+'"/>';
+   if(i===0)mark+='<text font-size="1.1" y=".33" text-anchor="middle" font-weight="bold" fill="'+(hot?'white':'#1d393d')+'">S</text>';
+   parts.push('<g transform="translate('+x+' '+y+')"><title>('+i+', '+j+') '+(v?'第 '+v+' 回合':'空')+'</title>'+mark+'</g>')
+ }
+ $('chart').setAttribute('viewBox',straight?'0 0 36 36':'0 0 42 33');$('chart').innerHTML=parts.join('');
+ $('time').value=round;$('round').textContent='第 '+round+' 回合';$('count').textContent=n+' 顆';$('rotate').textContent=straight?'切換斜座標':'切換直角座標';
+ $('note').textContent=lone?'第 23 回合只剩一顆，它的子孫沿後方穿越中線，仍能在第 38 回合占 75 格。':round===38?'切換「直接加枝」與「重排後段」，觀察上方兩組能救回幾顆。':'回到第 38 回合看最後的計分位置。'
+}
+function select(i){lone=false;choice=patterns[i].slice(0,4);shift=patterns[i].slice(4);build()}
+for(let i=0;i<2;i++)$('shift'+i).onclick=()=>{lone=false;shift[i]^=1;choice[2*i]=0;choice[2*i+1]=shift[i];build()};
+$('advance').onclick=()=>select(lone?0:(id+1)%169);$('reset').onclick=()=>select(0);
+$('demo').onclick=()=>{lone=false;shift=[0,0];choice=[2,0,0,0];improved=false;round=38;build()};
+$('plain').onclick=()=>{improved=false;build()};$('improve').onclick=()=>{improved=true;build()};
+$('rotate').onclick=()=>{straight=!straight;draw()};$('time').oninput=e=>{round=+e.target.value;draw()};
+for(let [b,f] of Object.entries({prev:n=>Math.max(n-1,1),next:n=>Math.min(n+1,38),early:n=>21,gate:n=>23,end:n=>38}))$(b).onclick=()=>{round=f(round);draw()};
+$('download').onclick=()=>{
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/plain'}));a.download='tips-'+(lone?'single':id+1)+(improved?'-best':'-plain')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+build();
+</script></html>

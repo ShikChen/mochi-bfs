@@ -1,0 +1,43 @@
+level 0 a,b 18 24
+  m=0  cells= 593  D=43  last=187
+  m=1  cells= 561  D=41  last=176
+  m=2  cells= 568  D=43  last=179
+  m=3  cells= 534  D=41  last=170
+  m=4  cells= 559  D=43  last=179
+  m=5  cells= 529  D=43  last=168
+  m=6  cells= 534  D=43  last=171
+  m=7  cells= 506  D=41  last=162
+level 1 a,b 24 36
+  m=0  cells=1182  D=65  last=366
+  m=1  cells=1114  D=65  last=350
+  m=2  cells=1149  D=65  last=357
+  m=3  cells=1087  D=65  last=341
+  m=4  cells=1151  D=65  last=355
+  m=5  cells=1084  D=65  last=339
+  m=6  cells=1116  D=63  last=346
+  m=7  cells=1057  D=65  last=330
+level 2 a,b 36 48
+  m=0  cells=2364  D=99  last=723
+  m=1  cells=2301  D=99  last=701
+  m=2  cells=2302  D=99  last=707
+  m=3  cells=2241  D=99  last=685
+  m=4  cells=2296  D=99  last=707
+  m=5  cells=2234  D=99  last=685
+  m=6  cells=2234  D=99  last=691
+  m=7  cells=2174  D=99  last=669
+level 3 m=7 (145, 1354)
+level 4 m=7 (215, 2730)
+level 5 m=7 (309, 5492)
+level 6 m=7 (451, 11028)
+sealed 288 384 (927, 44112)
+limit of the construction 29/144
+Small board, independent queue BFS
+unreached 0 reached 18060026 5173 5173 area 26759929 T 5317319 at round 12608 last 5317319 rounds 12608 ratio 0.1987045257108
+Large board, bitset BFS before and after the boundary changes
+side 13077 area 171007929 reachable 115736169 stranded 91940
+T 34186036 round 32998 last 34186036 rounds 32998 5T-area -77749 ratio 0.19990906971337
+side 13077 area 171007929 reachable 115788989 stranded 4068
+T 34203656 round 32998 last 34203656 rounds 32998 5T-area 10351 ratio 0.200012105871418
+Large board, independent queue BFS
+unreached 4068 reached 115788989 13077 13077 area 171007929 T 34203656 at round 32998 last 34203656 rounds 32998 ratio 0.2000121058714
+All checks passed

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 · 最後十步</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ed;color:#193936;font:16px/1.6 system-ui,"Noto Sans TC",sans-serif}
+main{max-width:967px;margin:auto;padding:28px 23px}
+h1,h2,p{margin:0 0 .42em}h1{font-size:clamp(27px,3.7vw,40px);letter-spacing:-.04em;line-height:1.22}
+h2{font-size:20px}.sub{font-size:13px;color:#466662;font-weight:700;letter-spacing:.09em}
+nav,.controls,.panes,.scale,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{justify-content:space-between;margin:20px 0 12px}button{border:1px solid #8da49c;border-radius:8px;font:inherit;color:inherit;padding:6px 15px;cursor:pointer;background:#fffefa}
+button[aria-pressed=true]{background:#183d38;color:white}button:focus-visible,input:focus-visible{outline:3px solid #d27624}
+.panes{align-items:stretch;gap:14px}.card{border:1px solid #dcded0;background:#fffefa;padding:15px 18px;border-radius:14px;flex:1;min-width:260px}
+.scores{display:flex;justify-content:space-between;font-size:15px;font-weight:600}.scores b{font-size:22px;line-height:1.2}
+canvas{display:block;width:100%;height:auto;aspect-ratio:1}
+.note{font-size:14px;color:#476360} .legend{font-size:14px;margin:10px 0 0;justify-content:center;gap:5px 18px}
+i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
+.scale{margin:17px 0 8px}.scale input{flex:1;min-width:95px;accent-color:#116559}
+#info{min-height:27px;text-align:center;margin:8px 0;color:#416561;font-size:14px}
+footer{margin-top:18px;border-radius:14px;background:#e3ede4;padding:16px 21px}
+output,b{font-variant-numeric:tabular-nums}#answer{font-size:18px;font-weight:700}
+@media(max-width:600px){main{padding:16px 10px}.panes{gap:5px}.card{min-width:0;padding:9px 4px}.scores{display:block;text-align:center;font-size:14px}.scores b{display:block}button{padding:5px 9px}}
+</style>
+<main>
+<div class="sub">糰子大家族　／　第 8 張基本圖</div>
+<h1>最後十步，能多幾顆？</h1>
+<p class="note">兩張圖從同一個 S 出發，前 12 回合的位置完全相同。虛線標出基本圖遠端，外側的新格可以放進整張大圖入口旁的空白帶。</p>
+<nav><div class="controls"><button id="short">失去 3 顆</button><button id="long">失去 6 顆</button></div><strong id="delta"></strong></nav>
+<div class="panes">
+<article class="card"><div class="scores">原圖<b id="a"></b></div><canvas width="840" height="840" id="left" aria-label="原本的盤面"></canvas></article>
+<article class="card"><div class="scores">改圖<b id="b"></b></div><canvas width="840" height="840" id="right" aria-label="替換後的盤面"></canvas></article>
+</div>
+<div class="legend"><span><i style="background:#155a59"></i>本回合</span><span><i style="background:#cd502a"></i>失去的原目標</span><span><i style="background:#108858"></i>新增的目標</span><span><i style="background:#d1d9d1"></i>其他可走格</span></div>
+<div class="scale"><label for="round" id="rlabel">第 22 回合</label><input type="range" min="12" max="22" value="22" id="round"><button id="reset">回到末回合</button></div>
+<p id="info">點選任一格，比較它在兩個盤面的抵達時間。</p>
+<footer>
+<h2>如果有很多個地方可以換</h2>
+<div class="scale"><label for="budget">最多失去 <b id="limit">12</b> 顆</label><input id="budget" type="range" min="0" max="36" value="12"></div>
+<p id="answer"></p><div class="note" id="how"></div>
+</footer>
+<p class="note" style="margin-top:12px">這裡的回合從基本圖入口算起。完整定理適用於 96 層構造、固定到倒數第十步的情形。數據由本頁直接做四鄰 BFS 計算，可離線操作。</p>
+</main>
+<script>
+"use strict";
+const all=[[[0,0],[1,-1],[1,3],[1,5],[1,7],[1,9],[1,11],[2,0],[2,4],[2,6],[2,8],[2,10],[3,-9],[3,-7],[3,-5],[3,-3],[3,1],[3,3],[3,5],[3,7],[3,9],[3,11],[3,13],[4,-8],[4,-6],[4,-4],[4,0],[4,4],[4,6],[4,8],[4,12],[5,-11],[5,-9],[5,-7],[5,-5],[5,-3],[5,1],[5,3],[5,5],[5,7],[5,9],[5,11],[5,13],[6,-10],[6,-6],[6,-4],[6,0],[6,4],[6,8],[6,10],[6,12],[7,-11],[7,-9],[7,-7],[7,-3],[7,1],[7,3],[7,7],[7,11],[7,13],[8,-10],[8,-8],[8,-6],[8,0],[8,6],[8,10],[8,12],[9,-11],[9,-9],[9,-5],[9,-3],[9,1],[9,3],[9,5],[9,9],[9,11],[9,13],[10,-10],[10,-8],[10,-4],[10,-2],[10,0],[10,2],[10,4],[11,-11],[11,-9],[11,-7],[11,-3],[11,-1],[11,5],[11,9],[11,11],[11,13],[12,-4],[12,6],[12,10],[12,12],[13,-11],[13,-9],[13,-5],[13,-3],[13,1],[13,3],[13,7],[13,11],[13,13],[14,-10],[14,-6],[14,-4],[14,-2],[14,2],[14,8],[14,10],[14,12],[15,-11],[15,-9],[15,-7],[15,-5],[15,-3],[15,-1],[15,1],[15,3],[15,5],[15,9],[15,11],[15,13],[16,-10],[16,-8],[16,0],[16,2],[16,6],[16,8],[16,12],[17,-11],[17,-9],[17,-7],[17,-5],[17,-3],[17,-1],[17,1],[17,3],[17,5],[17,7],[17,9],[17,11],[17,13],[18,-10],[18,-8],[18,-6],[18,-2],[18,0],[18,2],[18,6],[18,8],[18,10],[19,-11],[19,-9],[19,-7],[19,-5],[19,-3],[19,-1],[19,1],[19,3],[19,5],[19,7],[19,9],[19,11]],[[0,0],[1,-1],[1,3],[1,5],[1,7],[1,9],[1,11],[2,0],[2,4],[2,6],[2,8],[2,10],[3,-9],[3,-7],[3,-5],[3,-3],[3,1],[3,3],[3,5],[3,7],[3,9],[3,11],[3,13],[4,-8],[4,-6],[4,-4],[4,0],[4,4],[4,6],[4,8],[4,12],[5,-11],[5,-9],[5,-7],[5,-5],[5,-3],[5,1],[5,3],[5,5],[5,7],[5,9],[5,11],[5,13],[6,-10],[6,-6],[6,-4],[6,0],[6,4],[6,8],[6,10],[6,12],[7,-11],[7,-9],[7,-7],[7,-3],[7,1],[7,3],[7,7],[7,11],[7,13],[8,-10],[8,-8],[8,-6],[8,0],[8,6],[8,10],[8,12],[9,-11],[9,-9],[9,-5],[9,-3],[9,1],[9,3],[9,5],[9,9],[9,11],[9,13],[10,-10],[10,-8],[10,-4],[10,-2],[10,0],[10,2],[10,4],[11,-11],[11,-9],[11,-7],[11,-3],[11,-1],[11,5],[11,9],[11,11],[11,13],[12,-4],[12,-2],[12,6],[12,10],[12,12],[13,-11],[13,-9],[13,-5],[13,-3],[13,1],[13,3],[13,7],[13,11],[13,13],[14,-10],[14,-6],[14,-4],[14,-2],[14,2],[14,8],[14,10],[14,12],[15,-11],[15,-9],[15,-7],[15,-5],[15,-3],[15,1],[15,3],[15,5],[15,9],[15,11],[15,13],[16,-10],[16,-8],[16,-2],[16,0],[16,2],[16,6],[16,8],[16,12],[17,-11],[17,-9],[17,-7],[17,-5],[17,-3],[17,-1],[17,1],[17,3],[17,5],[17,7],[17,9],[17,11],[17,13],[18,-10],[18,-8],[18,-6],[18,-2],[18,2],[18,6],[18,8],[18,10],[19,-11],[19,-9],[19,-7],[19,-5],[19,-3],[19,-1],[19,1],[19,3],[19,5],[19,7],[19,9],[19,11],[20,-4],[20,0],[21,-5],[21,-3],[21,-1],[21,1]],[[0,0],[1,-1],[1,3],[1,5],[1,7],[1,9],[1,11],[2,0],[2,4],[2,6],[2,8],[2,10],[3,-9],[3,-7],[3,-5],[3,-3],[3,1],[3,3],[3,5],[3,7],[3,9],[3,11],[3,13],[4,-8],[4,-6],[4,-4],[4,0],[4,4],[4,6],[4,8],[4,12],[5,-11],[5,-9],[5,-7],[5,-5],[5,-3],[5,1],[5,3],[5,5],[5,7],[5,9],[5,11],[5,13],[6,-10],[6,-6],[6,-4],[6,0],[6,4],[6,8],[6,10],[6,12],[7,-11],[7,-9],[7,-7],[7,-3],[7,1],[7,3],[7,7],[7,11],[7,13],[8,-10],[8,-8],[8,-6],[8,0],[8,6],[8,10],[8,12],[9,-11],[9,-9],[9,-5],[9,-3],[9,1],[9,3],[9,5],[9,9],[9,11],[9,13],[10,-10],[10,-8],[10,-4],[10,-2],[10,0],[10,2],[10,4],[11,-11],[11,-9],[11,-7],[11,-3],[11,-1],[11,5],[11,9],[11,11],[11,13],[12,-4],[12,-2],[12,6],[12,10],[12,12],[13,-11],[13,-9],[13,-7],[13,-5],[13,-3],[13,1],[13,3],[13,7],[13,11],[13,13],[14,-10],[14,-8],[14,-4],[14,2],[14,8],[14,10],[14,12],[15,-11],[15,-9],[15,-5],[15,-3],[15,-1],[15,1],[15,3],[15,5],[15,9],[15,11],[15,13],[16,-10],[16,-8],[16,-6],[16,-2],[16,0],[16,2],[16,6],[16,8],[16,12],[17,-11],[17,-9],[17,-7],[17,-1],[17,1],[17,3],[17,5],[17,7],[17,9],[17,11],[17,13],[18,-10],[18,-8],[18,0],[18,2],[18,6],[18,8],[18,10],[19,-11],[19,-9],[19,-7],[19,-5],[19,-3],[19,-1],[19,1],[19,3],[19,5],[19,7],[19,9],[19,11],[20,-10],[20,-6],[20,-2],[20,2],[21,-11],[21,-9],[21,-7],[21,-5],[21,-3],[21,-1],[21,1],[21,3]]], $=s=>document.getElementById(s),key=(x,y)=>x+100*y;
+function bfs(points){
+ const cells=new Set(points.map(([i,j])=>key((i+j)/2,(i-j)/2)));
+ const dist=new Map([[0,0]]), queue=[0];
+ for(let at=0;at<queue.length;at++){
+    const p=queue[at];
+    for(const d of [1,-1,100,-100]){
+        let q=p+d;
+        if(cells.has(q)&&!dist.has(q)){dist.set(q,dist.get(p)+1);queue.push(q)}
+    }
+ }
+ if(dist.size!==cells.size)throw Error("Disconnected board");
+ return dist;
+}
+const maps=all.map(bfs);
+let mode=2,choice=null;
+const xs=all.flat().map(([i,j])=>(i+j)/2),ys=all.flat().map(([i,j])=>(i-j)/2);
+const lo=Math.min(...xs,...ys)-1,hi=Math.max(...xs,...ys)+1,u=840/(hi-lo+1);
+function draw(id,index,r){
+ const ctx=$(id).getContext("2d"),M=maps[index],N=maps[index?0:mode];
+ ctx.clearRect(0,0,840,840);let count=0;
+ for(let x=lo;x<=hi;x++)for(let y=lo;y<=hi;y++){
+   let p=key(x,y),t=M.get(p),X=(x-lo+.5)*u,Y=(y-lo+.5)*u;
+   if(t===r)count++;
+   ctx.fillStyle=t===undefined?"#f5f4ec":t===r?(r===21&&N.get(p)!==r?(index?"#108858":"#cd502a"):"#155a59"):t>r?"#d1d9d1":"#e0e7e1";
+   if(t===r){ctx.beginPath();ctx.arc(X,Y,u*.44,0,2*Math.PI);ctx.fill()}
+   else ctx.fillRect(X-u*.423,Y-u*.423,u*.846,u*.846);
+   if(!p){ctx.fillStyle="#122e28";ctx.font="bold "+u*.68+"px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("S",X,Y+1)}
+   if(choice&&choice[0]===x&&choice[1]===y){ctx.strokeStyle="#d99c00";ctx.lineWidth=5;ctx.strokeRect(X-u*.46,Y-u*.46,u*.92,u*.92)}
+ }
+ ctx.strokeStyle="#a08350";ctx.lineWidth=2.8;ctx.setLineDash([7,6]);ctx.beginPath();
+ const b=(20-2*lo+1)*u;ctx.moveTo(b-840,840);ctx.lineTo(840,b-840);ctx.stroke();ctx.setLineDash([]);
+ return count
+}
+function refresh(){
+ let r=+$("round").value-1;
+ $("rlabel").textContent="第 "+(r+1)+" 回合";
+ $("a").textContent=draw("left",0,r)+" 顆";$("b").textContent=draw("right",mode,r)+" 顆";
+ $("short").setAttribute("aria-pressed",String(mode===1));$("long").setAttribute("aria-pressed",String(mode===2));
+ const before=maps[0],after=maps[mode],lost=[...before].filter(([p,d])=>d===21&&after.get(p)!==21).length,added=[...after].filter(([p,d])=>d===21&&before.get(p)!==21).length;
+ $("delta").textContent="末回合補進 "+added+" 顆，淨增 "+(added-lost)+" 顆";
+ if(choice){
+   const [x,y]=choice,p=key(x,y),show=m=>m.has(p)?"第 "+(m.get(p)+1)+" 回合":"空格";
+   $("info").textContent="斜座標 ("+(x+y)+", "+(x-y)+")　原圖 "+show(before)+"　改圖 "+show(after);
+ }
+}
+function budget(){
+ const n=+$("budget").value,a=Math.floor(n/6),b=Number(n%6>=3);
+ $("limit").textContent=n;$("answer").textContent="最多淨增 "+(a*3+b)+" 顆";
+ $("how").textContent="把 "+a+" 處換成淨增三顆的版本，另有 "+b+" 處淨增一顆。共失去 "+(6*a+3*b)+" 顆，補進 "+(9*a+4*b)+" 顆。";
+}
+for(const id of ["left","right"])$(id).onclick=e=>{
+ const b=$(id).getBoundingClientRect();choice=[Math.floor((e.clientX-b.left)/b.width*840/u)+lo, Math.floor((e.clientY-b.top)/b.height*840/u)+lo];refresh()
+};
+$("short").onclick=()=>{mode=1;refresh()};$("long").onclick=()=>{mode=2;refresh()};
+$("round").oninput=refresh;$("budget").oninput=budget;$("reset").onclick=()=>{$("round").value=22;refresh()};
+budget();refresh();
+</script></html>

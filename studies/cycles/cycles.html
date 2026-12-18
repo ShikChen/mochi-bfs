@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>糰子大家族｜第二條路算幾次？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,sans-serif;color:#182f42;background:#f2f5f6}
+main{max-width:1000px;margin:auto;padding:clamp(12px,3vw,36px)}
+header{color:#0b6f66;letter-spacing:.1em;font-weight:750}
+h1{margin:4px 0;font-size:clamp(26px,4.5vw,40px);line-height:1.3}p{margin:.5em 0 1em}
+nav,.key{display:flex;gap:8px;flex-wrap:wrap}button{color:inherit;background:white;border:1px solid #c2d2dc;border-radius:9px;padding:7px 13px;font:inherit;cursor:pointer}
+button:hover,button:focus-visible{background:#def4ed;outline:2px solid #168173}
+article{display:grid;grid-template-columns:1.6fr 1fr;background:white;margin:18px 0;border-radius:16px;overflow:hidden;border:1px solid #d4e1e4}
+figure{margin:0;padding:12px 15px}aside{padding:22px;background:#132f3e;color:white}
+svg{display:block;width:100%;touch-action:manipulation}svg g[role]{cursor:pointer}g[role]:hover .ring,g[role]:focus .ring{stroke:#1ba18c;stroke-width:2}
+.key{font-size:14px;gap:4px 16px;justify-content:center}.key span{white-space:nowrap}
+dl{margin:0}dl div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #426072;padding:5px 0}
+dd{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;margin:0}h2{margin:0 0 8px;font-size:19px}
+#sum{font-size:22px;color:#8aefd9;display:block;margin-top:14px;font-weight:700}
+#note{margin-bottom:0;color:#e0edf2}.fine{font-size:14px;color:#506579}
+@media(max-width:730px){article{grid-template-columns:1fr}aside{padding:16px}figure{padding:7px}nav{gap:6px}button{padding:6px 9px}}
+</style>
+<main><header>糰子大家族 ／ 連通性實驗</header>
+<h1>第二條路算幾次？</h1>
+<p>點一下格點，依序切換成高標號中心、低標號中心、空點。試著把兩個綠點之間的一條路封起來，再封第二條。</p>
+<nav><button id="two">兩條路</button><button id="one">封一條</button><button id="none">全部截斷</button><button id="hole">大迴圈</button><button id="clear">清空</button></nav>
+<article><figure><svg id="view" viewBox="0 0 560 400" aria-label="可編輯的六欄四列格點"></svg>
+<div class="key"><span style="color:#007267">● 高標號中心</span><span style="color:#ae3828">× 低標號中心</span><span style="color:#395d8c">◆ 輔助白點</span><span style="color:#995913">◇ 四邊形</span><span style="color:#7542b7">● 洞裡的點</span></div></figure>
+<aside aria-live="polite"><h2>全圖計數</h2>
+<dl><div><dt>頂點數 V</dt><dd id="v"></dd></div><div><dt>邊數 E</dt><dd id="e"></dd></div><div><dt>連通分量 c</dt><dd id="c"></dd></div><div><dt>有界面 E − V + c</dt><dd id="faces"></dd></div><div><dt>其中的四邊形 P</dt><dd id="p"></dd></div><div><dt>八方向數出的洞 h</dt><dd id="h"></dd></div></dl>
+<strong id="sum"></strong><p id="note"></p></aside></article>
+<p>每個小方格的四角至少有一個高標號中心，且沒有低標號中心時，就在中央畫出藍色菱形，並接往所有綠點。只有一條邊的藍點也計入頂點數。</p>
+<p>選「大迴圈」看紫色區域。紫色表示無法經由空位連到外界的點。計算時，在原棋盤上沿八個方向搜尋，包括對角線。圖上的格線已旋轉 45 度。</p><p class="fine">這是從 BFS 抽出的輔助圖。自由編輯的配置未必來自真實盤面。真實盤面的非空高標號集合都必須連通，因而 E − V − P 至少為 −1。</p></main>
+<script>
+const $=id=>document.getElementById(id), X=i=>80*(1+i%6),Y=i=>80*(1+Math.floor(i/6));
+const dot=(x,y,r,color)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>';
+let A=Array(24);
+function reset(name){
+ A.fill(0);
+ if(name==='hole'){for(const i of [2,7,9,14])A[i]=1}
+ else if(name!=='clear'){A[8]=A[9]=1;if(name!=='two')A[2]=2;if(name==='none')A[14]=2}
+ draw();
+}
+// Original 8-neighbour moves in the rotated coordinate system.
+function holes(good) {
+ const key=(x,y)=>x+15*y, visited=new Set();
+ for(let i=0;i<24;i++)if(A[i]===1)visited.add(key(X(i)/40,Y(i)/40));
+ for(let i of good)visited.add(key(i%7*2+1,Math.floor(i/7)*2+1));
+ let h=-1,glow='';
+ for(let y=0;y<=10;y++)for(let x=y%2;x<=14;x+=2){
+  if(visited.has(key(x,y)))continue;
+  h++;
+  const q=[[x,y]];
+  visited.add(key(x,y));
+  for(let [a,b] of q){
+   if(h)glow+=dot(40*a,40*b,27,'#e0ceff');
+   for(let [i,j] of [[1,1],[1,-1],[-1,1],[-1,-1],[2,0],[0,2],[-2,0],[0,-2]]){
+    let u=a+i,v=b+j;
+    if(u<0||u>14||v<0||v>10||visited.has(key(u,v)))continue;
+    visited.add(key(u,v));
+    q.push([u,v]);
+   }
+  }
+ }
+ return {h,glow};
+}
+function draw(){
+ let C=A.filter(x=>x===1).length,V=C,E=0,P=0;
+ const d=A.map((_,i)=>i),root=x=>x===d[x]?x:root(d[x]),good=new Set();
+ let grid='',poly='',lines='',nodes='';
+ for(let x=80;x<560;x+=80)grid+='<path d="M'+x+' 40v320"/>';
+ for(let y=80;y<400;y+=80)grid+='<path d="M40 '+y+'h480"/>';
+ for(let x=0;x<=6;x++)for(let y=0;y<=4;y++){
+  let a=[];for(let i of [x-1,x])for(let j of [y-1,y])if(i>=0&&i<6&&j>=0&&j<4&&A[i+6*j])a.push(i+6*j);
+  if(!a.length||a.some(i=>A[i]===2))continue;
+  good.add(x+7*y);V++;
+  let u=80*x+40,v=80*y+40;
+  for(let i of a){E++;if(root(i)!==root(a[0])){C--;d[root(i)]=root(a[0])}
+   lines+='<path d="M'+u+' '+v+' L'+X(i)+' '+Y(i)+'"/>'}
+  nodes+='<path d="M'+u+' '+v+'l0 -8 8 8 -8 8 -8 -8z" fill="#42659a"/>';
+ }
+ for(let i=0;i<24;i++){
+  const x=X(i),y=Y(i),t=A[i],k=i%6+7*Math.floor(i/6);
+  if(t===1){
+   if(i%6<5&&A[i+1]===1&&good.has(k+1)&&good.has(k+8)){P++;poly+='<path d="M'+x+' '+y+'l40 -40 40 40 -40 40z"/>'}
+   if(i<18&&A[i+6]===1&&good.has(k+7)&&good.has(k+8)){P++;poly+='<path d="M'+x+' '+y+'l40 40 -40 40 -40 -40z"/>'}
+  }
+  nodes+='<g tabindex="0" role="button" data-i="'+i+'" aria-label="第'+(Math.floor(i/6)+1)+'列第'+(i%6+1)+'欄 '+['空點','高標號','低標號'][t]+'" transform="translate('+x+' '+y+')"><circle class="ring" r="32" fill="transparent"/>'+dot(0,0,t?17:5,['#b6cad3','#057c6b','#c54e35'][t])+(t===2?'<path d="M-7 -7L7 7M-7 7L7 -7" stroke="white" stroke-width="4"/>':'')+'</g>';
+ }
+ const {h,glow}=holes(good);
+ if(h!==E-V+C-P)throw Error('Counts disagree');
+ $('view').innerHTML='<g stroke="#dce5ea">'+grid+'</g><g fill="#ffe0a1">'+poly+'</g><g stroke="#47718b" stroke-width="3">'+lines+'</g>'+glow+nodes;
+ for(const [id,value] of Object.entries({v:V,e:E,c:C,faces:E-V+C,p:P,h}))$(id).textContent=value;
+ $('sum').textContent='E − V − P = '+(E-V-P)+' = h − c';
+ $('note').textContent=C===0?'先放入一個綠點。':C>1?'綠點已分成多塊，無法全部沿高標號格回到同一起點。':E-V+C>P?'圖中另有較大的有界面，所以這次的不等式是嚴格的。':P?'綠點已相連。橙色四邊形的兩條路中，有一條對連通性沒有額外貢獻。':'綠點已相連，圖中沒有迴圈。';
+}
+function change(e){
+ let node=e.target.closest('[data-i]');if(!node)return;
+ let i=+node.dataset.i;A[i]=(A[i]+1)%3;draw();
+ if(e.type==='keydown')$('view').querySelector('[data-i="'+i+'"]').focus();
+}
+$('view').onclick=change;
+$('view').onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();change(e)}};
+for(let b of document.querySelectorAll('button'))b.onclick=()=>reset(b.id);
+reset('two');
+</script></html>

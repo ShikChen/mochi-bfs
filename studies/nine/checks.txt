@@ -1,0 +1,41 @@
+pivot96.txt nodes 1872 different leaves 16 BFS boards 87
+forks [((0, -4, -4), 1), ((0, -2, -4), 6), ((0, -2, -2), 196), ((0, -2, 0), 68), ((0, 0, -4), 3), ((0, 0, -2), 886), ((2, -4, -4), 2), ((2, -4, -2), 1), ((2, -2, -4), 8), ((2, -2, -2), 219), ((2, -2, 0), 453), ((2, 0, -4), 1), ((2, 0, -2), 4), ((2, 0, 0), 8)]
+W0 B0 D 5762982905897134 4012780453137882 9775763359034801
+final counts [4689619466772426634169759490076, 4689619466772425006672491721455, 4689619466772425465498928494258, 4689619466772423838001660725638, 4689619466772425465498928494257, 4689619466772423838001660725637, 4689619466772424296828097498439, 4689619466772422669330829729820]
+exact 9379238933544849303500589219895/46251170313103538705905221260376 percent 20.27892239277584908726671635
+Options [2, 4, 6, 7, 7, 4, 5, 5, 3, 4, 6, 7, 4, 4, 5, 6]
+Far side 2 W 18 goals 2 launch j [0, 2]
+Far side 3 W 18 goals 13 launch j [0, 2, 4, 6]
+Far side 4 W 20 goals 13 launch j [-2, 0, 2, 4]
+Far side 5 W 18 goals 12 launch j [-4, -2, 0]
+Far side 7 W 20 goals 11 launch j [6, 8]
+Far side 8 W 20 goals 11 launch j [-2, 0]
+Far side 11 W 20 goals 12 launch j [0, 2, 4]
+Far side 12 W 20 goals 15 launch j [-4, 6]
+Far side 14 W 20 goals 10 launch j [-4]
+Far side 15 W 20 goals 10 launch j [-4]
+Far side 16 W 22 goals 10 launch j [-6]
+Total far-side sites 119 launches 25
+Groups 15 leaf occurrences 1920 with interfaces 1920 patterns 14
+Type 2 corner route, blocked at steps 9 and 10, unblocked: 40 149 3
+Not excluded: 94 target types and 19 launch types
+Loss bound verified: E <= 2 times number of old goals lost; E > 0 implies at least two lost.
+Tiny cases 120 assignments 42773 positive cases 26 positive with required row 12
+Reverse tables 38 max frontier 872736 sum of frontiers 92578870 max cached 1505113
+Group (1, 2) standard copies 32 total 96 extra 0
+Group (3, 4) standard copies 57 total 117 extra 0
+Group (4, 5) standard copies 25 total 125 extra 0
+Group (4, 5) deep copies 25 total 125 extra 0
+Group (1, 2, 1, 6, 4, 7) standard copies 2 total 329 extra 0
+Group (1, 6) standard copies 185 total 101 extra 0
+Group (4, 7) standard copies 350 total 132 extra 0
+Group (2, 8) standard copies 157 total 109 extra 0
+Group (9, 6) standard copies 38 total 96 extra 0
+Group (6, 8) standard copies 23 total 114 extra 0
+Group (4, 10) standard copies 42 total 138 extra 0
+Group (11, 4) standard copies 22 total 123 extra 0
+Group (11, 4, 12, 13) standard copies 9 total 270 extra 0
+Group (3, 4, 14, 15, 12, 16) standard copies 1 total 387 extra 0
+Group (2, 8, 11, 4) standard copies 1 total 232 extra 0
+Forward tables 38 max frontier 538703 sum of frontiers 94606990 max cached 1465826
+Verified. The boundary tables agree in both directions.

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>糰子大家族｜指定回合的密度範圍</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f1eb;color:#172e35;font:16px/1.6 system-ui,sans-serif;margin:0}
+main{max-width:920px;margin:auto;padding:clamp(12px,4vw,40px)}header{letter-spacing:2px;font-size:14px;color:#516367}
+h1{font-size:clamp(23px,4vw,33px);margin:6px 0 10px;font-weight:700}
+p{margin:9px 0}section{background:white;border-radius:14px;padding:clamp(12px,3vw,24px);margin-top:18px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);margin:0;gap:8px}dt{color:#4d5f67}dd{margin:0;font-size:clamp(16px,4vw,31px);font-weight:600;font-variant-numeric:tabular-nums}
+.lo{color:#12675c}.hi{color:#aa4322}button{font:inherit;color:#253d46;background:#edf2f2;padding:4px 11px;margin:5px 5px 3px 0;border:none;border-radius:7px;cursor:pointer}
+button:hover,button:focus-visible{background:#cbdede}svg{width:100%;display:block;touch-action:pan-y;cursor:crosshair}
+input{width:100%;accent-color:#173842}footer{padding:10px 2px;color:#4b6168;font-size:14px}
+@media(max-width:550px){body{font-size:14px}dt{font-size:12px}button{padding:3px 8px}}
+</style>
+<main>
+<header>糰子大家族　／　指定回合</header>
+<h1>等得越久，同時抵達的目標能有多少？</h1>
+<p>在 n × n 棋盤上，指定第 D + 1 回合。拖動滑桿，觀察 D 除以面積趨近 α 時，最佳密度的漸近範圍。</p>
+<section>
+<dl aria-live="polite"><div><dt>距離占比 α</dt><dd id="av"></dd></div>
+<div><dt>構造下界</dt><dd id="lv" class="lo"></dd></div><div><dt>已證上界</dt><dd id="hv" class="hi"></dd></div></dl>
+<svg id="plot" viewBox="0 0 780 355" role="img" aria-label="橫軸為距離占面積的比例，縱軸為漸近最佳密度。上下界在三分之二相交於零。"></svg>
+<label for="dist">調整距離占比 α</label>
+<input type="range" min="1" max="2000" value="1500" step="1" id="dist">
+<div id="choices"></div>
+<p id="note"></p>
+</section>
+<footer><p>陰影是已證上下界之間的範圍。兩端以百分比近似顯示，沒有假設最佳密度在每個 α 都有極限。左端取 α 從正值趨近零。若 D 固定，需另外分析。</p>
+<p>下界採用 5968189 / 33030144。上界採用 U = 613793619587 / 2446559002384。固定 α 時的兩條上界分別是 U(1 − α) 與 (1 − 3α/2) / (429/200 + 1/(4U))。</p></footer>
+</main>
+<script>
+const U=613793619587/2446559002384, L=5968189/33030144, B=429/200+1/(4*U);
+const cross=(1-B*U)/(1.5-B*U);
+const $=i=>document.getElementById(i), slider=$('dist');
+const X=a=>68+687*1.5*a,Y=v=>307-1080*v;
+const low=a=>L*(1-1.5*a),high=a=>Math.min(U*(1-a),(1-1.5*a)/B);
+const pct=v=>(100*v).toFixed(5)+'%';
+function shape(tag,attr,txt){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(let k in attr)el.setAttribute(k,attr[k]);
+ if(txt!==undefined)el.textContent=txt;
+ $('plot').append(el);
+ return el
+}
+function line(x,y,r,s,c,w=1){shape('line',{x1:x,y1:y,x2:r,y2:s,stroke:c,'stroke-width':w})}
+function txt(x,y,v,anchor='middle'){shape('text',{x,y,'text-anchor':anchor,fill:'#526569','font-size':20},v)}
+function draw(a){
+ slider.value=Math.round(3000*a);
+ $('av').textContent=pct(a);$('hv').textContent=pct(high(a));$('lv').textContent=pct(low(a));
+ const pts=[[0,U],[cross,high(cross)],[2/3,0],[0,L]];
+ $('plot').replaceChildren();
+ for(let y=0;y<=25;y+=5){line(68,Y(y/100),755,Y(y/100),'#d9e2e3');txt(57,Y(y/100)+7,y+'%','end')}
+ for(let [i,text] of ['0⁺','1/6','1/3','1/2','2/3'].entries())txt(X(i/6),338,text);
+ shape('polygon',{points:pts.map(([x,y])=>X(x)+','+Y(y)).join(' '),fill:'#d9e9e5'});
+ line(X(0),Y(L),X(2/3),Y(0),'#12675c',4);
+ for(let i=0;i<2;i++)line(X(pts[i][0]),Y(pts[i][1]),X(pts[i+1][0]),Y(pts[i+1][1]),'#aa4322',4);
+ line(X(a),22,X(a),307,'#253d46',1.5);
+ for(let [v,c] of [[high(a),'#aa4322'],[low(a),'#12675c']])shape('circle',{cx:X(a),cy:Y(v),r:6,fill:c,stroke:'#fff','stroke-width':2});
+ $('note').textContent=(a>=2/3?'已到達臨界比例。':a===cross?'兩條上界在此交會。':a<cross?'此處較緊的上界來自保留長路上的白格。':'此處較緊的上界還計入了路旁必須留空的格子。')+' 上下界相差 '+((high(a)-low(a))*100).toFixed(4)+' 個百分點。'
+}
+slider.oninput=()=>draw(+slider.value/3000);
+$('plot').onclick=e=>{let p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('plot').getScreenCTM().inverse());draw(Math.max(1,Math.min(2000,Math.round((p.x-68)*2000/687)))/3000)};
+for(let [a,t]of [[1/280,'1/280'],[1/10,'1/10'],[cross,'上界交點'],[1/3,'1/3'],[.5,'1/2'],[2/3,'2/3']]){
+ let b=document.createElement('button');b.textContent=t;b.onclick=()=>draw(a);$('choices').append(b)
+}
+draw(0.5)
+</script></html>

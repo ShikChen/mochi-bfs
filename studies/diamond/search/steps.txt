@@ -1,0 +1,21 @@
+origin 0 P 9 Q 12 initial 174682 total 884736
+round 0 176116 gain 1434 SA 0 changed 878904 ratio 0.199061 time 5.66412
+round 1 176802 gain 653 SA 33 changed 791781 ratio 0.199836 time 11.4727
+round 2 176940 gain 138 SA 0 changed 774009 ratio 0.199992 time 17.1841
+round 3 176981 gain 41 SA 0 changed 735224 ratio 0.200038 time 22.4799
+round 4 177016 gain 34 SA 1 changed 717688 ratio 0.200078 time 27.8929
+round 5 177021 gain 5 SA 0 changed 751775 ratio 0.200083 time 33.0916
+origin 0 P 9 Q 12 initial 708084 total 3538944
+round 0 708815 gain 586 SA 145 changed 894266 ratio 0.20029 time 7.46568
+round 1 708998 gain 183 SA 0 changed 957034 ratio 0.200342 time 14.0847
+round 2 709197 gain 132 SA 67 changed 926464 ratio 0.200398 time 21.6563
+round 3 709238 gain 41 SA 0 changed 958145 ratio 0.20041 time 28.3179
+round 4 709300 gain 38 SA 24 changed 927934 ratio 0.200427 time 35.8942
+origin 0 P 9 Q 12 initial 709300 total 3538944
+round 0 709363 gain 62 SA 1 changed 1456674 ratio 0.200445 time 11.5375
+round 1 709365 gain 2 SA 0 changed 1455266 ratio 0.200445 time 20.4459
+round 2 709370 gain 5 SA 0 changed 1452109 ratio 0.200447 time 29.3005
+round 3 709372 gain 2 SA 0 changed 1441220 ratio 0.200447 time 40.6018
+round 4 709372 gain 0 SA 0 changed 1468841 ratio 0.200447 time 49.559
+round 5 709372 gain 0 SA 0 changed 1457262 ratio 0.200447 time 58.3922
+round 6 709372 gain 0 SA 0 changed 1442285 ratio 0.200447 time 69.7481

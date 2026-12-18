@@ -1,0 +1,74 @@
+# 糰子大家族 · 一個 BFS 距離層能佔多少面積？
+
+*A single-source BFS layer in a rectangular grid with obstacles. Constructions, bounds, interactive examples and reproducible certificates.*
+
+[全部研究](INDEX.md) · [重跑驗證](REPRODUCE.md) · [離線互動圖集](index.html) · [原賽尺寸的構造](studies/flex/README.md)
+
+給你一張長方形方格紙，可以挖掉任意格子，再從一個起點出發。每一步只能往上下左右移動。能不能讓全圖超過五分之一的格子，在**同一步第一次被走到**？
+
+**可以。** 甚至可以從角落出發。現在還不知道能逼近的最高比例是多少。
+
+## 一分鐘看懂題目
+
+`S` 是第一顆糰子，`#` 是糯米粉，`.` 是空地。每回合吃掉所有糰子，旁邊還有糯米粉的格子就各自變成一顆新糰子，等下一回合被吃。被吃過的格子不會再長出糰子。右圖標出各格被吃掉的回合。
+
+```text
+初始盤面     回合
+#..          3..
+##.          23.
+S##          123
+##.          23.
+#..          3..
+```
+
+三回合分別有 1、3、5 顆，峰值 $T=5$，整張圖的面積是 15，比例為 $1/3$。小圖的邊界很有利，把紙換成任意大的長方形還能維持多高的比例？
+
+用 $L_d$ 表示從起點出發最短距離是 $d$ 的格子。第 $d+1$ 回合恰好吃到 $L_d$。對每個給定的 $H,W$，任選起點及障礙，定義
+
+$$
+M(H,W)=\max_{\text{盤面}}\max_d |L_d|,\qquad
+R_*=\limsup_{HW\to\infty}\frac{M(H,W)}{HW}.
+$$
+
+**分母包含空地。** 原賽另有面積限制 $10^6\le HW\le 3.2\times 10^7$。上面的漸近問題移除了這項限制。
+
+## 研究進度
+
+截至 2026-12-18，這份研究得到
+
+$$
+\boxed{20.278922534816666\%\ \le R_*\le\ 22.998953825\%}.
+$$
+
+下界的小數向下截取。兩界相差約 **2.72003129 個百分點**，$R_*$ 的精確數值仍未知。
+
+| 想知道什麼 | 結論與證明 |
+|---|---|
+| 為什麼有一個共同的極限？ | [正方形與角落起點](studies/limit/README.md)都收斂到同一個值。極窄的長方形另見[短邊條件](studies/crossings/README.md)。 |
+| 如何超過五分之一？ | [斜向分岔](studies/diamond/README.md)給出漸近構造。[原賽可輸出的盤面](studies/flex/README.md)在 $5645\times5645$ 格裡，第 13,896 回合拿到 6,376,492 顆。 |
+| 最新下界怎麼來的？ | [兩支各提早兩步](studies/summit/README.md)，逐層拼接，再由[獨立驗證器](studies/summit/verify.py)核對每次合併。 |
+| 如何限制任何盤面的得分？ | [全域上界](studies/stone/README.md)把可能的局部標記分類，以整數逐一驗算。[歷史比較表](studies/overnight/README.md)整理每一步的改善。 |
+| Thue–Morse 序列為何出現？ | [五種符號與精確級數](studies/signal/README.md)用它辨別時間差。這個證明沒有要求最佳盤面本身呈現這個序列。 |
+| 現在研究到哪裡？ | [固定斜框的 271,357,114 種末層](studies/plume/README.md)給出第五、第六個新位置的代價，還能用三問推斷必經的中線格。此分類有額外條件，不能當作全域上界。 |
+
+## 動手試試
+
+複製倉庫後，用瀏覽器開啟根目錄的 **index.html** 就能離線選擇 34 份互動圖。在 GitHub 上點 HTML 連結會看到原始碼。也可以直接[下載整份 ZIP](https://github.com/aacpschool/mochi-bfs/archive/refs/heads/main.zip)，解壓後開啟。
+
+```bash
+git clone https://github.com/aacpschool/mochi-bfs.git
+cd mochi-bfs
+python3 tools/check.py
+```
+
+快速檢查會實際跑範例和百萬格盤面的 BFS，並核對兩端的有理數、檔案指紋及站內連結。若要重算證明，請見[重現指南](REPRODUCE.md)。
+
+## 從哪一篇讀起
+
+- 想看猜想怎麼被推翻，可以從[超過六分之一的那一格](studies/sixth/README.md)讀到[突破五分之一](studies/diamond/README.md)。
+- 想找更好的圖，可以先試[兩個 79 顆的構造](studies/summit/README.md)，再看[第 72 顆](studies/north/README.md)和[131 顆的兩群排法](studies/latch/README.md)。
+- 想研究上界，可以從[相鄰視窗](studies/flow/README.md)讀到[最後兩步的放寬](studies/routes/README.md)，再核對[倒數第 21 步](studies/stone/README.md)。
+
+## 來源與範圍
+
+這個問題源自 TOI 初選模擬賽的輸出題《糰子大家族》。早期比較基準為 [ShikChen 分享的 144/988 構造](https://gist.github.com/ShikChen/fed89b77524e7a606cda99fdecfc7b15)。本倉庫以繁體中文整理人與 AI 共同探索的結果、證明、公開用程式與驗證資料。早期文章保留當時的數值和猜想，現況以本頁連結的最新證明為準。

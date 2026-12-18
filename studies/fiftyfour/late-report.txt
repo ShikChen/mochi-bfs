@@ -1,0 +1,24 @@
+B=10  target=53  K=3 max 56 165829245 7465284 8667
+B=10  target=53  K=4 max 54 1026420 37441 1012
+B=10  target=53  K=5 max 54 118164 3761 263
+B=10  target=53  K=6 max 53 21434 815 58
+B=10  target=53  K=7 max 53 10344 470 38
+B=10  target=53  K=8 max 53 5907 255 38
+B=10  target=53  K=9 max 53 6110 198 38
+B=10  target=53  K=10 empty 742 176
+B=12  target=53  K=3 max 55 98068427 3956321 2487
+B=12  target=53  K=4 max 54 218444 7210 372
+B=12  target=53  K=5 max 53 18551 548 70
+B=12  target=53  K=6 max 53 9176 302 70
+B=12  target=53  K=7 max 53 6746 301 53
+B=12  target=53  K=8 max 53 7064 340 53
+B=12  target=53  K=9 max 53 7354 379 53
+B=12  target=53  K=10 empty 1579 214
+B=14  target=53  K=3 max 55 65353016 1610594 1250
+B=14  target=53  K=4 max 53 54480 2675 83
+B=14  target=53  K=5 max 53 6739 230 56
+B=14  target=53  K=6 max 53 5797 202 56
+B=14  target=53  K=7 max 53 5994 230 56
+B=14  target=53  K=8 max 53 5864 260 56
+B=14  target=53  K=9 max 53 6436 290 56
+B=14  target=53  K=10 empty 1948 176

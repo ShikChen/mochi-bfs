@@ -1,0 +1,121 @@
+"""Offline smoke tests for the public research snapshot. Standard library only."""
+from collections import deque
+from decimal import Decimal, localcontext
+from fractions import Fraction
+import csv
+import hashlib
+from pathlib import Path
+import re
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "studies"
+
+
+def require(ok, desc):
+    if not ok:
+        raise ValueError(desc)
+
+
+def simulate(rows):
+    """Return the first peak round and its size. Empty cells count toward area."""
+    width = len(rows[0])
+    stride = width + 2
+    border = b"." * stride
+    board = bytearray(border)
+    for row in rows:
+        require(len(row) == width and not row.strip(b".#S"), "invalid row")
+        board.extend(b"." + row + b".")
+    board.extend(border)
+    require(board.count(b"S") == 1, "expected exactly one start")
+    queue = deque([board.index(b"S")])
+    best = first = step = 0
+    while queue:
+        step += 1
+        size = len(queue)
+        if size > best:
+            first, best = step, size
+        for _ in range(size):
+            v = queue.popleft()
+            for u in (v - 1, v + 1, v - stride, v + stride):
+                if board[u] == 35:
+                    board[u] = 46
+                    queue.append(u)
+    return first, best
+
+
+def boards():
+    example = [b"#..", b"##.", b"S##", b"##.", b"#.."]
+    require(simulate(example) == (3, 5), "sample")
+    data = (DATA / "density/board.txt").read_bytes().splitlines()
+    h, w = map(int, data[0].split())
+    require(h == len(data) - 1 and w == len(data[1]) and h*w == 1030145, "size")
+    n, t = simulate(data[1:])
+    require((n, t) == (1467, 167557), "density board")
+    print(f"BFS verified  5/15 and {t}/{h*w} at round {n}")
+
+
+def interval():
+    log = (DATA / "summit/checks.txt").read_text()
+    lo = Fraction(1875540489953098994293643422263, 9248718647319666452716314411088)
+    require(log.count("ratio " + str(lo) + " percent") == 2, "two lower certificates")
+    report = (DATA / "stone/upper-report.txt").read_text()
+    vals = [int(re.search(word + r" bound (\d+)", report)[1])
+            for word in ("missing", "skipped", "listed")]
+    hi = Fraction(max(vals), 8 * 10**9)
+    record = (DATA / "stone/exact-report.txt").read_text().strip()
+    require(record == f"upper {hi}" and hi == Fraction(919958153, 4000000000), "upper report")
+    require(Fraction(1, 5) < lo < hi < Fraction(23, 100), "interval")
+    with localcontext() as ctx:
+        ctx.prec = 30
+        for k, x in [("lower", lo), ("upper", hi)]:
+            print(k, 100 * Decimal(x.numerator) / x.denominator, "%")
+    print("Report arithmetic only. See REPRODUCE.md for full verification.")
+
+
+def links():
+    docs = list(ROOT.glob("*.md")) + list(DATA.glob("*/README.md"))
+    index = (ROOT / "INDEX.md").read_text()
+    gallery = (ROOT / "index.html").read_text()
+    pages = {p.relative_to(ROOT).as_posix() for p in DATA.glob("*/README.md")}
+    html = {p.relative_to(ROOT).as_posix() for p in DATA.glob("*/*.html")}
+    require(len(pages) == 86 and all("]("+p+")" in index for p in pages), "study index")
+    require(len(html) == 34 and set(re.findall(r'href="([^"]+)"', gallery)) == html, "gallery")
+    count = 0
+    for path in docs:
+        text = path.read_text()
+        for url in re.findall(r"\]\(([^)\n]+)\)", text):
+            parts = urlsplit(url)
+            if parts.scheme == "https":
+                continue
+            target = (path.parent / unquote(parts.path)).resolve() if parts.path else path
+            require(target.is_relative_to(ROOT) and target.exists(), f"{path.name} {url}")
+            if parts.fragment:
+                require(f'id="{parts.fragment}"' in target.read_text(), f"anchor {url}")
+            count += 1
+    with (DATA / "overnight/bounds.csv").open(encoding="utf-8-sig",newline="") as f:
+        for row in csv.DictReader(f):
+            require(row["url"] == "../" + row["id"] + "/README.md", row["url"])
+            require((DATA / "overnight" / row["url"]).is_file(), row["url"])
+    print(f"Index verified  {count} local links, {len(pages)} directories, {len(html)} demos")
+
+
+def digests():
+    lines = (ROOT / "SHA256SUMS").read_text().splitlines()
+    for line in lines:
+        digest, name = line.split("  ", 1)
+        path = (ROOT / name).resolve()
+        require(path.is_relative_to(ROOT), name)
+        h = hashlib.sha256()
+        with path.open("rb") as f:
+            for block in iter(lambda: f.read(1024 * 1024), b""):
+                h.update(block)
+        require(h.hexdigest() == digest, name)
+    print(f"SHA-256 verified  {len(lines)} files")
+
+
+if __name__ == "__main__":
+    boards()
+    interval()
+    links()
+    digests()

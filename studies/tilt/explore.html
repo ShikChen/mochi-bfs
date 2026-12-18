@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>糰子大家族｜四分之一這條線</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f1e9;color:#14383a;font:16px/1.6 system-ui,sans-serif}
+main{max-width:900px;padding:clamp(12px,4vw,38px);margin:auto}h1,h2{line-height:1.3;margin:.45em 0}h1{font-size:clamp(24px,4vw,36px)}h2{font-size:clamp(20px,3vw,25px)}
+section{background:white;padding:clamp(14px,3vw,25px);border-radius:15px;margin:18px 0}p{margin:.6em 0}
+small,header{font-size:14px;color:#466567}header{letter-spacing:1px}
+.tabs,.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-width:235px;margin:auto}
+.grid>*{display:grid;place-items:center;border:0;border-radius:8px;aspect-ratio:1;background:#edf1f2;color:#687b7f;font:600 17px/1.2 system-ui,sans-serif}
+.grid button{font-size:22px;cursor:pointer;background:#e9ae78;color:#2a2522}
+.grid button[aria-pressed="true"]{color:white;background:#006c63}
+table{border-collapse:collapse;width:100%;font-size:clamp(13px,2vw,16px);font-variant-numeric:tabular-nums}
+th,td{padding:7px 4px;border-bottom:1px solid #e4eaea;text-align:right}
+td:first-child,th:first-child{text-align:left}
+tr.on{background:#d6eee8;font-weight:bold}
+tr[data-row]{cursor:pointer}strong,.green{color:#00685f}.old{color:#9c4817}
+.stat{font-size:clamp(24px,3.8vw,34px);font-weight:680}
+input{accent-color:#006c63;width:100%;margin:12px 0}svg{width:100%;display:block;cursor:pointer}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;text-align:center;margin-bottom:0}
+dt{font-size:clamp(12px,2.4vw,15px)}dd{font-weight:650;font-size:clamp(17px,3vw,23px);margin:0}
+@media(max-width:720px){.two{grid-template-columns:1fr}.grid{width:174px}.tabs{gap:6px}.stat{font-size:clamp(17px,4.65vw,23px)}}
+@media(max-width:430px){.two{grid-template-columns:minmax(0,1fr)}th:last-child,td:last-child{display:none}th,td{padding:8px 2px}.tabs{grid-template-columns:1fr;gap:8px}.stat{font-size:22px}dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}dd{font-size:15px}}
+</style>
+<main>
+<header>糰子大家族　／　上界的兩個關鍵</header>
+<h1>為什麼兩筆最高分不能相加？</h1>
+<section>
+<p>點選 A 或 B 切換標記。深綠色代表標號至少七，橘色代表標號三或五。兩者都是中心，灰色位置沒有中心。這是首次跨過四分之一的整數表裡的例子。</p>
+<div class="two">
+<div><div class="grid" id="board"></div></div>
+<table><thead><tr><th>A、B</th><th>A 得分</th><th>B 得分</th><th>合計</th></tr></thead><tbody id="data"></tbody></table>
+</div>
+<div class="tabs" style="margin-top:16px">
+<div><small>讓兩格各自挑最高分</small><div class="stat old">2,929,324,806</div></div>
+<div aria-live="polite"><small>這組標記的得分</small><div class="stat green" id="real"></div></div>
+</div>
+<p>若 A 要拿最高分，就要標記 B 且不標記 A。換成 B 拿最高分時，兩格的條件剛好對調。所以同時能拿到的最高總分為 <strong>1,464,662,404</strong>，發生在兩格都不標記時。</p>
+<small>這裡的分數是證書用來檢查不等式的整數權重。它和比賽分數、糰子數量分別計算。</small>
+</section>
+<section>
+<h2>長路占用愈多，還能留給目標多少？</h2>
+<p>前幾條最長的路合計占面積 <strong id="total"></strong>。拖動滑桿或點選圖中的位置，觀察新的共用牆估計。</p>
+<svg viewBox="0 0 650 297" id="plot" role="img" aria-label="橫軸為長路合計占比，縱軸為目標密度，兩條上界與構造下界"></svg>
+<label>調整長路占比<input type="range" min="0" max="1000" value="750" id="alpha"></label>
+<dl><div><dt>構造下界</dt><dd id="lo"></dd></div><div><dt>上次上界</dt><dd id="before" class="old"></dd></div><div><dt>新上界</dt><dd id="hi" class="green"></dd></div></dl>
+<p>下界使用已知種子密度。兩條上界都取相應的兩種面積估計中較小者。圖中的三條線描述大盤面的極限。所有讀值顯示至小數第四位，下界往下截、上界往上取。</p>
+</section>
+</main>
+<script>
+const $=q=>document.querySelector(q),board=$('#board'),tbody=$('#data')
+let state=0
+const pts=[[732331202,732331202],[0,1464662403],[1464662403,0],[703279727,703279727]]
+const fmt=n=>n.toLocaleString('en-US')
+for(let i=0;i<16;i++){
+ const active=i===1||i===2,x=document.createElement(active?'button':'div')
+ x.textContent=active?i===1?'A':'B':'·'
+ if(active)x.onclick=()=>{state^=i;pick()}
+ board.appendChild(x)
+}
+pts.forEach(([a,b],i)=>{
+ const row=document.createElement('tr')
+ row.dataset.row=i
+ row.innerHTML='<td>'+(i&1)+'、'+(i>>1)+'</td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td><td>'+fmt(a+b)+'</td>'
+ row.onclick=()=>{state=i;pick()}
+ tbody.appendChild(row)
+})
+function pick(){
+ for(let i=1;i<3;i++)board.children[i].setAttribute("aria-pressed",Boolean(state&i))
+ for(let i=0;i<4;i++)tbody.children[i].classList.toggle('on',state===i)
+ $('#real').textContent=fmt(pts[state][0]+pts[state][1])
+}
+pick()
+const U=163299142742/653427113213,O=622036008383/2483000020606,L=5968189/33030144,C=80215354091/54279252040
+const lower=a=>L*(1-1.5*a),prev=a=>Math.min(O*(1-a),(1-1.5*a)/(1.5*C+.25/O)),now=a=>Math.min(U*(1-a),(1-1.5*a)/(C+.5/U))
+const plot=$('#plot'),slider=$('#alpha'),X=a=>72+812*a,Y=p=>255-880*p
+const t=(x,y,s,anchor)=>'<text x="'+x+'" y="'+y+'" font-size="18" text-anchor="'+anchor+'" fill="#385459">'+s+'</text>'
+let grid=''
+for(let i=0;i<6;i++){
+ const y=Y(i*.05)
+ grid+='<path stroke="#d7dfde" d="M72 '+y+'H614"/>'+t(64,y+6,i*5+'%','end')
+}
+for(let i=0;i<6;i++)grid+=t(X(i/7.5),284,i===5?'2/3':(i/7.5*100).toFixed(1)+'%','middle')
+const lines=[[lower,'#36517a'],[prev,'#b95e2d'],[now,'#006c63']]
+for(const [f,c] of lines){
+ let pts=''
+ for(let i=0;i<=500;i++)pts+=X(i/750)+','+Y(f(i/750))+' '
+ grid+='<polyline points="'+pts+'" stroke="'+c+'" fill="none" stroke-width="3" '+(f===prev?'stroke-dasharray="7 5"':'')+'/>'
+}
+const pct=(x,up)=>((up?Math.ceil:Math.floor)(x*1e6)/1e4).toFixed(4)+'%'
+function draw(){
+ const a=slider.value/1500
+ let st=grid+'<path d="M'+X(a)+' 18V255" stroke="#3d4a4a" stroke-dasharray="4 3"/>'
+ for(const [f,c] of lines)st+='<circle cx="'+X(a)+'" cy="'+Y(f(a))+'" r="5" fill="'+c+'"/>'
+ plot.innerHTML=st
+ $('#total').textContent=(100*a).toFixed(2)+'%'
+ $('#lo').textContent=pct(lower(a),false)
+ $('#before').textContent=pct(prev(a),true)
+ $('#hi').textContent=pct(now(a),true)
+}
+slider.oninput=draw
+plot.onclick=e=>{let r=plot.getBoundingClientRect();slider.value=Math.round(((e.clientX-r.left)*650/r.width-72)*1500/812);draw()}
+draw()
+</script>
+</html>

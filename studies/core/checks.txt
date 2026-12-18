@@ -1,0 +1,189 @@
+pivot96.txt nodes 1872 different leaves 16 BFS boards 87
+forks [((0, -4, -4), 1), ((0, -2, -4), 6), ((0, -2, -2), 196), ((0, -2, 0), 68), ((0, 0, -4), 3), ((0, 0, -2), 886), ((2, -4, -4), 2), ((2, -4, -2), 1), ((2, -2, -4), 8), ((2, -2, -2), 219), ((2, -2, 0), 453), ((2, 0, -4), 1), ((2, 0, -2), 4), ((2, 0, 0), 8)]
+W0 B0 D 5762982905897134 4012780453137882 9775763359034801
+final counts [4689619466772426634169759490076, 4689619466772425006672491721455, 4689619466772425465498928494258, 4689619466772423838001660725638, 4689619466772425465498928494257, 4689619466772423838001660725637, 4689619466772424296828097498439, 4689619466772422669330829729820]
+exact 9379238933544849303500589219895/46251170313103538705905221260376 percent 20.27892239277584908726671635
+Seven-level groups 15 arcs 512 boundary types 169
+Side pairs 11540 shift checks [(('paired', 1), 1), (('paired', 2), 1)]
+Profiles by type [2, 2, 1, 33, 1, 1, 18, 24, 1, 1, 2, 2, 1, 1, 9, 9] total 108
+Scenarios 84 prices 303
+Tiny grids 120 assignments 263950 modes 2
+Barrier 4 profile 12 want 406160 got 406160 peak 1114
+Barrier 7 profile 17 want 1006356 got 1006356 peak 1069
+Barrier 8 profile 0 want 205950 got 205950 peak 744
+Barrier 10 profile 0 want 807171 got 807171 peak 1032
+Barrier 4 profile 12 want 406160 got 406160 peak 1362
+Barrier 7 profile 17 want 1006356 got 1006356 peak 1284
+Barrier 8 profile 0 want 205950 got 205950 peak 590
+Barrier 10 profile 0 want 807171 got 807171 peak 1073
+1 0 0 target 1334 attained True peak 1110
+1 0 1 target 1334 attained True peak 1590
+2 0 0 target 1450 attained True peak 8432
+2 0 1 target 1450 attained True peak 6630
+3 0 0 target 1537 attained True peak 23069
+4 0 0 target 1856 attained True peak 31670
+4 0 1 target 1856 attained True peak 20990
+4 0 2 target 1856 attained True peak 20600
+4 0 3 target 1856 attained True peak 26768
+4 0 4 target 1856 attained True peak 29753
+4 0 5 target 1856 attained True peak 24934
+4 0 6 target 1856 attained True peak 31458
+4 0 7 target 1856 attained True peak 18916
+4 0 8 target 1856 attained True peak 27292
+4 0 9 target 1856 attained True peak 28390
+4 0 10 target 1856 attained True peak 30142
+4 0 11 target 1856 attained True peak 49061
+4 0 12 target 1856 attained True peak 24092
+4 0 13 target 1856 attained True peak 28694
+4 0 14 target 1856 attained True peak 30053
+4 0 15 target 1856 attained True peak 86252
+4 0 16 target 1856 attained True peak 86182
+4 0 17 target 1856 attained True peak 29359
+4 0 18 target 1856 attained True peak 14804
+4 0 19 target 1856 attained True peak 87351
+5 0 0 target 1769 attained True peak 8681
+6 0 0 target 1595 attained True peak 6556
+7 0 0 target 1972 attained True peak 15442
+7 0 1 target 1972 attained True peak 15546
+7 0 2 target 1972 attained True peak 13838
+7 0 3 target 1972 attained True peak 15727
+7 0 4 target 1972 attained True peak 8675
+7 0 5 target 1972 attained True peak 11183
+7 0 6 target 1972 attained True peak 10535
+7 0 7 target 1972 attained True peak 9175
+7 0 8 target 1972 attained True peak 9940
+7 0 9 target 1972 attained True peak 10495
+7 0 10 target 1972 attained True peak 14663
+8 0 0 target 1711 attained True peak 11639
+8 0 1 target 1711 attained True peak 7651
+8 0 2 target 1711 attained True peak 5918
+8 0 3 target 1711 attained True peak 7920
+8 0 4 target 1711 attained True peak 4521
+8 0 5 target 1711 attained True peak 7237
+8 0 6 target 1711 attained True peak 7540
+8 0 7 target 1711 attained True peak 7935
+8 0 8 target 1711 attained True peak 10102
+8 0 9 target 1711 attained True peak 5022
+8 0 10 target 1711 attained True peak 6650
+9 0 0 target 1189 attained True peak 4438
+10 0 0 target 2146 attained True peak 11427
+11 0 0 target 1711 attained True peak 21980
+11 0 1 target 1711 attained True peak 7964
+12 0 0 target 1972 attained True peak 32622
+13 0 0 target 2291 attained True peak 16399
+14 0 0 target 1711 attained True peak 9774
+15 0 0 target 1856 attained True peak 36540
+15 0 1 target 1856 attained True peak 37386
+15 0 2 target 1856 attained True peak 24911
+15 0 3 target 1856 attained True peak 25448
+15 0 4 target 1856 attained True peak 35640
+15 0 5 target 1856 attained True peak 36170
+15 0 6 target 1856 attained True peak 26830
+15 0 7 target 1856 attained True peak 27342
+15 0 8 target 1856 attained True peak 26872
+15 0 9 target 1856 attained True peak 24687
+15 0 10 target 1856 attained True peak 27742
+15 0 11 target 1856 attained True peak 27372
+15 0 12 target 1856 attained True peak 25179
+15 0 13 target 1856 attained True peak 28265
+15 1 0 target 1856 attained True peak 21803
+15 1 1 target 1856 attained True peak 12333
+15 1 2 target 1856 attained True peak 10759
+15 1 3 target 1856 attained True peak 19026
+16 0 0 target 2291 attained True peak 32091
+16 0 1 target 2291 attained True peak 33493
+16 0 2 target 2291 attained True peak 32395
+16 0 3 target 2291 attained True peak 32091
+16 0 4 target 2291 attained True peak 29705
+16 0 5 target 2291 attained True peak 29907
+16 0 6 target 2291 attained True peak 30261
+16 0 7 target 2291 attained True peak 29623
+16 0 8 target 2291 attained True peak 33493
+16 1 0 target 2291 attained True peak 34189
+Tables 84 states 39222136 peak 87351
+1 0 0 target 1334 attained True peak 762
+1 0 1 target 1334 attained True peak 970
+2 0 0 target 1450 attained True peak 9748
+2 0 1 target 1450 attained True peak 10704
+3 0 0 target 1537 attained True peak 22825
+4 0 0 target 1856 attained True peak 27050
+4 0 1 target 1856 attained True peak 16379
+4 0 2 target 1856 attained True peak 18234
+4 0 3 target 1856 attained True peak 22594
+4 0 4 target 1856 attained True peak 25613
+4 0 5 target 1856 attained True peak 21557
+4 0 6 target 1856 attained True peak 27853
+4 0 7 target 1856 attained True peak 15682
+4 0 8 target 1856 attained True peak 20819
+4 0 9 target 1856 attained True peak 24620
+4 0 10 target 1856 attained True peak 25779
+4 0 11 target 1856 attained True peak 43260
+4 0 12 target 1856 attained True peak 19288
+4 0 13 target 1856 attained True peak 25607
+4 0 14 target 1856 attained True peak 26641
+4 0 15 target 1856 attained True peak 82730
+4 0 16 target 1856 attained True peak 83060
+4 0 17 target 1856 attained True peak 24769
+4 0 18 target 1856 attained True peak 10885
+4 0 19 target 1856 attained True peak 85389
+5 0 0 target 1769 attained True peak 8135
+6 0 0 target 1595 attained True peak 10739
+7 0 0 target 1972 attained True peak 8838
+7 0 1 target 1972 attained True peak 8425
+7 0 2 target 1972 attained True peak 7918
+7 0 3 target 1972 attained True peak 8679
+7 0 4 target 1972 attained True peak 5025
+7 0 5 target 1972 attained True peak 6143
+7 0 6 target 1972 attained True peak 6071
+7 0 7 target 1972 attained True peak 5034
+7 0 8 target 1972 attained True peak 5606
+7 0 9 target 1972 attained True peak 5868
+7 0 10 target 1972 attained True peak 8322
+8 0 0 target 1711 attained True peak 15256
+8 0 1 target 1711 attained True peak 13613
+8 0 2 target 1711 attained True peak 9015
+8 0 3 target 1711 attained True peak 12390
+8 0 4 target 1711 attained True peak 7639
+8 0 5 target 1711 attained True peak 8752
+8 0 6 target 1711 attained True peak 9244
+8 0 7 target 1711 attained True peak 10974
+8 0 8 target 1711 attained True peak 13895
+8 0 9 target 1711 attained True peak 8184
+8 0 10 target 1711 attained True peak 11756
+9 0 0 target 1189 attained True peak 2326
+10 0 0 target 2146 attained True peak 12836
+11 0 0 target 1711 attained True peak 16587
+11 0 1 target 1711 attained True peak 5589
+12 0 0 target 1972 attained True peak 35950
+13 0 0 target 2291 attained True peak 19354
+14 0 0 target 1711 attained True peak 7327
+15 0 0 target 1856 attained True peak 39279
+15 0 1 target 1856 attained True peak 41006
+15 0 2 target 1856 attained True peak 22417
+15 0 3 target 1856 attained True peak 22889
+15 0 4 target 1856 attained True peak 34027
+15 0 5 target 1856 attained True peak 35112
+15 0 6 target 1856 attained True peak 22708
+15 0 7 target 1856 attained True peak 23110
+15 0 8 target 1856 attained True peak 23082
+15 0 9 target 1856 attained True peak 21071
+15 0 10 target 1856 attained True peak 24420
+15 0 11 target 1856 attained True peak 23982
+15 0 12 target 1856 attained True peak 21469
+15 0 13 target 1856 attained True peak 25664
+15 1 0 target 1856 attained True peak 17516
+15 1 1 target 1856 attained True peak 7893
+15 1 2 target 1856 attained True peak 6786
+15 1 3 target 1856 attained True peak 14923
+16 0 0 target 2291 attained True peak 36531
+16 0 1 target 2291 attained True peak 38975
+16 0 2 target 2291 attained True peak 37021
+16 0 3 target 2291 attained True peak 36488
+16 0 4 target 2291 attained True peak 32470
+16 0 5 target 2291 attained True peak 33163
+16 0 6 target 2291 attained True peak 33083
+16 0 7 target 2291 attained True peak 32360
+16 0 8 target 2291 attained True peak 38976
+16 1 0 target 2291 attained True peak 39652
+Tables 84 states 40886335 peak 85389
+Verified L >= 28 * k

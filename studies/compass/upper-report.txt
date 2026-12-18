@@ -1,0 +1,111 @@
+3x3 321773
+3x4 10371323 prices 2591046
+path 9 slack 2 weight 0 contexts 644
+path 9 slack 0 weight 0 contexts 888
+path 8 slack 1 weight 0 contexts 1248
+exterior 0 weight 31993776 A 163 B 114
+turn prices 1561
+distance term 0 weight 141210437
+distance term 1 weight 112157464
+distance term 2 weight 115848569
+distance term 3 weight 108807390
+distance term 4 weight 85548598
+distance term 5 weight 94504580
+distance term 6 weight 84717773
+distance term 7 weight 63437077
+distance term 8 weight 66083136
+distance term 9 weight 56355764
+distance term 10 weight 39015340
+distance term 11 weight 37625491
+distance term 12 weight 28973157
+distance term 13 weight 14431654
+distance term 14 weight 9157306
+distance term 15 weight 1901715
+marked prices 78241
+4x4 after first comparisons 208051791 orbits 100479044 admitted 75088445
+scale 1000000000
+level 1 term 0 weight 4510366
+level 1 term 1 weight 10914772
+level 1 term 3 weight 3006132
+level 1 term 5 weight 57992389
+level 1 term 10 weight 318735
+level 2 term 0 weight 7081525
+level 2 term 1 weight 38164904
+level 2 term 2 weight 7011385
+level 2 term 3 weight 37274654
+level 2 term 4 weight 10959858
+level 2 term 10 weight 3330448
+level 2 term 11 weight 165792
+level 3 term 0 weight 4360914
+level 3 term 1 weight 396067
+level 3 term 2 weight 246
+level 3 term 3 weight 5165331
+level 3 term 4 weight 10335
+level 3 term 5 weight 239077
+level 3 term 10 weight 1009857
+level 3 term 11 weight 939782
+level 3 term 12 weight 284267
+level 4 term 0 weight 13101525
+level 4 term 3 weight 1729073
+level 4 term 4 weight 451874
+level 4 term 5 weight 7489
+level 4 term 10 weight 2018044
+level 4 term 11 weight 644353
+level 4 term 12 weight 10845
+level 5 term 0 weight 51006
+level 5 term 1 weight 314
+level 5 term 2 weight 365
+level 5 term 3 weight 10076716
+level 5 term 4 weight 315767
+level 5 term 5 weight 9892
+level 5 term 9 weight 119837
+level 5 term 10 weight 8543
+level 5 term 11 weight 330385
+level 5 term 12 weight 15006
+level 6 term 0 weight 13944990
+level 6 term 1 weight 15391509
+level 6 term 2 weight 110
+level 6 term 3 weight 23
+level 6 term 4 weight 60
+level 6 term 5 weight 132
+level 6 term 9 weight 339319
+level 6 term 10 weight 504629
+level 6 term 11 weight 1381976
+level 6 term 12 weight 4322
+level 7 term 0 weight 152813
+level 7 term 1 weight 23693376
+level 7 term 3 weight 8252959
+level 7 term 4 weight 36610130
+level 7 term 5 weight 1450
+level 7 term 9 weight 2155
+level 7 term 10 weight 1115
+level 7 term 11 weight 2713619
+level 7 term 12 weight 1450
+level 8 term 0 weight 8950278
+level 8 term 1 weight 13704743
+level 8 term 2 weight 15778166
+level 8 term 3 weight 141
+level 8 term 4 weight 162
+level 8 term 5 weight 1243016
+level 8 term 10 weight 43
+level 8 term 11 weight 7045759
+level 8 term 12 weight 1469510
+level 9 term 0 weight 59987034
+level 9 term 1 weight 65563716
+level 9 term 2 weight 41663498
+level 9 term 3 weight 53770194
+level 9 term 4 weight 21978847
+level 9 term 5 weight 26253708
+level 9 term 9 weight 755740
+level 9 term 10 weight 77092648
+level 9 term 11 weight 32813947
+level 9 term 12 weight 60750844
+stage 7 priority 33653300 ordinary 41435145
+expanded 8 trials 412923947 prices 2818095
+stage 8 priority 9296658 ordinary 70557540
+expanded 9 trials 565451168 prices 4186985
+stage 9 priority 13451025 ordinary 112962283
+admissible distances 951586505
+terminal 6280674 adjacent 99873325
+worst 462614676 claimed 462614676
+upper 462614676/2000000000

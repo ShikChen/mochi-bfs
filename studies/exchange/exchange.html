@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 · 最後十步的三段交換率</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#153d3b;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:865px;margin:auto;padding:24px 16px 48px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(25px,5vw,39px);line-height:1.28}h2{font-size:20px}small{display:block;color:#49635f;margin-bottom:10px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}label{flex:1;min-width:134px}button,select,input{border:1px solid #aac4ba;border-radius:9px;background:white;color:#183f3d;font:inherit;padding:7px 10px;cursor:pointer}input,select{width:100%;display:block;margin:5px 0}input{cursor:text}button:hover,button:focus-visible{background:#e1f5e7}section{background:white;border:1px solid #dadfd8;border-radius:16px;padding:18px;margin:14px 0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.stats>div{background:#e5f3ed;padding:12px;border-radius:12px;overflow-wrap:anywhere}strong{display:block;font-size:clamp(19px,3vw,28px)}.c{font-weight:bold;color:#aa4825}.numbers{display:flex;gap:7px;flex-wrap:wrap}svg{max-width:100%;height:auto;display:block;margin:auto}#next{margin:8px 0 0}.dot{fill:#b4481c;stroke:white;stroke-width:3}footer{font-size:14px}.fine{font-size:14px;color:#49635f}table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;text-align:right;border-bottom:1px solid #e5ebe4}td:first-child,th:first-child{text-align:left}td{font-size:15px}@media(max-width:630px){section{padding:12px}.stats{grid-template-columns:1fr}td,th{font-size:12px;overflow-wrap:anywhere}table{table-layout:fixed}td:first-child,th:first-child{width:19%}}
+</style>
+<main>
+<small>糰子大家族　／　96 層構造　／　固定前段</small>
+<h1>最後十步能多幾顆？</h1>
+<p>把從起點到距離 D−10 的每一層留在原位。在第 D+1 回合，你願意放棄多少原本在場的糰子？</p>
+<section>
+<div class="row">
+<label>成品編號<select id="root"><option>1808</option><option>1839</option><option>1849</option><option>1852</option><option>1858</option><option>1869</option><option>1870</option><option>1871</option></select></label>
+<label>可用空間<select id="mode"><option value="frame">限原斜框內</option><option value="free">容許超出原斜框</option></select></label>
+</div>
+<label>最多可失去的舊目標 B<input id="budget" inputmode="numeric" value="6" autocomplete="off"></label>
+<div class="numbers"><button id="minus">−1</button><button id="plus">＋1</button><button id="start">從頭看</button><button id="first">第一段末</button><button id="hole">多給 3 顆</button><button id="second">第二段末</button><button id="third">第三段末</button></div>
+<div role="status" aria-live="polite">
+<div class="stats"><div>最多淨增<strong id="answer"></strong></div><div>達到這個增量最少要失去<strong id="used"></strong></div></div>
+<div id="next"></div></div>
+</section>
+<section>
+<h2>斜率怎麼變？</h2>
+<svg viewBox="0 0 620 278" role="img" aria-label="橫軸為最多可失去數量，縱軸為最大淨增量。三段依序變平。">
+<path d="M42 12V240H608" fill="none" stroke="#91aaa2" stroke-width="1.6"/>
+<g font-size="17" fill="#385957"><text x="7" y="30">淨</text><text x="7" y="51">增</text><text x="506" y="265">可失去數量</text><text x="26" y="259">0</text></g>
+<g id="chart"></g><circle id="mark" class="dot" r="7"/>
+</svg>
+<p class="fine">橘點是目前選擇。全圖畫出各段端點間的直線，個別整數的跳動見上方精確數值。點「第一段末」，再連按四次「＋1」，看看哪一步才開始增加。</p>
+<table><thead><tr><th>端點</th><th>失去</th><th>淨增</th></tr></thead><tbody id="table"></tbody></table>
+</section>
+<footer>只比較這八張成品的指定回合。原斜框模式允許使用入口旁的空白帶。第三段末再加 4 顆仍無法增加。從再加 5 顆起，已證明的上下界可能分開。這些資料不能用來提高原題的漸近密度下界。</footer>
+</main>
+<script>
+const rows=[["1808", "frame", "46947738302740", "23421005874924", "39142692116118", "164270088098202", "774496694111046", "305113303006422", "891601723485666", "328534308881346"], ["1808", "free", "187790953210958", "93684023499698", "156570768464472", "657080352392812", "3097986776444184", "1220453212025686", "3566406893942674", "1314137235525384"], ["1839", "frame", "46947738302740", "23421005874924", "39142692116120", "164270088098208", "774496694111064", "305113303006428", "891601723485684", "328534308881352"], ["1839", "free", "187790953210958", "93684023499698", "156570768464476", "657080352392824", "3097986776444220", "1220453212025698", "3566406893942710", "1314137235525396"], ["1849", "frame", "46947738302741", "23421005874923", "39142692116117", "164270088098197", "774496694111037", "305113303006420", "891601723485652", "328534308881343"], ["1849", "free", "187790953210960", "93684023499696", "156570768464470", "657080352392802", "3097986776444166", "1220453212025682", "3566406893942646", "1314137235525378"], ["1852", "frame", "46947738302741", "23421005874923", "39142692116119", "164270088098203", "774496694111055", "305113303006426", "891601723485670", "328534308881349"], ["1852", "free", "187790953210960", "93684023499696", "156570768464474", "657080352392814", "3097986776444202", "1220453212025694", "3566406893942682", "1314137235525390"], ["1858", "frame", "46947738302740", "23421005874924", "39142692116118", "164270088098202", "774496694111046", "305113303006422", "891601723485666", "328534308881346"], ["1858", "free", "187790953210960", "93684023499696", "156570768464470", "657080352392802", "3097986776444166", "1220453212025682", "3566406893942646", "1314137235525378"], ["1869", "frame", "46947738302740", "23421005874924", "39142692116120", "164270088098208", "774496694111064", "305113303006428", "891601723485684", "328534308881352"], ["1869", "free", "187790953210960", "93684023499696", "156570768464474", "657080352392814", "3097986776444202", "1220453212025694", "3566406893942682", "1314137235525390"], ["1870", "frame", "46947738302741", "23421005874923", "39142692116117", "164270088098197", "774496694111037", "305113303006420", "891601723485652", "328534308881343"], ["1870", "free", "187790953210962", "93684023499694", "156570768464468", "657080352392792", "3097986776444148", "1220453212025678", "3566406893942618", "1314137235525372"], ["1871", "frame", "46947738302741", "23421005874923", "39142692116119", "164270088098203", "774496694111055", "305113303006426", "891601723485670", "328534308881349"], ["1871", "free", "187790953210962", "93684023499694", "156570768464472", "657080352392804", "3097986776444184", "1220453212025690", "3566406893942654", "1314137235525384"]];
+const $=k=>document.getElementById(k),fmt=x=>x.toLocaleString('en-US');
+let M,P,Q,J,B1,B2,B3,K1,K2,K3;
+function init(){
+ let r=rows.find(a=>a[0]===$('root').value&&a[1]===$('mode').value);
+ [M,P,Q,J,B2,K2,B3,K3]=r.slice(2).map(BigInt);B1=6n*M;K1=3n*M;
+ const xs=[0n,B1,B2,B3],ys=[0n,K1,K2,K3];
+ let chart='',tab='';
+ for(let i=1;i<=3;i++){
+  let a=px(xs[i-1]),b=py(ys[i-1]),x=px(xs[i]),y=py(ys[i]),col=['','#008578','#3266ad','#8f4799'][i];
+  chart+='<path d="M'+a+' '+b+' L'+x+' '+y+'" fill="none" stroke="'+col+'" stroke-width="5"/><path d="M'+x+' '+y+'V239" stroke="#9bb6ae" stroke-dasharray="5 4"/><text x="'+((x+a)/2)+'" y="'+((y+b)/2-15)+'" font-size="19" font-weight="600" fill="'+col+'" text-anchor="middle">'+['','1/2','1/3','1/5'][i]+'</text>';
+  tab+='<tr><td>第'+i+'段</td><td>'+fmt(xs[i])+'</td><td>'+fmt(ys[i])+'</td></tr>';
+ }
+ $('chart').innerHTML=chart;$('table').innerHTML=tab;setBudget(B1+3n);
+}
+function px(b){return 42+550*Number(b)/Number(B3)}
+function py(k){return 240-200*Number(k)/Number(K3)}
+function answer(b){
+ if(b<=B1)return b/6n*3n+(b%6n>=3n?1n:0n);
+ if(b<=B2)return K1+(b-B1===3n?0n:(b-B1)/3n);
+ return K2+(b-B2)/5n;
+}
+function cost(k){
+ if(k<=K1)return 2n*k+k%3n;
+ if(k===K1+1n)return B1+4n;
+ if(k<=K2)return B1+3n*(k-K1);
+ return B2+5n*(k-K2);
+}
+function input(){
+ let s=$('budget').value.replace(/[,，\s]/g,'');
+ return /^\d{1,40}$/.test(s)?BigInt(s):null;
+}
+function view(){
+ let b=input(),msg='',a='—',u='—';
+ $('mark').style.display='none';
+ if(b===null)msg='請填入非負整數，最多 40 位。';
+ else if(b>B3+4n){a='至少 '+fmt(K3);msg='超過第三段已驗證範圍。由第三條上界，最多不超過 '+fmt(answer(b))+' 顆。';}
+ else{
+ let k=answer(b);a=fmt(k);u=fmt(cost(k));
+ $('mark').setAttribute('cx',px(b>B3?B3:b));$('mark').setAttribute('cy',py(k));$('mark').style.display='';
+ if(b===B1+3n)msg='這裡剛好多給 3 顆，仍無法淨增下一顆。再給 1 顆就可以了。';
+ else if(b>=B3)msg='第三段末再給 1 到 4 顆都不會增加。再給到 5 顆時能否多 1 顆，仍待確認。';
+ else msg='再給 '+fmt(cost(k+1n)-b)+' 顆預算，就能多拿 '+fmt(answer(cost(k+1n))-k)+' 顆。';
+ }
+ $('answer').textContent=a;$('used').textContent=u;$('next').textContent=msg;
+}
+function setBudget(b){$('budget').value=fmt(b<0n?0n:b);view()}
+$('root').onchange=$('mode').onchange=init;
+$('budget').oninput=view;
+$('minus').onclick=()=>setBudget((input()??0n)-1n);$('plus').onclick=()=>setBudget((input()??0n)+1n);
+$('first').onclick=()=>setBudget(B1);$('second').onclick=()=>setBudget(B2);$('third').onclick=()=>setBudget(B3);
+$('start').onclick=()=>setBudget(0n);$('hole').onclick=()=>setBudget(B1+3n);
+init();
+</script></html>

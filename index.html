@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 · 互動圖集</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#193e3a;--paper:#faf8f1;--muted:#516864;--green:#086655;--line:#ccd7cd}
+body{margin:0 auto;max-width:1100px;padding:clamp(16px,5vw,56px);color:var(--ink);background:var(--paper);font:16px/1.7 system-ui,sans-serif}
+header{display:grid;grid-template-columns:1fr 115px;gap:20px;align-items:center;padding-bottom:24px;border-bottom:2px solid var(--ink)}
+small,.tag{letter-spacing:.09em;font:600 13px/1.5 ui-monospace,monospace;color:var(--green)}
+h1{margin:6px 0;font-size:clamp(28px,5vw,44px);line-height:1.3}
+p{margin:0;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0}
+input,button{font:inherit;border:1px solid #879e97;border-radius:6px;padding:7px 12px;color:var(--ink);background:white}
+input{min-width:0;flex:1 1 200px}button{cursor:pointer}
+h2{font-size:19px;margin:24px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:10px}
+a{color:var(--green);text-underline-offset:.22em}
+.card{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);background:#fffefa;color:var(--ink);padding:15px 17px;text-decoration:none;border-radius:9px}
+.card strong{font-size:17px;line-height:1.55}
+.card:hover,.card:focus-visible,button:hover{background:#e4efe3;border-color:var(--green)}
+:focus-visible{outline:3px solid #b76715;outline-offset:3px}
+.tag{display:flex;justify-content:space-between;gap:12px}
+.tag span{font:600 13px/1.5 system-ui;letter-spacing:0;color:#94480f}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:610px){header{grid-template-columns:1fr}svg{display:none}nav{gap:8px}input{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header>
+<div><small>MOCHI BFS　 /　34 份離線互動圖</small>
+<h1>糰子大家族</h1>
+<p>選一張圖，看看從同一個起點出發的路徑，如何讓遠方的糰子同時出現。</p></div>
+<svg viewBox="0 0 100 156" role="img" aria-label="範例盤面有三個距離層，格數依序為一、三、五">
+<circle cx="20" cy="18" r="12" fill="#80b49b"/><circle cx="50" cy="18" r="4" fill="#e4e4da"/><circle cx="80" cy="18" r="4" fill="#e4e4da"/><circle cx="20" cy="48" r="12" fill="#156756"/><circle cx="50" cy="48" r="12" fill="#80b49b"/><circle cx="80" cy="48" r="4" fill="#e4e4da"/><circle cx="20" cy="78" r="12" fill="#b45124"/><circle cx="50" cy="78" r="12" fill="#156756"/><circle cx="80" cy="78" r="12" fill="#80b49b"/><circle cx="20" cy="108" r="12" fill="#156756"/><circle cx="50" cy="108" r="12" fill="#80b49b"/><circle cx="80" cy="108" r="4" fill="#e4e4da"/><circle cx="20" cy="138" r="12" fill="#80b49b"/><circle cx="50" cy="138" r="4" fill="#e4e4da"/><circle cx="80" cy="138" r="4" fill="#e4e4da"/>
+</svg></header>
+<nav aria-label="篩選互動圖"><label for="q">搜尋</label>
+<input id="q" type="search" placeholder="輸入題名、目錄或關鍵字" autocomplete="off">
+<button id="clear">清除</button><output id="count" aria-live="polite">34 / 34</output></nav>
+<main>
+<section><h2>極限、長寬與指定回合</h2>
+<div class="grid">
+<a class="card" href="studies/width/explore.html"><span class="tag">width<span> ↗</span></span><strong>盤面要多高，才能讓一整片糰子同時出現？</strong></a>
+<a class="card" href="studies/strips/explore.html"><span class="tag">strips<span> ↗</span></span><strong>每多兩排，峰值就多一個對數因子</strong></a>
+<a class="card" href="studies/crossings/explore.html"><span class="tag">crossings<span> ↗</span></span><strong>短邊要多長，角落起點才能達到最佳密度？</strong></a>
+<a class="card" href="studies/late/explore.html"><span class="tag">late<span> ↗</span></span><strong>等到面積的一半那麼多步，還能同時吃到多少顆？</strong></a>
+<a class="card" href="studies/branches/explore.html"><span class="tag">branches<span> ↗</span></span><strong>可以指定最長的每一條路嗎？</strong></a>
+</div></section>
+<section><h2>構造與下界</h2>
+<div class="grid">
+<a class="card" href="studies/rise/explore.html"><span class="tag">rise<span> ↗</span></span><strong>要過 20%，至少得改到哪裡？</strong></a>
+<a class="card" href="studies/diamond/explore.html"><span class="tag">diamond<span>突破五分之一 ↗</span></span><strong>斜向分岔突破五分之一</strong></a>
+<a class="card" href="studies/fold/explore.html"><span class="tag">fold<span> ↗</span></span><strong>把 768 條分支接回正方形</strong></a>
+<a class="card" href="studies/atlas/explore.html"><span class="tag">atlas<span> ↗</span></span><strong>早到兩步，怎麼一起抵達？</strong></a>
+<a class="card" href="studies/flex/explore.html"><span class="tag">flex<span>原賽大盤 ↗</span></span><strong>原賽限制內突破五分之一</strong></a>
+<a class="card" href="studies/seam/one-more.html"><span class="tag">seam<span> ↗</span></span><strong>多一顆，突破 20.27%</strong></a>
+<a class="card" href="studies/summit/compare.html"><span class="tag">summit<span>目前下界 ↗</span></span><strong>同樣 79 顆，快兩回合有什麼用？</strong></a>
+</div></section>
+<section><h2>上界的局部限制與分支</h2>
+<div class="grid">
+<a class="card" href="studies/tilt/explore.html"><span class="tag">tilt<span> ↗</span></span><strong>四分之一這條線</strong></a>
+</div></section>
+<section><h2>接縫與倒數幾步</h2>
+<div class="grid">
+<a class="card" href="studies/still/compare.html"><span class="tag">still<span> ↗</span></span><strong>最後十步，一顆也加不了</strong></a>
+<a class="card" href="studies/ten/ten.html"><span class="tag">ten<span> ↗</span></span><strong>最後十步的最佳交換率</strong></a>
+<a class="card" href="studies/exchange/exchange.html"><span class="tag">exchange<span> ↗</span></span><strong>最後十步的三段交換率</strong></a>
+<a class="card" href="studies/cycles/cycles.html"><span class="tag">cycles<span> ↗</span></span><strong>第二條路算幾次？</strong></a>
+</div></section>
+<section><h2>多等一回合</h2>
+<div class="grid">
+<a class="card" href="studies/delay/demo.html"><span class="tag">delay<span> ↗</span></span><strong>多等一回合，接縫能裝多少顆？</strong></a>
+<a class="card" href="studies/balance/balance.html"><span class="tag">balance<span> ↗</span></span><strong>少用接縫，晚一回合能多出多少顆？</strong></a>
+<a class="card" href="studies/parity/line.html"><span class="tag">parity<span> ↗</span></span><strong>晚一回合，連追平都辦不到</strong></a>
+<a class="card" href="studies/bridge/bridge.html"><span class="tag">bridge<span> ↗</span></span><strong>一格接縫，多出第 123 顆</strong></a>
+<a class="card" href="studies/tide/edge.html"><span class="tag">tide<span> ↗</span></span><strong>第 124 顆，為什麼要開四格？</strong></a>
+<a class="card" href="studies/strands/four.html"><span class="tag">strands<span> ↗</span></span><strong>多給你一格，為什麼要把上一格關掉？</strong></a>
+<a class="card" href="studies/chain/frame.html"><span class="tag">chain<span> ↗</span></span><strong>放開整個八圖組，為什麼還是少 12 顆？</strong></a>
+</div></section>
+<section><h2>固定斜框與末層分類</h2>
+<div class="grid">
+<a class="card" href="studies/north/layers.html"><span class="tag">north<span> ↗</span></span><strong>第 72 顆只能放在哪裡？</strong></a>
+<a class="card" href="studies/latch/choices.html"><span class="tag">latch<span>第 131 顆 ↗</span></span><strong>為什麼 131 顆的最佳排法分成兩群？</strong></a>
+<a class="card" href="studies/tern/branches.html"><span class="tag">tern<span> ↗</span></span><strong>第 23 回合多分一支，最後會少幾顆？</strong></a>
+<a class="card" href="studies/delta/third.html"><span class="tag">delta<span> ↗</span></span><strong>第 21 回合，第三顆該放哪裡？</strong></a>
+<a class="card" href="studies/reed/return.html"><span class="tag">reed<span> ↗</span></span><strong>晚兩回合，為什麼多一顆？</strong></a>
+<a class="card" href="studies/bay/bay.html"><span class="tag">bay<span> ↗</span></span><strong>右下角空著，也能守住 127 顆？</strong></a>
+<a class="card" href="studies/cove/cove.html"><span class="tag">cove<span> ↗</span></span><strong>想多一顆，至少得開出十二個新位置</strong></a>
+<a class="card" href="studies/shoal/shoal.html"><span class="tag">shoal<span> ↗</span></span><strong>保住最多舊位置後，還能在哪裡多一顆？</strong></a>
+<a class="card" href="studies/kite/kite.html"><span class="tag">kite<span> ↗</span></span><strong>少一格能換回兩顆，少兩格就能打破舊排法</strong></a>
+<a class="card" href="studies/plume/plume.html"><span class="tag">plume<span>三問找中線 ↗</span></span><strong>第五顆和第六顆在哪裡？</strong></a>
+</div></section>
+</main>
+<p hidden id="empty">沒有符合的互動圖，請換個關鍵字。</p>
+<footer>選取圖卡後，用瀏覽器的上一頁回到圖集。部分圖需瀏覽器支援 gzip 解壓縮。數學證明與驗證程式請見倉庫的 INDEX.md。</footer>
+<script>
+const search = document.querySelector('#q');
+function filter(){
+  let n=0;
+  const query=search.value.toLowerCase().trim();
+  for(const group of document.querySelectorAll('section')){
+    const before=n;
+    const heading=group.querySelector('h2').textContent;
+    for(const card of group.querySelectorAll('.card')){
+      card.hidden=!(heading+' '+card.textContent).toLowerCase().includes(query);
+      if(!card.hidden)n++;
+    }
+    group.hidden=before===n;
+  }
+  document.querySelector('#count').textContent=n+' / 34';
+  document.querySelector('#empty').hidden=n!==0;
+}
+search.addEventListener('input', filter);
+document.querySelector('#clear').onclick=()=>{search.value=''; filter();search.focus();};
+window.addEventListener('pageshow', filter);
+</script>
+</body></html>

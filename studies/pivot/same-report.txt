@@ -1,0 +1,17 @@
+level 0 states 175 min scaled lower bound -11405670236291152
+level 1 states 317 min scaled lower bound -11324108934801488
+level 2 states 587 min scaled lower bound -12350489365311168
+level 3 states 1110 min scaled lower bound -12186783359352512
+level 4 states 2132 min scaled lower bound -12549781477566448
+level 5 states 3986 min scaled lower bound -12335383579949696
+level 6 states 6422 min scaled lower bound -13055601868950032
+level 7 states 9199 min scaled lower bound -13137821009548320
+level 8 states 9477 min scaled lower bound -13151722714716240
+level 9 states 9090 min scaled lower bound -12911655994743648
+level 10 states 5364 min scaled lower bound -12961435395357360
+level 11 states 1560 min scaled lower bound -14247288513687488
+level 12 states 1304 min scaled lower bound -15430255686969200
+level 13 states 1288 min scaled lower bound -12025537082505616
+level 14 states 1128 min scaled lower bound -10500593732053776
+level 15 states 728 min scaled lower bound 5349660581911248
+Same height upper bound 203174 / 1000000

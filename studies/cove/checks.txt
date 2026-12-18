@@ -1,0 +1,47 @@
+=== cert ===
+Packed arithmetic passed 200000 trials
+14 lose at least 3 excluded 106 at equality 7
+14 lose at least 3 excluded 106 at equality 7
+30 lose at least 4 excluded 4526 at equality 4
+8 lose at least 2 excluded 9 at equality 7
+10 lose at least 1 excluded 1 at equality 1
+400 candidates, 304 ruled out, 96 remain. Nodes 16171
+13824 distinct end sets checked by BFS
+All 144 classifications verified
+20 lower inputs matched visits 1039542889 peak 3805287
+work/left merged 137280
+work/right merged 799345
+edges 137280 799345 crude 69 75
+left 150872130 records 2138699
+right 7300161 matches 80567
+131 0 0 0 
+0 0 0 0 
+0 0 0 0 
+0 0 0 0 
+Weighted bound 131 verified for up to 11 and 15 omissions
+=== scans ===
+tab/1p0-1-0-8 states 137254 best 63 peak 3229612 visits 40179316 cpu 13.833
+tab/1p1-1-0-8 states 134211 best 63 peak 2843821 visits 36280890 cpu 12.2119
+tab/1p2-1-0-8 states 112346 best 63 peak 1828559 visits 29580447 cpu 10.5493
+tab/3j0-12-0-11 states 799345 best 68 peak 3805287 visits 85340103 cpu 34.8511
+tab/3j0-12-6-11 states 652878 best 67 peak 3257195 visits 72547419 cpu 28.8635
+tab/3j0-6-1-11 states 259357 best 65 peak 1534690 visits 36601323 cpu 14.596
+tab/3j0-6-2-11 states 652472 best 68 peak 3761553 visits 79449398 cpu 30.8939
+tab/3j0-6-3-11 states 426593 best 67 peak 2602971 visits 54177254 cpu 20.824
+tab/3j0-6-4-11 states 259335 best 65 peak 1533907 visits 34051130 cpu 13.4564
+tab/3j0-6-5-11 states 463644 best 67 peak 2162348 visits 47586672 cpu 19.2041
+tab/3j1-12-0-11 states 761441 best 68 peak 3349398 visits 70053808 cpu 27.1192
+tab/3j1-12-6-11 states 426383 best 66 peak 1991476 visits 44231659 cpu 16.9403
+tab/3j1-3-1-11 states 611340 best 67 peak 2843949 visits 63550442 cpu 24.0713
+tab/3j1-6-2-11 states 415381 best 66 peak 3687863 visits 63285563 cpu 22.8774
+tab/3j1-6-3-11 states 255307 best 65 peak 2286347 visits 44727135 cpu 15.9458
+tab/3j1-6-5-11 states 234962 best 66 peak 2170772 visits 42705699 cpu 15.58
+tab/3j2-3-1-11 states 444376 best 67 peak 2217540 visits 49441880 cpu 17.8238
+tab/3j2-3-2-11 states 227772 best 65 peak 2936291 visits 54250588 cpu 19.437
+tab/3j2-6-0-11 states 565126 best 68 peak 3458698 visits 62239778 cpu 22.7579
+tab/3j2-6-3-11 states 187278 best 65 peak 1275888 visits 29262385 cpu 10.8262
+=== ui.log ===
+1100 passed
+390 passed
+320 passed
+Verified 13824 BFS boards, controls, indicators, downloads

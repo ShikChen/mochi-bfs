@@ -1,0 +1,61 @@
+=== final ===
+left patterns 12 common 58 possible 68
+right patterns 8 common 61 possible 75
+96 distinct terminal sets verified by 4-neighbour BFS, 119 common, 143 possible.
+gates 00 score 0 peak 0 visits 0
+gates 01 score 63 peak 381556 visits 8981860
+gates 02 score 72 peak 1712926 visits 21404884
+gates 03 score 72 peak 1712926 visits 23955347
+gates 10 score 64 peak 1150973 visits 10918804
+gates 11 score 124 peak 1150973 visits 19910570
+gates 12 score 130 peak 1712926 visits 32483984
+gates 13 score 129 peak 1712926 visits 35034447
+gates 20 score 72 peak 381556 visits 9413815
+gates 21 score 125 peak 381556 visits 18548408
+gates 22 left min 63 max 63 seam 0000000 gate occupied 110110 empty 001001
+score 131 peak 1497978 visits 29524966
+gates 23 score 130 peak 1712926 visits 34432264
+gates 30 score 71 peak 1150973 visits 13866137
+gates 31 score 124 peak 1150973 visits 23000730
+gates 32 score 130 peak 1712926 visits 36334123
+gates 33 score 129 peak 1712926 visits 38884586
+=== graph ===
+left patterns 12 common 58 possible 68
+right patterns 8 common 61 possible 75
+96 distinct terminal sets verified by 4-neighbour BFS, 119 common, 143 possible.
+Single replacements: two components, sizes 48, 48, diameters 8, 8, minimum cross replacement 4.
+Flexible entrance 131, all 119 single deletions 130.
+=== sample ===
+left patterns 12 common 58 possible 68
+right patterns 8 common 61 possible 75
+96 distinct terminal sets verified by 4-neighbour BFS, 119 common, 143 possible.
+Single replacements: two components, sizes 48, 48, diameters 8, 8, minimum cross replacement 4.
+Flexible entrance 131, all 119 single deletions 130.
+=== join ===
+CONDITIONAL. Suppose a 132-cell terminal set is attainable in this frame.
+if132.txt roots 174 132 277 nodes 60 BFS nodes 10 distinct seeds 11 special copies 63
+counts 4721 4666 4686 4632 4685 4631 4650 4597 total 37268
+ratio 847/4176 percent 20.28256704980842911877394636015325670498084291187739464
+ACTUAL board (30, 20, 20, 37, 131, (False, False, False, False, False)) peak 131
+actual.txt roots 174 132 277 nodes 60 BFS nodes 60 distinct seeds 11 special copies 63
+counts 4714 4658 4678 4624 4679 4622 4643 4587 total 37205
+ratio 37205/183744 percent 20.24828021595262974573319400905607802159526297457331940
+Crosses 20.28%? False
+=== flexible ===
+CONDITIONAL. Suppose a 132-cell terminal set is attainable in this frame.
+if132.txt roots 174 132 277 nodes 60 BFS nodes 10 distinct seeds 11 special copies 63
+counts 4721 4666 4686 4632 4685 4631 4650 4597 total 37268
+ratio 847/4176 percent 20.28256704980842911877394636015325670498084291187739464
+ACTUAL board (30, 20, 20, 37, 131, (True, True, False, False, False)) peak 131
+actual.txt roots 174 132 277 nodes 60 BFS nodes 60 distinct seeds 11 special copies 63
+counts 4714 4658 4678 4624 4679 4622 4643 4587 total 37205
+ratio 37205/183744 percent 20.24828021595262974573319400905607802159526297457331940
+Crosses 20.28%? False
+=== ui ===
+1100 passed
+390 passed
+320 passed
+96 browser boards checked
+=== trace ===
+half 0 tied paths 2772 score 63 peak 379994 visits 6561832
+half 1 tied paths 2772 score 68 peak 567894 visits 8480424

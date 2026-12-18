@@ -1,0 +1,294 @@
+=== exam.log ===
+All 96 terminal sets still attained under the new hypotheses
+BFS [(125, 4), (126, 20), (127, 45), (128, 54), (129, 35), (130, 10), (131, 1)]
+Attained [(1, 75), (2, 131), (3, 130), (4, 130), (5, 129), (6, 129), (7, 128), (8, 127)]
+Feasible layers by size [(1, 10), (2, 43), (3, 104), (4, 155), (5, 146), (6, 85), (7, 28), (8, 4)]
+Bounds [(1, 75), (2, 131), (3, 130), (4, 130), (5, 129), (6, 129), (7, 128), (8, 127)] at least 130 [(130, 10), (131, 1)]
+Optimal layer counts [(1, 1), (2, 1), (3, 6), (4, 2), (5, 8), (6, 1), (7, 2), (8, 1)]
+=== checks2 ===
+Joining 0 0
+edges 60766 343645 crude 69 75
+left 42337198 records 676539
+right 3969096 matches 77346
+verified limit 131, entries attaining limit 144
+Joining 0 1
+edges 60766 339218 crude 69 74
+left 34198690 records 603535
+right 2782004 matches 38827
+verified limit 131, entries attaining limit 12
+Joining 1 0
+edges 59955 343645 crude 68 75
+left 36257983 records 613772
+right 3063584 matches 41160
+verified limit 131, entries attaining limit 12
+Joining 1 1
+edges 59955 339218 crude 68 74
+left 27941718 records 503113
+right 2150367 matches 19470
+verified limit 131, entries attaining limit 1
+Joining 2 3
+edges 10410 212775 crude 18 73
+left 8390235 records 194598
+right 48884671 matches 0
+verified limit 75, entries attaining limit 0
+Joining 2 4
+edges 10410 338904 crude 18 73
+left 8390235 records 194598
+right 49748127 matches 489
+verified limit 75, entries attaining limit 1
+Joining 3 2
+edges 40016 54557 crude 68 21
+left 35691797 records 504332
+right 9006027 matches 569
+verified limit 75, entries attaining limit 0
+Joining 4 2
+edges 59910 54557 crude 67 21
+left 39100441 records 597427
+right 6200668 matches 6296
+verified limit 75, entries attaining limit 0
+=== ident.log ===
+matched all inputs 0 128
+matched all inputs 1 108
+=== ui.log ===
+1100 passed
+390 passed
+320 passed
+169 x 2 browser boards and singleton checked
+=== clog ===
+sector 000 records/upper0 states 37018 best 31 peak 379994 visits 4250914 cpu 1.37909
+sector 001 records/upper0 states 55283 best 31 peak 1150973 visits 8480526 cpu 2.36606
+sector 010 records/upper0 states 55283 best 31 peak 63718 visits 870476 cpu 0.368841
+sector 011 records/upper0 states 105543 best 31 peak 215898 visits 2427948 cpu 0.953786
+sector 012 records/upper0 states 113008 best 31 peak 276146 visits 3064316 cpu 1.24485
+sector 013 records/upper0 states 113008 best 31 peak 231030 visits 2539234 cpu 0.986154
+sector 014 records/upper0 states 113008 best 31 peak 306542 visits 2293927 cpu 0.798172
+sector 015 records/upper0 states 113132 best 31 peak 215898 visits 2025181 cpu 0.786751
+sector 016 records/upper0 states 113139 best 31 peak 456477 visits 3435569 cpu 1.28274
+sector 017 records/upper0 states 113139 best 31 peak 231030 visits 2136467 cpu 0.803002
+sector 020 records/upper0 states 113139 best 31 peak 231207 visits 2748442 cpu 0.909789
+sector 021 records/upper0 states 115664 best 31 peak 781417 visits 7030665 cpu 2.13524
+sector 022 records/upper0 states 117484 best 31 peak 628643 visits 7701596 cpu 2.37057
+sector 023 records/upper0 states 117484 best 31 peak 783297 visits 7079844 cpu 2.19167
+sector 024 records/upper0 states 117484 best 31 peak 601150 visits 4341950 cpu 1.27173
+sector 025 records/upper0 states 117498 best 31 peak 1057826 visits 7981684 cpu 2.3254
+sector 026 records/upper0 states 117498 best 31 peak 1249290 visits 9045265 cpu 2.53481
+sector 027 records/upper0 states 117498 best 31 peak 1063847 visits 8049931 cpu 2.28598
+sector 030 records/upper0 states 117498 best 31 peak 63718 visits 865487 cpu 0.351056
+sector 031 records/upper0 states 117498 best 31 peak 215898 visits 2359448 cpu 0.875793
+sector 032 records/upper0 states 117498 best 31 peak 276146 visits 3006062 cpu 1.05767
+sector 033 records/upper0 states 117498 best 31 peak 231030 visits 2481756 cpu 0.946069
+sector 034 records/upper0 states 117498 best 31 peak 239531 visits 2428967 cpu 0.858943
+sector 035 records/upper0 states 117498 best 31 peak 233437 visits 2521164 cpu 0.938037
+sector 036 records/upper0 states 117498 best 31 peak 277436 visits 3045409 cpu 1.11167
+sector 038 records/upper0 states 117498 best 31 peak 306542 visits 2271650 cpu 0.747125
+sector 039 records/upper0 states 117498 best 31 peak 215898 visits 1956681 cpu 0.708099
+sector 0310 records/upper0 states 117498 best 31 peak 456477 visits 3377264 cpu 1.15779
+sector 0311 records/upper0 states 117498 best 31 peak 231030 visits 2078989 cpu 0.782809
+sector 0312 records/upper0 states 117498 best 31 peak 696178 visits 5167442 cpu 1.4922
+sector 0313 records/upper0 states 117498 best 31 peak 233437 visits 2118397 cpu 0.76614
+sector 0314 records/upper0 states 117498 best 31 peak 458504 visits 3419020 cpu 1.20183
+sector 100 records/side00 states 22331 best 62 peak 188444 visits 3301631 cpu 1.20927
+sector 101 records/side00 states 40016 best 62 peak 347690 visits 5344296 cpu 1.94711
+sector 110 records/side01 states 16067 best 61 peak 188444 visits 1517237 cpu 0.610212
+sector 111 records/side01 states 24762 best 61 peak 108367 visits 1986409 cpu 0.785116
+sector 112 records/side01 states 45252 best 61 peak 233437 visits 3621859 cpu 1.33402
+sector 113 records/side01 states 45252 best 61 peak 233437 visits 3054067 cpu 1.16155
+sector 114 records/side01 states 51954 best 61 peak 700672 visits 6515696 cpu 2.01625
+sector 115 records/side01 states 51963 best 61 peak 458606 visits 4186492 cpu 1.42197
+sector 116 records/side01 states 51963 best 61 peak 233437 visits 3469174 cpu 1.26055
+sector 117 records/side01 states 51963 best 61 peak 233437 visits 2901382 cpu 1.10355
+sector 120 records/side02 states 16682 best 61 peak 181720 visits 3380670 cpu 1.25735
+sector 121 records/side02 states 24404 best 61 peak 324625 visits 4082347 cpu 1.49812
+sector 122 records/side02 states 37827 best 61 peak 1253572 visits 10178215 cpu 3.09126
+sector 123 records/side02 states 37827 best 61 peak 1067226 visits 8623725 cpu 2.55972
+sector 124 records/side02 states 45212 best 61 peak 638365 visits 8420045 cpu 2.67658
+sector 125 records/side02 states 45348 best 61 peak 783367 visits 7078936 cpu 2.1527
+sector 126 records/side02 states 45479 best 61 peak 1253572 visits 10023366 cpu 2.87516
+sector 127 records/side02 states 45479 best 61 peak 1067226 visits 8459968 cpu 2.46185
+sector 130 records/side03 states 13103 best 61 peak 181720 visits 1382794 cpu 0.555932
+sector 131 records/side03 states 19249 best 61 peak 108367 visits 1790796 cpu 0.767235
+sector 132 records/side03 states 33944 best 61 peak 233437 visits 3161120 cpu 1.19206
+sector 133 records/side03 states 33944 best 61 peak 233437 visits 2618030 cpu 0.989851
+sector 134 records/side03 states 38835 best 61 peak 700672 visits 6285345 cpu 1.95899
+sector 135 records/side03 states 38835 best 61 peak 458606 visits 3969457 cpu 1.38324
+sector 136 records/side03 states 38835 best 61 peak 233437 visits 3224881 cpu 1.16321
+sector 137 records/side03 states 38835 best 61 peak 233437 visits 2681791 cpu 0.998818
+sector 138 records/side03 states 46091 best 61 peak 239531 visits 3060027 cpu 1.0499
+sector 139 records/side03 states 46228 best 61 peak 277506 visits 3066754 cpu 1.04966
+sector 1310 records/side03 states 46486 best 61 peak 233437 visits 3056255 cpu 1.09139
+sector 1311 records/side03 states 46486 best 61 peak 233437 visits 2513165 cpu 0.966002
+sector 1312 records/side03 states 46486 best 61 peak 700672 visits 6130833 cpu 1.81109
+sector 1313 records/side03 states 46486 best 61 peak 458606 visits 3805647 cpu 1.25445
+sector 200 records/upper1 states 37018 best 31 peak 379994 visits 4250501 cpu 1.26809
+sector 201 records/upper1 states 55283 best 31 peak 1150973 visits 8473833 cpu 2.26063
+sector 210 records/upper1 states 55283 best 31 peak 63718 visits 870399 cpu 0.337201
+sector 211 records/upper1 states 94406 best 31 peak 276146 visits 3057779 cpu 1.04658
+sector 212 records/upper1 states 113008 best 31 peak 215898 visits 2421798 cpu 0.852739
+sector 213 records/upper1 states 113008 best 31 peak 231030 visits 2532683 cpu 0.911477
+sector 214 records/upper1 states 113008 best 31 peak 306542 visits 2292824 cpu 0.743232
+sector 215 records/upper1 states 113084 best 31 peak 456477 visits 3429032 cpu 1.17242
+sector 216 records/upper1 states 113139 best 31 peak 215898 visits 2019031 cpu 0.734696
+sector 217 records/upper1 states 113139 best 31 peak 231030 visits 2129916 cpu 0.759254
+sector 220 records/upper1 states 113139 best 31 peak 231207 visits 2748246 cpu 0.895212
+sector 221 records/upper1 states 115576 best 31 peak 628643 visits 7699826 cpu 2.33241
+sector 222 records/upper1 states 117484 best 31 peak 781417 visits 7028700 cpu 2.15547
+sector 223 records/upper1 states 117484 best 31 peak 783297 visits 7077932 cpu 2.10827
+sector 224 records/upper1 states 117484 best 31 peak 601150 visits 4341051 cpu 1.24659
+sector 225 records/upper1 states 117498 best 31 peak 1249290 visits 9043305 cpu 2.49811
+sector 226 records/upper1 states 117498 best 31 peak 1057826 visits 7979719 cpu 2.1583
+sector 227 records/upper1 states 117498 best 31 peak 1063847 visits 8048041 cpu 2.21708
+sector 230 records/upper1 states 117498 best 31 peak 63718 visits 865400 cpu 0.361956
+sector 231 records/upper1 states 117498 best 31 peak 239531 visits 2427461 cpu 0.862795
+sector 232 records/upper1 states 117498 best 31 peak 276146 visits 3004118 cpu 1.16526
+sector 233 records/upper1 states 117498 best 31 peak 277436 visits 3043539 cpu 1.28104
+sector 234 records/upper1 states 117498 best 31 peak 215898 visits 2356778 cpu 0.939436
+sector 235 records/upper1 states 117498 best 31 peak 233437 visits 2519376 cpu 0.990218
+sector 236 records/upper1 states 117498 best 31 peak 231030 visits 2479798 cpu 0.945125
+sector 238 records/upper1 states 117498 best 31 peak 306542 visits 2271145 cpu 0.718114
+sector 239 records/upper1 states 117498 best 31 peak 696178 visits 5165798 cpu 1.51318
+sector 2310 records/upper1 states 117498 best 31 peak 456477 visits 3375320 cpu 1.13035
+sector 2311 records/upper1 states 117498 best 31 peak 458504 visits 3417135 cpu 1.14111
+sector 2312 records/upper1 states 117498 best 31 peak 215898 visits 1954011 cpu 0.729926
+sector 2313 records/upper1 states 117498 best 31 peak 233437 visits 2116609 cpu 0.731146
+sector 2314 records/upper1 states 117498 best 31 peak 231030 visits 2077031 cpu 0.734181
+sector 300 records/side10 states 105028 best 63 peak 232439 visits 4870185 cpu 1.92722
+sector 301 records/side10 states 212775 best 67 peak 557621 visits 12515716 cpu 4.56935
+sector 310 records/side11 states 77105 best 62 peak 188444 visits 2478717 cpu 1.0073
+sector 311 records/side11 states 131888 best 66 peak 345379 visits 4913827 cpu 1.92676
+sector 312 records/side11 states 256239 best 66 peak 1730520 visits 20234174 cpu 6.29111
+sector 313 records/side11 states 256241 best 66 peak 652184 visits 12275865 cpu 4.26461
+sector 314 records/side11 states 294891 best 66 peak 713541 visits 10666492 cpu 4.2573
+sector 315 records/side11 states 294891 best 66 peak 713541 visits 10098687 cpu 3.9247
+sector 316 records/side11 states 294902 best 66 peak 661704 visits 9772204 cpu 3.74015
+sector 317 records/side11 states 294902 best 66 peak 661704 visits 9204399 cpu 3.52883
+sector 320 records/side12 states 78811 best 62 peak 181720 visits 4188677 cpu 1.60857
+sector 321 records/side12 states 129354 best 66 peak 335037 visits 7766780 cpu 2.73446
+sector 322 records/side12 states 200166 best 66 peak 3776858 visits 38150235 cpu 10.3769
+sector 323 records/side12 states 201120 best 66 peak 1649816 visits 19221325 cpu 5.56948
+sector 324 records/side12 states 255677 best 66 peak 1134623 visits 16476475 cpu 5.50827
+sector 325 records/side12 states 255682 best 66 peak 1092382 visits 15753126 cpu 5.21701
+sector 326 records/side12 states 256718 best 66 peak 1134623 visits 15429244 cpu 4.74237
+sector 327 records/side12 states 256718 best 66 peak 1092382 visits 14656388 cpu 4.58585
+sector 330 records/side13 states 63132 best 62 peak 181720 visits 2034948 cpu 0.863809
+sector 331 records/side13 states 102209 best 66 peak 267328 visits 3912624 cpu 1.54803
+sector 332 records/side13 states 182568 best 66 peak 506395 visits 7878515 cpu 2.73263
+sector 333 records/side13 states 183273 best 66 peak 586516 visits 8771062 cpu 3.10673
+sector 334 records/side13 states 252913 best 66 peak 1730520 visits 19109336 cpu 5.97552
+sector 335 records/side13 states 252918 best 66 peak 652184 visits 11107659 cpu 3.99054
+sector 336 records/side13 states 254426 best 66 peak 1730520 visits 18070111 cpu 5.44176
+sector 337 records/side13 states 254426 best 66 peak 652184 visits 10010717 cpu 3.45137
+sector 338 records/side13 states 263320 best 66 peak 535606 visits 8167994 cpu 3.17384
+sector 339 records/side13 states 263320 best 66 peak 535606 visits 7624891 cpu 3.2199
+sector 3310 records/side13 states 263604 best 66 peak 384242 visits 7408599 cpu 2.91797
+sector 3311 records/side13 states 263604 best 66 peak 384242 visits 6865496 cpu 2.65367
+sector 3312 records/side13 states 263606 best 66 peak 576194 visits 8549893 cpu 3.61208
+sector 3313 records/side13 states 263606 best 66 peak 576194 visits 8006790 cpu 3.23217
+=== olog2 ===
+sector 000 radial/upper0 states 65548 best 31 peak 1660702 visits 18027889 cpu 4.75857
+sector 010 radial/upper0 states 66601 best 31 peak 63718 visits 870476 cpu 0.375907
+sector 011 radial/upper0 states 124371 best 31 peak 215898 visits 2427948 cpu 0.939179
+sector 012 radial/upper0 states 132107 best 31 peak 276146 visits 3064316 cpu 1.14131
+sector 013 radial/upper0 states 132107 best 31 peak 231030 visits 2539234 cpu 1.03941
+sector 014 radial/upper0 states 141009 best 31 peak 306542 visits 2293927 cpu 0.831042
+sector 015 radial/upper0 states 142295 best 31 peak 215898 visits 2025181 cpu 0.785826
+sector 016 radial/upper0 states 142757 best 31 peak 456477 visits 3435569 cpu 1.2835
+sector 017 radial/upper0 states 142757 best 31 peak 231030 visits 2136467 cpu 0.803282
+sector 020 radial/upper0 states 142757 best 31 peak 231207 visits 2956739 cpu 1.00469
+sector 021 radial/upper0 states 170335 best 31 peak 781417 visits 7532912 cpu 2.36992
+sector 022 radial/upper0 states 172543 best 31 peak 628643 visits 8139835 cpu 2.58304
+sector 023 radial/upper0 states 172543 best 31 peak 783297 visits 7582139 cpu 2.37231
+sector 030 radial/upper0 states 172543 best 31 peak 63718 visits 865487 cpu 0.395692
+sector 031 radial/upper0 states 172543 best 31 peak 215898 visits 2359448 cpu 0.904087
+sector 032 radial/upper0 states 172543 best 31 peak 276146 visits 3006062 cpu 1.08997
+sector 033 radial/upper0 states 172543 best 31 peak 231030 visits 2481756 cpu 0.976792
+sector 034 radial/upper0 states 172543 best 31 peak 239531 visits 2428967 cpu 0.879246
+sector 035 radial/upper0 states 172543 best 31 peak 233437 visits 2521164 cpu 1.01655
+sector 036 radial/upper0 states 172543 best 31 peak 277436 visits 3045409 cpu 1.12644
+sector 038 radial/upper0 states 172543 best 31 peak 306542 visits 2271650 cpu 0.783921
+sector 039 radial/upper0 states 172543 best 31 peak 215898 visits 1956681 cpu 0.764682
+sector 0310 radial/upper0 states 172543 best 31 peak 456477 visits 3377264 cpu 1.27615
+sector 0311 radial/upper0 states 172543 best 31 peak 231030 visits 2078989 cpu 0.82923
+sector 0312 radial/upper0 states 172543 best 31 peak 696178 visits 5167442 cpu 1.62109
+sector 0313 radial/upper0 states 172543 best 31 peak 233437 visits 2118397 cpu 0.848298
+sector 0314 radial/upper0 states 172543 best 31 peak 458504 visits 3419020 cpu 1.24518
+sector 100 radial/side00 states 27723 best 61 peak 638769 visits 10669640 cpu 3.90287
+sector 110 radial/side01 states 16067 best 60 peak 277290 visits 1828938 cpu 0.757002
+sector 111 radial/side01 states 24762 best 61 peak 108367 visits 2020493 cpu 0.849953
+sector 112 radial/side01 states 45252 best 61 peak 277290 visits 3933201 cpu 1.62165
+sector 113 radial/side01 states 45252 best 61 peak 233437 visits 3088145 cpu 1.25825
+sector 114 radial/side01 states 51954 best 61 peak 700672 visits 6827449 cpu 2.12103
+sector 115 radial/side01 states 51963 best 61 peak 458606 visits 4220580 cpu 1.52523
+sector 116 radial/side01 states 51963 best 61 peak 277290 visits 3780516 cpu 1.57768
+sector 117 radial/side01 states 51963 best 61 peak 233437 visits 2935460 cpu 1.19063
+sector 120 radial/side02 states 16682 best 60 peak 232966 visits 3772678 cpu 1.44072
+sector 121 radial/side02 states 37180 best 60 peak 1345062 visits 11077413 cpu 3.21026
+sector 122 radial/side02 states 44588 best 60 peak 767159 visits 10053467 cpu 3.18996
+sector 123 radial/side02 states 44850 best 60 peak 1345062 visits 10922564 cpu 3.14554
+sector 130 radial/side03 states 13103 best 60 peak 232966 visits 1557109 cpu 0.647201
+sector 131 radial/side03 states 19249 best 61 peak 108367 visits 1824231 cpu 0.723789
+sector 132 radial/side03 states 33944 best 61 peak 233437 visits 3336709 cpu 1.27173
+sector 133 radial/side03 states 33944 best 61 peak 233437 visits 2651465 cpu 1.03604
+sector 134 radial/side03 states 38835 best 61 peak 700672 visits 6459665 cpu 2.15008
+sector 135 radial/side03 states 38835 best 61 peak 458606 visits 4002892 cpu 1.51005
+sector 136 radial/side03 states 38835 best 61 peak 233437 visits 3400470 cpu 1.35926
+sector 137 radial/side03 states 38835 best 61 peak 233437 visits 2715226 cpu 1.0837
+sector 138 radial/side03 states 46091 best 61 peak 239531 visits 3234342 cpu 1.27614
+sector 139 radial/side03 states 46228 best 61 peak 277506 visits 3100189 cpu 1.25525
+sector 1310 radial/side03 states 46486 best 61 peak 233437 visits 3231844 cpu 1.24486
+sector 1311 radial/side03 states 46486 best 61 peak 233437 visits 2546600 cpu 1.00121
+sector 1312 radial/side03 states 46486 best 61 peak 700672 visits 6305153 cpu 1.95908
+sector 1313 radial/side03 states 46486 best 61 peak 458606 visits 3839082 cpu 1.33161
+sector 200 radial/upper1 states 65548 best 31 peak 1660702 visits 18026689 cpu 4.9466
+sector 210 radial/upper1 states 66601 best 31 peak 63718 visits 870399 cpu 0.355334
+sector 211 radial/upper1 states 111346 best 31 peak 276146 visits 3057779 cpu 1.10725
+sector 212 radial/upper1 states 132107 best 31 peak 215898 visits 2421798 cpu 0.891481
+sector 213 radial/upper1 states 132107 best 31 peak 231030 visits 2532683 cpu 0.94793
+sector 214 radial/upper1 states 141009 best 31 peak 306542 visits 2292824 cpu 0.754541
+sector 215 radial/upper1 states 142702 best 31 peak 456477 visits 3429032 cpu 1.24411
+sector 216 radial/upper1 states 142757 best 31 peak 215898 visits 2019031 cpu 0.794801
+sector 217 radial/upper1 states 142757 best 31 peak 231030 visits 2129916 cpu 0.846733
+sector 220 radial/upper1 states 142757 best 31 peak 231207 visits 2956543 cpu 1.04576
+sector 221 radial/upper1 states 161348 best 31 peak 628643 visits 8138065 cpu 2.66567
+sector 222 radial/upper1 states 172543 best 31 peak 781417 visits 7530947 cpu 2.44619
+sector 223 radial/upper1 states 172543 best 31 peak 783297 visits 7580227 cpu 2.42904
+sector 230 radial/upper1 states 172543 best 31 peak 63718 visits 865400 cpu 0.391439
+sector 231 radial/upper1 states 172543 best 31 peak 239531 visits 2427461 cpu 0.908486
+sector 232 radial/upper1 states 172543 best 31 peak 276146 visits 3004118 cpu 1.20015
+sector 233 radial/upper1 states 172543 best 31 peak 277436 visits 3043539 cpu 1.19111
+sector 234 radial/upper1 states 172543 best 31 peak 215898 visits 2356778 cpu 0.918502
+sector 235 radial/upper1 states 172543 best 31 peak 233437 visits 2519376 cpu 1.03831
+sector 236 radial/upper1 states 172543 best 31 peak 231030 visits 2479798 cpu 1.02024
+sector 238 radial/upper1 states 172543 best 31 peak 306542 visits 2271145 cpu 0.829541
+sector 239 radial/upper1 states 172543 best 31 peak 696178 visits 5165798 cpu 1.63772
+sector 2310 radial/upper1 states 172543 best 31 peak 456477 visits 3375320 cpu 1.17141
+sector 2311 radial/upper1 states 172543 best 31 peak 458504 visits 3417135 cpu 1.15971
+sector 2312 radial/upper1 states 172543 best 31 peak 215898 visits 1954011 cpu 0.710141
+sector 2313 radial/upper1 states 172543 best 31 peak 233437 visits 2116609 cpu 0.757885
+sector 2314 radial/upper1 states 172543 best 31 peak 231030 visits 2077031 cpu 0.774873
+sector 300 radial/side10 states 129335 best 62 peak 638769 visits 12649304 cpu 4.49679
+sector 310 radial/side11 states 77105 best 61 peak 277290 visits 2790418 cpu 1.20524
+sector 311 radial/side11 states 131888 best 66 peak 345379 visits 4947911 cpu 1.9498
+sector 312 radial/side11 states 256239 best 66 peak 1730520 visits 20545927 cpu 6.67673
+sector 313 radial/side11 states 256241 best 66 peak 652184 visits 12309953 cpu 4.28203
+sector 314 radial/side11 states 294891 best 66 peak 713541 visits 10977834 cpu 4.26024
+sector 315 radial/side11 states 294891 best 66 peak 713541 visits 10132765 cpu 4.08632
+sector 316 radial/side11 states 294902 best 66 peak 661704 visits 10083546 cpu 3.93694
+sector 317 radial/side11 states 294902 best 66 peak 661704 visits 9238477 cpu 3.97819
+sector 320 radial/side12 states 78811 best 61 peak 232966 visits 4580612 cpu 1.812
+sector 321 radial/side12 states 168572 best 64 peak 3871662 visits 39427848 cpu 11.0978
+sector 322 radial/side12 states 251747 best 64 peak 1164731 visits 17125892 cpu 5.74981
+sector 323 radial/side12 states 253665 best 64 peak 1164731 visits 16078661 cpu 5.1025
+sector 330 radial/side13 states 63132 best 61 peak 232966 visits 2209263 cpu 0.978599
+sector 331 radial/side13 states 102209 best 66 peak 267328 visits 3946059 cpu 1.62076
+sector 332 radial/side13 states 182568 best 66 peak 506395 visits 8052830 cpu 2.86862
+sector 333 radial/side13 states 183273 best 66 peak 586516 visits 8804497 cpu 3.1074
+sector 334 radial/side13 states 252913 best 66 peak 1730520 visits 19283656 cpu 6.12022
+sector 335 radial/side13 states 252918 best 66 peak 652184 visits 11141094 cpu 4.13579
+sector 336 radial/side13 states 254426 best 66 peak 1730520 visits 18244431 cpu 5.67269
+sector 337 radial/side13 states 254426 best 66 peak 652184 visits 10044152 cpu 3.4223
+sector 338 radial/side13 states 263320 best 66 peak 535606 visits 8343583 cpu 3.29814
+sector 339 radial/side13 states 263320 best 66 peak 535606 visits 7658326 cpu 3.01947
+sector 3310 radial/side13 states 263604 best 66 peak 384242 visits 7584188 cpu 2.99068
+sector 3311 radial/side13 states 263604 best 66 peak 384242 visits 6898931 cpu 2.72409
+sector 3312 radial/side13 states 263606 best 66 peak 576194 visits 8725482 cpu 3.65808
+sector 3313 radial/side13 states 263606 best 66 peak 576194 visits 8040225 cpu 3.33989

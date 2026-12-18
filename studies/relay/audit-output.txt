@@ -1,0 +1,2 @@
+multi rules 15 cost 123621114889
+BFS boards 235 targets 3120 union 41323 table-cell checks 619845

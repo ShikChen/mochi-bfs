@@ -1,0 +1,21 @@
+multi rules 14 cost 183790984340
+focus rules 2 cost 62872712064 pair entries 550
+directed offsets 3740 directed cost 0
+L 1293466232488 K 646786661909
+transfer checks 32832
+radius 3 max gains 1 4 7
+radius 5 max gains 1 6 11
+local masks 5943136
+k  main  tip  limit
+1 1293466232488 1293466232486 1293466232488
+2 2586932457970 2586932457971 2586932464976
+3 3880398683453 3880398683453 3880398697464
+order groups 29572
+four-center entries 784 projections 4313
+rim type 7 entries 6096 projections 31628
+combined states 15382 69410 52104
+dual endpoint checks 58752 prefix orders 7776
+4x4 patterns 64942 tight 0 min 1852
+allmin 1852 posmin 1852
+5x5 patterns 32825421 min 8
+upper = 646679570579/2586932464976

@@ -1,0 +1,11 @@
+multi rules 14 cost 183790984340
+focus rules 2 cost 62872712064 pair entries 550
+order groups 29572
+four-center entries 784 projections 4313
+rim type 7 entries 6096 projections 31628
+combined states 15382 69410 52104
+example 7 1 2 1464662402
+0 0 732331202 732331202
+1 0 0 1464662403
+0 1 1464662403 0
+1 1 703279727 703279727

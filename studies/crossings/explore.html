@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族｜短邊與密度</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e43;--sea:#00756c;--soft:#e1f4ed;--gold:#c25220}
+body{margin:0;background:#f6f7f3;color:var(--ink);font:16px/1.7 system-ui,"Noto Sans TC",sans-serif}
+main{margin:auto;max-width:950px;padding:26px 16px 55px}
+header{color:var(--sea);font-size:14px;letter-spacing:2px;font-weight:700}
+h1{font-size:clamp(25px,5vw,34px);line-height:1.4;margin:7px 0 20px}
+h2{font-size:21px;margin:0}
+p{margin:7px 0 14px}
+section{margin:16px 0;padding:clamp(13px,3vw,26px);background:white;border:1px solid #dce6e4;border-radius:14px}
+.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+b,output{color:var(--sea)}
+button,input{font:inherit;cursor:pointer}
+button{color:var(--ink);background:#f1f5f6;border:1px solid #d5e2e3;padding:5px 12px;border-radius:8px}
+button:hover,button.active{background:var(--ink);color:white}
+input[type=range]{width:100%;accent-color:var(--sea);margin:12px 0}
+input[type=number]{width:105px;padding:3px 7px;border:1px solid #b6c6ce;border-radius:7px;color:var(--sea);font-weight:700}
+canvas{width:100%;display:block;margin:8px 0}
+.report{background:var(--soft);padding:10px 14px;border-radius:7px;margin-top:10px}
+.legend{font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
+.legend span:before{content:' ';display:inline-block;width:11px;height:11px;border-radius:3px;background:currentColor;margin-right:6px}
+.legend span:nth-child(2){color:var(--gold)}
+.legend span:nth-child(3){color:var(--sea)}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.meters div{padding:14px;background:#f1f6f6;border-radius:8px}
+strong{display:block;font-size:clamp(21px,4vw,32px);font-variant-numeric:tabular-nums;color:var(--sea)}
+small{display:block;color:#526b76;font-size:14px}
+@media(max-width:520px){.meters{grid-template-columns:1fr}.legend{gap:6px}.flex{gap:6px}button{padding:6px 10px}.legend{font-size:13px}}
+</style>
+<main>
+<header>糰子大家族　 /　長寬定理</header>
+<h1>多長的路，會花掉多少空間？</h1>
+<section>
+<h2>01　走到第幾步，才能橫穿一條直條？</h2>
+<p>三條路從同一個祖先出發。拖動步數，觀察哪些直條的所有欄都已經被走過的路涵蓋。每條直條寬六格。</p>
+<div class="legend"><span>走過的路</span><span>剩下的路</span><span>已有橫穿路徑的直條</span></div>
+<canvas id="roads" width="1440" height="640" aria-label="34 步路徑的投影"></canvas>
+<div class="flex"><button id="play">從頭播放</button><button id="prev" aria-label="上一步">−1</button><button id="next" aria-label="下一步">+1</button><button id="reset">回到圖解</button><b id="count"></b></div>
+<input type="range" min="0" max="34" value="29" id="step" aria-label="已走步數">
+<div class="report" id="note" aria-live="polite"></div>
+</section>
+<section>
+<h2>02　若短邊約為 c × ln W</h2>
+<p>長邊 W 趨近無限，短邊係數 c 固定。第一個比例以未知的全域最佳密度 R<sub>*</sub> 為基準，第二個比例以棋盤面積為基準。</p>
+<div class="flex"><label>係數 c　<input type="number" id="cn" min="0.5" max="100" step="any" value="3"></label>
+<button data-c="1">1</button><button data-c="3">3</button><button data-c="3.241">3.241</button><button data-c="10">10</button><button data-c="100">100</button></div>
+<input type="range" id="coef" min="0" max="2000" step="1" aria-label="調整係數，對數刻度">
+<div class="meters"><div>最多可保住全域最佳值的<strong id="rel"></strong><small id="rpar"></small></div><div>漸近峰值占面積至多<strong id="abs"></strong><small id="apar"></small></div></div>
+<div class="legend"><span>目前係數</span><span>角落構造保證</span><span>自由起點上界</span></div>
+<canvas id="curve" width="1440" height="500" aria-label="係數與相對密度的上下界"></canvas>
+<div class="report" id="claim"></div>
+<p><small>曲線的縱軸為相對密度，橫軸為對數刻度。橘線為二分接線構造的保證，落到零只代表這個構造給不出正下界。這些都是漸近估計，無法直接限制個別有限盤面。畫面使用浮點近似，正式上界請用下載包中的 density.py 核對。</small></p>
+</section>
+</main>
+<script>
+const el=id=>document.getElementById(id),ink='#172e43',sea='#00756c',gold='#d86029';
+const ways=[
+[[20,2],[20,6],[16,6],[16,2],[9,2],[9,12],[4,12]],
+[[20,2],[20,6],[26,6],[26,9],[22,9],[22,12],[28,12],[28,15],[23,15]],
+[[20,2],[20,6],[33,6],[33,10],[37,10],[37,14],[42,14]]
+].map(a=>{
+ const p=[a[0]];let [x,y]=a[0];
+ for(const [u,v] of a.slice(1)){
+  while(x!==u || y!==v){x+=Math.sign(u-x);y+=Math.sign(v-y);p.push([x,y])}
+ }
+ if(p.length!==35)throw Error('distance');
+ return p
+});
+function line(g,pts,c,w){
+ g.beginPath();for(const [x,y] of pts)g.lineTo(x,y);g.lineWidth=w;g.strokeStyle=c;g.stroke()
+}
+function dot(g,[x,y],c,r){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=c;g.fill()}
+function roads(){
+ const g=el('roads').getContext('2d'),n=+el('step').value;
+ const xs=ways.flatMap(p=>p.slice(0,n+1).map(a=>a[0])),l=Math.min(...xs),u=Math.max(...xs);
+ g.clearRect(0,0,1440,640);g.textAlign='center';g.font='bold 40px system-ui';let ids=[];
+ for(let i=0;i<8;i++){
+  const ok=l<=6*i&&u>=6*i+5;if(ok)ids.push(i+1);
+  g.fillStyle=ok?'#d6f1e9':'#edf2f5';g.fillRect(i*180+2,10,176,542);
+  g.fillStyle=ok?sea:'#596c79';g.fillText(''+(i+1),i*180+90,610);
+ }
+ const pos=([x,y])=>[30*x+15,30*y+30];
+ for(const p of ways){line(g,p.slice(n).map(pos),gold,7);dot(g,pos(p[34]),gold,12)}
+ for(const p of ways){line(g,p.slice(0,n+1).map(pos),ink,9);dot(g,pos(p[n]),sea,13)}
+ dot(g,pos(ways[0][0]),ink,12);
+ line(g,[[30*l+4,530],[30*u+26,530]],sea,7);
+ el('count').textContent='已走 '+n+' 步，還差 '+(34-n)+' 步';
+ el('note').textContent='路徑投影從第 '+(l+1)+' 欄到第 '+(u+1)+' 欄。'+(ids.length?'第 '+ids.join('、')+' 條可完整橫穿，共 '+ids.length+' 條。':'還沒有完整橫穿任何一條。');
+}
+let timer=0;
+function stop(){clearInterval(timer);timer=0;el('play').textContent='從頭播放'}
+function go(n){el('step').value=n;roads()}
+el('play').onclick=()=>{if(timer){stop();return}go(0);el('play').textContent='暫停';timer=setInterval(()=>{go(+el('step').value+1);if(+el('step').value===34)stop()},260)};
+el('prev').onclick=()=>{stop();go(+el('step').value-1)};
+el('next').onclick=()=>{stop();go(+el('step').value+1)};
+el('reset').onclick=()=>{stop();go(29)};
+el('step').oninput=()=>{stop();roads()};
+const L=3949387/22020096,U=2149/8228;
+function bound(c,r){
+ let lo=2/c,hi=24;
+ function f(t){return (t-2/c+8/3*Math.exp(-t))/(t+22*r/3*Math.exp(-t))}
+ for(let i=0;i<65;i++){let a=(lo*2+hi)/3,b=(lo+2*hi)/3;if(f(a)<f(b))hi=b;else lo=a}
+ const t=Math.max(2/c,Math.round(lo*1000)/1000);return [f(t),t]
+}
+const pct=x=>(Math.ceil(x*1e6)/1e4).toFixed(4)+'%';
+const bottom=c=>Math.max(0,1-2/Math.log(2)/c);
+function chart(c){
+ const g=el('curve').getContext('2d'),X=c=>125+1250*Math.log(c*2)/Math.log(200),Y=y=>424-380*y;
+ g.clearRect(0,0,1440,500);g.font='34px system-ui';g.textAlign='right';g.fillStyle=ink;
+ for(let j=0;j<=4;j++){line(g,[[125,Y(j/4)],[1375,Y(j/4)]],'#dbe5eb',2);g.fillText(j*25+'%',112,Y(j/4)+11)}
+ g.textAlign='center';for(let q of [.5,1,2,3,5,10,20,50,100])g.fillText(''+q,X(q),479);
+ for(let [col,f] of [[sea,q=>bound(q,L)[0]],[gold,bottom]]){
+  let pts=[];for(let j=0;j<=300;j++){let q=200**(j/300)/2;pts.push([X(q),Y(f(q))])}
+  line(g,pts,col,6)
+ }
+ line(g,[[X(c),20],[X(c),424]],ink,3);
+ dot(g,[X(c),Y(bound(c,L)[0])],sea,11);dot(g,[X(c),Y(bottom(c))],gold,11);
+}
+function calc(c){
+ if(!(c>=.5&&c<=100))return;
+ const [p,t]=bound(c,L),[v,s]=bound(c,U);
+ el('coef').value=Math.log(2*c)/Math.log(200)*2000;
+ el('rel').textContent=pct(p);el('abs').textContent=pct(v*U);
+ el('rpar').textContent='上界參數 t ≈ '+t.toFixed(3);
+ el('apar').textContent='上界參數 t ≈ '+s.toFixed(3);
+ el('claim').textContent=(bottom(c)>0?'角落構造至少保住 '+(Math.floor(1e6*bottom(c))/1e4).toFixed(4)+'%。':'')+(v*U<.2?'這組長寬的漸近上界已低於 1/5。':'這個估計還沒有排除 1/5。');
+ for(let a of document.querySelectorAll('[data-c]'))a.classList.toggle('active',+a.dataset.c===c);
+ chart(c)
+}
+function setc(c){el('cn').value=c;calc(c)}
+el('coef').oninput=()=>setc(+(200**(+el('coef').value/2000)/2).toFixed(3));
+el('cn').oninput=()=>calc(+el('cn').value);
+el('cn').onchange=()=>setc(Math.min(100,Math.max(.5,+el('cn').value)));
+for(let a of document.querySelectorAll('[data-c]'))a.onclick=()=>setc(+a.dataset.c);
+roads();setc(3);
+</script></html>

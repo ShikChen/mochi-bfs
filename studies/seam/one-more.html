@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>糰子大家族 · 直行與轉彎的差別</title>
+<style>
+:root{--font-size-base:16px;--viz-series-1:#be4512;--viz-series-2:#07827b;--background:#fffef9}
+*{box-sizing:border-box}
+body{max-width:850px;margin:0 auto;padding:clamp(12px,4vw,35px);color:#193e3a;background:var(--background);font:16px/1.6 system-ui,sans-serif}
+h1{font-size:clamp(23px,4vw,31px);margin:12px 0 4px}a{color:#086655}
+p{margin:0 0 18px}.text-small{font-size:14px}.text-center{text-align:center}
+select,input{width:100%;font:inherit;accent-color:var(--viz-series-2);margin:0}
+select{background:white;border-radius:6px;padding:6px;color:inherit;border:1px solid #86a39d}
+.viz-controls{display:grid;grid-template-columns:1fr 1.6fr;align-items:center;gap:20px}
+.form-label{display:grid;gap:6px;font-weight:bold}
+svg{max-width:720px;margin:auto}.tabular-nums{font-variant-numeric:tabular-nums}
+@media(max-width:540px){.viz-controls{grid-template-columns:1fr;gap:10px}}
+</style>
+<body>
+<a href="../../index.html">← 互動圖集</a>
+<h1>主幹轉個彎，最後一回合差幾顆？</h1>
+<p>切換 8 號圖的兩個版本，觀察橘色菱形。拖曳回合滑桿，可以從入口開始追蹤每一顆糰子。</p>
+<div id="rice28">
+  <style>
+    #rice28 {display:grid;gap:calc(var(--font-size-base) * .5)}
+    #rice28 .row28 {display:flex;align-items:center;gap:calc(var(--font-size-base) * .7);flex-wrap:wrap}
+    #rice28 .mark28 {color:var(--viz-series-1)}
+    #rice28 .path28 {color:var(--viz-series-2)}
+    #rice28 .legend28 {justify-content:center}
+    #rice28 .view28 {width:100%;display:block}
+  </style>
+  <div class="viz-controls">
+    <label class="form-label">基本圖
+      <select class="form-select">
+        <option value="8">8　新圖 · 轉彎</option>
+        <option value="0">8　對照圖 · 直行</option>
+        <option value="7">7　使用最多</option>
+        <option value="6">6</option><option value="5">5</option>
+        <option value="4">4</option><option value="3">3</option>
+        <option value="2">2</option><option value="1">1</option>
+      </select>
+    </label>
+    <label class="form-label">
+      <span class="tabular-nums" aria-live="polite"></span>
+      <input type="range" min="1" max="28" value="28" class="form-range" aria-label="回合">
+    </label>
+  </div>
+  <svg class="view28" role="img" aria-label="四鄰擴散圖"></svg>
+  <div class="row28 legend28 text-small">
+    <span><span class="mark28">●</span> 當回合</span>
+    <span data-special><span class="mark28">◆</span> 這版獨有</span>
+    <span data-trace><span class="path28">━</span> 主幹</span>
+    <span>□ 入口</span>
+  </div>
+  <div class="text-small text-center tabular-nums" data-share></div>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('rice28')
+  const get=s=>root.querySelector(s)
+  const select=get('select'),slider=get('input'),svg=get('.view28')
+  const masks=["00bfe02f7ff7fff5e7feebe6a97fdaff50eefc2fa3d3f57fc784fd5d7f8743bfb7d6ddfdf975dc7e7edf1bdffffff77bfffff","00bf82fff7ff59feefeafedae917d7b9fc3717e05efb7d5fff9f6c7ffffddffff","02fe05ffefffacff7bed5ffbaf88bddefbfc7537102fef5dd5fcfff1b3ffffddfffff","00bf80bfff7ffd67feff9abfbbafe45e9efef78eebf1017b7f7557f9fdf1b1fffff777ffff","005fc0bffefff59ff77fab7fbff51bbd7f8f3dfde38bf8f7d1235fffaebffff363fffffbbffff","00bfc0bb9f7f9d63fef79abbfdbfd42f7d5f8fbef778e10f1d7d1b7af57eb9fbf5f359fffffe77feff","005fc05fffbffeb3ff77cd5bfeffea375d7f479fdf78f17fdf7d091bffff5d7bfff1b1fffff777ffff","00bfc05dffdfffac7fef7cd5def6ffa85ebd5f47dfbdde1c21d1d7d0dbdbd5fd73f3f5f1acfffffdceffeff","00bfe02efff7fff59ffeebe6b97bfbff52eebfbfa113ffdbc3fcfecf7f4043afd7db6dfef774ee7eff5ccd66ffffbb9ddfeff"]
+  const shapes=[[24,16,20],[20,12,16],[20,14,16],[20,16,16],[22,14,16],[22,14,18],[22,16,16],[22,16,18],[24,16,20]]
+  const shares=[0,3.5093562,8.3552973,6.5722316,5.9358676,16.3989383,15.8063652,35.7088351,7.7131087]
+  const floors=[0,3.16,6.78,.35,4.02,9.64,6.54,22.99,5.66]
+  const key=(i,j)=>100*i+j
+  function flood(id){
+    const [w,b,c]=shapes[id], sites=[]
+    for(let i=1;i<w;i++) for(let j=2-b-i%2;j<c;j+=2) sites.push([i,j])
+    const mask=BigInt('0x'+masks[id]).toString(2).padStart(sites.length,'0')
+    const q=[[0,0]],cells=new Set(sites.filter((z,k)=>mask[k]==='1').map(z=>key(...z)))
+    const d=new Map([[0,0]])
+    for(const [i,j] of q) for(const u of [i-1,i+1]) for(const v of [j-1,j+1]){
+      const k=key(u,v)
+      if(cells.has(k)&&!d.has(k)){ d.set(k,d.get(key(i,j))+1);q.push([u,v]) }
+    }
+    return {q,d,w,b,c,depth:Math.max(...d.values())}
+  }
+  const all=shapes.map((_,i)=>flood(i))
+  function draw(){
+    const id=+select.value,{q,d,w,b,c,depth}=all[id]
+    slider.max=depth+1
+    const t=+slider.value-1,compare=id===8||id===0, last=compare&&t===depth
+    const other=all[8-id].d
+    let count=0,extra=0
+    const unit=svg.clientWidth/(b+c+1)
+    svg.setAttribute('height',(w+1)*unit)
+    const X=j=>(b+j+.5)*unit,Y=i=>(i+1)*unit
+    const r=.47*unit
+    let art=''
+    for(const [i,j] of q)for(const v of [j+1,j-1]){
+      if(d.has(key(i+1,v)))art+='<line x1="'+X(j)+'" y1="'+Y(i)+'" x2="'+X(v)+'" y2="'+Y(i+1)+'" stroke="currentColor" stroke-opacity=".18"/>'
+    }
+    if(compare){
+      const path=id===0?[0,-1,0,-1,0,-1,0,-1,0,-1,0]:[0,-1,0,-1,0,-1,0,-1,0,1,2,1,2]
+      art+='<polyline points="'+path.map((j,i)=>X(j)+','+Y(i)).join(' ')+'" stroke="var(--viz-series-2)" stroke-linejoin="round" fill="none" stroke-width="'+unit*.28+'"/>'
+    }
+    for(const [i,j] of q){
+      const k=key(i,j),z=d.get(k),hit=z===t,unique=last&&hit&&other.get(k)!==depth
+      if(hit)count++
+      if(unique)extra++
+      const x=X(j),y=Y(i)
+      const tip='格 ('+i+', '+j+') · 第 '+(z+1)+' 回合'
+      art+='<g data-tooltip="'+tip+'" fill="'+(hit?'var(--viz-series-1)':'currentColor')+'">'
+      if(!i)art+='<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'" fill="'+(hit?'var(--viz-series-1)':'var(--background)')+'" stroke="currentColor"/>'
+      else if(unique)art+='<rect x="'+(x-r*.91)+'" y="'+(y-r*.91)+'" width="'+1.82*r+'" height="'+1.82*r+'" transform="rotate(45 '+x+' '+y+')"/>'
+      else art+='<circle cx="'+x+'" cy="'+y+'" r="'+r*(hit?1:.57)+'" opacity="'+(hit?1:z<t?.26:.54)+'"/>'
+      art+='</g>'
+    }
+    svg.innerHTML=art
+    for(const g of svg.querySelectorAll('g[data-tooltip]')){const label=document.createElementNS('http://www.w3.org/2000/svg','title');label.textContent=g.dataset.tooltip;g.prepend(label)}
+    const title='第 '+(t+1)+' / '+(depth+1)+' 回合 · '+count+' 顆'
+    get('.form-label span').textContent=title
+    svg.setAttribute('aria-label',title+(last?'，兩版共同 '+(count-extra)+' 格，這一版獨有 '+extra+' 格':''))
+    get('[data-special]').hidden=!last
+    get('[data-trace]').hidden=!compare
+    get('[data-special]').lastChild.textContent=' 這版獨有 '+extra+' 格'
+    get('[data-share]').textContent=id?'96 層構造占比 '+shares[id].toFixed(2)+'%　達 20.27% 的必要占比 > '+floors[id].toFixed(2)+'%':'同尺寸、同深度的對照圖'
+  }
+  select.onchange=()=>{slider.max=all[+select.value].depth+1;slider.value=slider.max;draw()}
+  slider.oninput=draw
+  select.onchange()
+  new ResizeObserver(draw).observe(root)
+})()
+</script>
+</body></html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>糰子大家族｜第 72 顆只能放在哪裡？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ef;color:#163c39;font:16px/1.65 system-ui,"PingFang TC",sans-serif}
+main{max-width:990px;margin:auto;padding:clamp(12px,3vw,32px)}
+h1{font-size:clamp(25px,4vw,36px);margin:4px 0 8px;line-height:1.3}
+small{font-weight:bold;letter-spacing:.1em}p{margin:8px 0 14px}
+.flex,nav{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.flex{justify-content:space-between}
+button{background:#fff;color:inherit;line-height:1.4;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;border:1px solid #b9cdca;padding:10px 13px;border-radius:8px}
+button:hover,button:focus-visible{outline:2px solid #68a69b}
+button[aria-pressed=true]{color:white;background:#0b554d;border-color:#0b554d}
+article,aside{border:1px solid #dddfd7;border-radius:14px;background:white;padding:clamp(12px,2vw,21px);min-width:0}
+aside{align-self:start}
+article strong{font-size:21px}
+#grid{display:grid;grid-template-columns:1.18fr 1fr;gap:14px;margin:16px 0}
+canvas{display:block;width:100%;background:#fafaf8;border-radius:10px;margin:14px 0}
+#slider{width:100%;accent-color:#14645c;margin:15px 0}
+.legend,footer{font-size:14px;color:#48645d}
+.dot{display:inline-block;width:.78em;height:.78em;border-radius:2px;margin:0 6px 0 10px}
+.dot:first-child{margin-left:0}.big{font-size:35px;font-weight:700}h2{margin:0;font-size:20px}
+figure{margin:13px 0}
+#choices{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+#choices button{padding:7px 0;font-variant-numeric:tabular-nums;font-size:14px}
+#choices b{font-size:18px;display:block}
+#explain{padding:12px;background:#f1f6f4;border-radius:8px}
+#explain p:last-child{margin-bottom:0}
+[hidden]{display:none!important}
+@media(max-width:680px){#grid{grid-template-columns:1fr}nav button{font-size:14px;padding:10px}canvas{max-width:420px;margin:10px auto}aside{grid-row:1}article{grid-row:2}.big{font-size:28px}}
+</style>
+<main>
+<small>糰子大家族　／　小盤面的精確極值</small>
+<h1>第 72 顆只能放在哪裡？</h1>
+<p>切換入口或開關指定格，看看哪一回合會改變。所有顆數都由瀏覽器即時跑四鄰 BFS。</p>
+<nav><button>角落的第 72 顆</button><button>移動入口</button><button>挑戰 A</button></nav>
+<div id="grid">
+<article>
+<div class="flex"><strong id="round"></strong><strong id="count"></strong></div>
+<canvas id="board" width="940" height="940" aria-label="糰子盤面"></canvas>
+<div class="legend"><i class="dot" style="background:#f47736"></i>這回合<i class="dot" style="background:#278578"></i>已吃掉<i class="dot" style="background:#b3c7cc"></i>還沒到<i class="dot" style="background:#edeee9"></i>空格</div>
+<input type="range" id="slider" min="1" max="24" value="24" aria-label="查看回合">
+<div class="flex"><button id="prev">上回合</button><button id="next">下回合</button><button id="last">末回合</button></div>
+</article>
+<aside>
+<h2 id="title"></h2>
+<div class="big" id="record"></div>
+<div id="corner"><button id="toggle"></button></div>
+<figure id="select"><div>上排顯示 B，下排是末層最大值。</div><div id="choices"></div></figure>
+<p id="info"></p>
+<div id="explain"></div>
+</aside>
+</div>
+<footer>黑框是唯一入口。圖中每格都按原題的方向放置。可走格限制在斜框內，圖外空白僅供排版。這些數字是指定斜框、入口和末層距離下的精確值。一般長方形的漸近極值仍未知。</footer>
+</main>
+<script>
+'use strict';
+const diagrams={"A": ["......#.######", "......#.#####", "######.#######", "#####.#.#####", "#######.######", "##.##.#.#.###", "###########.##", "#.#...#...###", "##.###.#.##.##", "...#######...", "#########.####", "##.#.....#.##", "##.#.####.#.##", "####.#.#.####", "###.######.###", "##..##.##..##", "##############", "######.######", "##############"], "B": [".......#.#######", ".......#.######", ".###############", "######.#.##..##", "########.#######", "##..##.#.#.####", "########.##.#.##", "#.##...#...#.##", "##.#.#######.###", "...#########...", "###.#.....##.###", "##.##......#.##", "##.###.######.##", "###..#.#.#.####", "###.#.######.###", "#.##..##.##..##", "################", ".###.###.######", ".###############"], "C18": ["........#.##.", "........#.#.", "######..#.###", "#####..#.#.#", "########..###", "#####.##.###", "####..#..#.##", "#.#.#####.##", "######.######", "...#....#...", "##.#####.#.##", "#.###.#..#.#", "###..####.###", "##...##.####", "#############", "###.###.####", "#############"], "C14": ["......#.#####", "......#.####", "#######.#####", "#####.#.####", "######.##.###", "#####.#..#.#", "####..###.###", "#.#.##.###..", "##.####..#.##", "..##.....###", "##.#######.##", "#.##.#.#.###", "###.#########", "##..##.##.##", "#############", "######.#####", "#############"], "C8": ["...#..#######", "...#..######", "###.#.#######", "###.#.##..##", "####.#..#.###", "##...##.####", "#####.##.#.##", "#.#.##.##.##", "##.###.##.###", "...#....#...", "##.##.#######", "#.###.#..#.#", "####.####.###", "##...##.####", "#############", "###.###.####", "#############"], "C": ["....#.#######", "....#.######", "#####.#######", "###.#..#..##", "#########.###", "##..##.#####", "####..#..#.##", "#.#.#####.##", "##.######.###", "...#....#...", "##.#.#####.##", "#.#.#.#.##.#", "#############", "##.##.##..##", "#############", "#####.######", "#############"], "D": [".......#.#######", ".......#.######", "################", "######.#.##..##", "########.#######", "##..##.#.#.####", "########.##.#.##", "#.##...#...#.##", "##.#.#######.###", "...#########...", "###.#.....##.###", "##.##......#.##", "##.###.######.##", "###..#.#.#.####", "###.#.######.###", "#.##..##.##..##", "################", ".###.###.######", ".###############"], "C16": [".......#.####", ".......#.###", "#############", "#####.#...##", "#######..####", "#####.##.#.#", "####..###.###", "#.#.##.###..", "######..##.##", "...#.....###", "##.#######.##", "#.##.#.#.###", "#############", "##..##.###.#", "#############", "######.####.", "############."], "C12": [".....#.######", ".....#.#####", "#############", "####.#.##.##", "#####.#######", "###..#...#.#", "####..##.####", "#.#.#####...", "#######.#####", "...#....#.##", "##.####.##.##", "#.#..#.#.###", "###.#########", "####.##...##", "#############", "####.###.###", "#############"]}, $=s=>document.getElementById(s),tabs=Array.from(document.querySelectorAll('nav button')),maxima=[52,53,53,53,51,49],slider=$('slider');
+let mode=0,extra=false,split=10,model;
+function bfs(file,b,c){
+ const cells=[{i:0,j:0,x:0,y:0,k:0,on:true}];
+ const active=new Set([0]);
+ diagrams[file].forEach((row,a)=>{
+   const i=a+1;let pos=0;
+   for(let j=1-b;j<c;j++)if((i-j)%2===0){
+      let x=(i+j)/2,y=(i-j)/2,k=256*x+y,on=row[pos++]==='#';
+      if(on)active.add(k);cells.push({i,j,x,y,k,on});
+   }
+   if(pos!==row.length)throw Error('row');
+ });
+ const d=new Map([[0,0]]),counts=[1],q=[0];
+ for(let a=0;a<q.length;a++){
+    let k=q[a],r=d.get(k)+1;
+    for(let u of [k-1,k+1,k+256,k-256])if(active.has(u)&&!d.has(u)){d.set(u,r);counts[r]=(counts[r]||0)+1;q.push(u)}
+ }
+ if(q.length!==active.size)throw Error('connectivity');
+ let x0=Math.min(...cells.map(p=>p.x)),y0=Math.min(...cells.map(p=>p.y));
+ const size=Math.max(...cells.map(p=>Math.max(p.x-x0,p.y-y0)))+3;
+ return {d,counts,cells,size,x0:x0-1,y0:y0-1};
+}
+function draw(){
+ const {d,cells,counts,size,x0,y0}=model;
+ let time=+slider.value;
+ $('round').textContent='第 '+time+' 回合';
+ $('count').textContent=counts[time-1]+' 顆';
+ const ctx=$('board').getContext('2d'),u=940/size;
+ ctx.clearRect(0,0,940,940);
+ for(let {i,j,k,x,y,on} of cells){
+   let a=(x-x0)*u,b=(y-y0)*u,t=1+d.get(k);
+   ctx.fillStyle=!on?'#edeee9':t===time?'#f47736':t<time?'#278578':'#b3c7cc';
+   ctx.fillRect(a+1,b+1,u-2,u-2);
+   if(!k||(!mode&&i===3&&j===-15)){
+      ctx.lineWidth=Math.max(4,u*.13);ctx.strokeStyle=k?'#753c90':'#132b29';ctx.strokeRect(a+3,b+3,u-6,u-6);
+   }
+ }
+}
+function change(k,keep=false){
+ mode=k;
+ tabs.forEach((b,a)=>b.setAttribute('aria-pressed',a===k));
+ $('corner').hidden=mode!==0;$('select').hidden=mode!==1;
+ const [w,b,c,f]=mode===0?[20,16,16,extra?'D':'B']:mode===1?[18,split,26-split,split===10?'C':'C'+split]:[20,14,14,'A'];
+ model=bfs(f,b,c);slider.max=model.counts.length;if(!keep)slider.value=slider.max;
+ $('title').textContent=mode===0?(extra?'允許紫框內有糯米粉':'紫框內必須留空'):mode===1?'總寬 26，入口有六個位置':'斜框固定，內部任意重畫';
+ $('record').textContent='最多 '+model.counts.at(-1)+' 顆';
+ $('toggle').textContent=extra?'移除紫框這格':'加上紫框這格';
+ $('toggle').setAttribute('aria-pressed',extra);
+ $('info').textContent='斜框 (W, B, C) = ('+[w,b,c].join(', ')+')。最遠距離 '+(model.counts.length-1)+'。';
+ $('explain').innerHTML=[
+ '<b>只相差一格</b><p>紫框 (3, −15) 只有一個可能的鄰居 (4, −14)。刪掉它不會讓其他格子改道。</p><p>兩張圖前 23 回合完全一樣。要在第 24 回合達到 72 顆，紫框那格一定要剛好在這回合抵達。</p>',
+ '<b>入口向旁邊挪兩格</b><p>每個按鈕切換到該位置的一張最佳盤面。B 為 10、12 或 14 都能拿 53 顆。六個位置都拿不到 54 顆。</p>',
+ '<b>能不能在第 24 回合排出 64 顆？</b><p>所有符合入口規則的盤面，最遠距離恰為 23 時，最多只能排出 63 顆。即使從第三步起就換路也一樣。</p>'
+ ][mode];
+ Array.from($('choices').children).forEach((el,n)=>el.setAttribute('aria-pressed',8+n*2===split));
+ draw();
+}
+tabs.forEach((el,n)=>el.onclick=()=>change(n));
+maxima.forEach((v,k)=>{let b=document.createElement('button');b.innerHTML=(8+k*2)+'<b>'+v+'</b>';b.onclick=()=>{split=8+k*2;change(1)};$('choices').appendChild(b)});
+$('toggle').onclick=()=>{extra=!extra;change(0,true)};
+$('prev').onclick=()=>{slider.value=+slider.value-1;draw()};
+$('next').onclick=()=>{slider.value=+slider.value+1;draw()};
+$('last').onclick=()=>{slider.value=slider.max;draw()};
+slider.oninput=draw;
+change(0);
+</script></html>

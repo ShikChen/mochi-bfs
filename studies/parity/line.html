@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>糰子大家族 · 接縫上的奇偶性</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162f36;--quiet:#50686c;--line:#cddad6;--paper:#f6f5ee;--teal:#076958;--red:#9e3631}
+body{margin:0;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-variant-numeric:tabular-nums}
+main{max-width:920px;margin:auto;padding:32px 26px 48px}
+header{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--teal);font-size:14px;letter-spacing:.1em}
+.dot{width:23px;height:23px;display:inline-block;border:2px solid currentColor;background:white;border-radius:45% 48% 45% 55%;position:relative}
+.dot:after{content:"";position:absolute;width:3px;height:4px;background:currentColor;top:7px;left:5px;border-radius:50%;box-shadow:6px 0 currentColor}
+h1{font-size:clamp(24px,4.6vw,40px);letter-spacing:-.03em;margin:14px 0 4px;line-height:1.28}
+p{margin:0 0 18px;color:var(--quiet)}
+button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,select:focus-visible{outline:3px solid #ce7b08;outline-offset:3px}
+nav,.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav button,.tools button,select{border:1px solid #afc2bc;background:#fff;border-radius:7px;padding:7px 12px;font-size:14px}
+nav button[aria-pressed=true]{color:#fff;background:var(--ink);border-color:var(--ink)}
+section{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.tools{justify-content:space-between;margin-bottom:14px}
+.tools label{font-size:14px;color:var(--quiet)}
+#board{display:grid;grid-template-columns:48px repeat(7,minmax(0,1fr));align-items:center;gap:6px;text-align:center;font-size:15px}
+.colno{color:var(--quiet);font-size:13px}
+.cell{border-radius:9px;border:1px solid transparent;font-size:21px;font-weight:bold;height:62px}
+.cell small{font-size:13px;font-weight:500;margin-left:5px}
+.c0{background:#eff1ed;color:#55686a}.c1{background:#dcf3e7;color:#075946}.c2{background:#dae9fc;color:#234d80}.c3{background:#ffe6cd;color:#914315}
+.cell.invalid{box-shadow:inset 0 0 0 2px var(--red)}
+.slot{background:#f6f5ee;border-top:1px dashed #b7c7bf;border-bottom:1px dashed #b7c7bf;padding:5px 0;font-weight:600}
+.slot.ok{color:var(--teal)}.slot.invalid{background:#fee0db;color:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;margin:16px 0;color:var(--quiet)}
+.key b{display:inline-block;text-align:center;min-width:22px;border-radius:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:12px 0;margin:14px 0}
+.stats span{color:var(--quiet);font-size:14px}
+.stats strong{display:block;font:600 32px/1.3 ui-monospace,monospace}
+.stats div+div{border-left:1px solid var(--line);padding-left:18px}
+.stats div:last-child{color:var(--teal)}
+#reason{background:#f1f6f3;border-radius:8px;padding:12px 14px;font-size:15px;color:#155748}
+#reason.warn{background:#fff0ed;color:var(--red)}
+#detail{margin:13px 0 0;font-size:15px}
+h2{font-size:19px;margin:24px 0 8px}
+ol{padding-left:1.4em;margin:5px 0;color:var(--quiet)}
+footer{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:13px;color:var(--quiet)}
+@media(max-width:620px){main{padding:20px 12px}section{padding:14px 10px}#board{grid-template-columns:31px repeat(7,minmax(0,1fr));font-size:13px;gap:3px}.cell{height:47px;padding:0;font-size:17px;border-radius:6px}.cell small{display:none}.stats span{font-size:12px}.stats strong{font-size:25px}.stats div+div{padding-left:9px}nav button,.tools button,select{font-size:13px;padding:6px 8px}.tools label{font-size:13px}.key{gap:5px 10px}p,ol{font-size:15px}}
+</style>
+<main>
+<header><i class="dot" aria-hidden="true"></i> 糰子大家族　／　接縫實驗</header>
+<h1>連續三格，為什麼剛好扣完？</h1>
+<p>甲、乙兩塊圖沿著七格接縫相遇。點選上下兩排的方格改變狀態，看看中間一排有多少格能被扣掉。每個失去的目標最多扣 8 分。</p>
+<nav aria-label="範例" id="presets"></nav>
+<section>
+<div class="tools">
+<label>計分規則　<select id="rule" aria-label="計分規則"><option>奇 7　偶 4</option><option>奇 6　偶 4</option><option>奇 7　偶 5</option></select></label>
+<button id="reset">重設範例</button></div>
+<div id="board"></div>
+<div class="key"><span><b class="c0">0</b> 空</span><span><b class="c1">1</b> 準時</span><span><b class="c2">早</b> 提早抵達</span><span><b class="c3">借</b> 需要對側前驅</span></div>
+<div class="stats" aria-live="polite">
+<div><span>可扣上限</span><strong id="cap"></strong></div>
+<div><span>兩側合計扣分</span><strong id="used"></strong></div>
+<div><span>未用餘額</span><strong id="left"></strong></div></div>
+<div id="reason" role="status"></div>
+<div id="detail"></div>
+</section>
+<h2>動手驗算</h2>
+<ol><li>接縫列的「可」代表可能是新目標，先保留它，允許扣 0 分。其他合法組合記為 8 分。</li>
+<li>單格基本扣分為空加 <b class="b">1</b>，準時減 <b class="b">1</b>，早加 0，借加 8。只有對面是「早」才能借。</li>
+<li>在每一側，把連續的「借」合成一段，依長度奇偶加分。連續的「早」也合成一段，依相同規則退分。每段只算一次。</li></ol>
+<footer>本頁只檢查接縫的必要條件。即使兩側計分相容，也可能無法拼成合法的 BFS 盤面。所有運算均在本機完成。</footer>
+</main>
+<script>
+const $=s=>document.getElementById(s);
+const cases=[['一段拆兩段','0222011','1303100'],['兩側都早','2222210','3323311'],['連續借兩次','0220011','1331100'],['兩側互借','0132110','1033011']];
+const rules=[[7,4,[1,1,1,1,1,1,1]],[6,4,[2,2,2,2,2,2,2]],[7,5,[3,1,1,1,1,1,3]]], names=['0','1','早','借'], hints=['空','準時','提早','外援'];
+let selected=0,rows=[];
+function load(k){selected=k;rows=cases[k].slice(1).map(s=>[...s].map(Number));$('rule').selectedIndex=0;draw()}
+function pieces(row,x){
+ const a=[];
+ for(let i=0;i<row.length;){
+  if(row[i]!==x){i++;continue}
+  const start=i;while(i<row.length&&row[i]===x)i++;
+  a.push(i-start);
+ }
+ return a
+}
+function evaluate(r,t){
+ const [odd,even,b]=rules[t],sum=a=>a.reduce((u,v)=>u+v,0);
+ let cap=0,bad=[],base=0;
+ for(let j=0;j<7;j++){
+  const x=r[0][j],y=r[1][j];
+  if(x===3&&y!==2||y===3&&x!==2)bad.push(j+1);
+  if(Math.max(x,y)!==1)cap+=8;
+  base+=[b[j],-b[j],0,8][x]+[b[j],-b[j],0,8][y];
+ }
+ const loans=r.flatMap(row=>pieces(row,3)),early=r.flatMap(row=>pieces(row,2));
+ const price=a=>sum(a.map(k=>k%2?odd:even)),take=price(loans),give=price(early);
+ return {cap,bad,base,loans,early,take,give,total:base+take-give}
+}
+function draw(){
+ const t=$('rule').selectedIndex,[odd,even,b]=rules[t],v=evaluate(rows,t),ok=!v.bad.length;
+ document.querySelectorAll('nav button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===selected)));
+ document.querySelectorAll('.b').forEach(el=>el.textContent=t===2?'1（首尾 3）':b[0]);
+ let html='<span></span>'+b.map((_,i)=>'<span class="colno">'+(i+1)+'</span>').join('');
+ for(let a=0;a<2;a++){
+  if(a)html+='<b>接縫</b>'+b.map((_,i)=>v.bad.includes(i+1)?'<span class="slot invalid">×</span>':Math.max(rows[0][i],rows[1][i])===1?'<span class="slot ok">可</span>':'<span class="slot">8</span>').join('');
+  const who=a?'乙':'甲';
+  html+='<b>'+who+'</b>'+rows[a].map((x,j)=>'<button data-r="'+a+'" data-c="'+j+'" aria-label="'+who+'第'+(j+1)+'格，'+hints[x]+'，點擊切換" class="cell c'+x+(v.bad.includes(j+1)?' invalid':'')+'">'+names[x]+'<small>'+hints[x]+'</small></button>').join('');
+ }
+ $('board').innerHTML=html;
+ $('cap').textContent=ok?v.cap:'—';$('used').textContent=ok?v.total:'—';$('left').textContent=ok?v.cap-v.total:'—';
+ $('reason').className=ok?'':'warn';
+ $('reason').textContent=!ok?'第 '+v.bad.join('、')+' 格無法借用前驅。把對面改為「早」，或取消這一側的「借」。':v.cap===v.total?'剛好扣完。基本扣分 '+v.base+'，外援加 '+v.take+'，提早退 '+v.give+'，合計 '+v.total+' 分。':'還有 '+(v.cap-v.total)+' 分餘額。基本扣分 '+v.base+'，外援加 '+v.take+'，提早退 '+v.give+'。';
+ const lengths=a=>a.length?a.join('、')+' 格':'無';
+ $('detail').textContent=ok?'連續「借」的段長為 '+lengths(v.loans)+'　·　連續「早」的段長為 '+lengths(v.early):'修正不相容的位置後，就能重新計算。';
+}
+cases.forEach((v,k)=>{const a=document.createElement('button');a.textContent=v[0];a.onclick=()=>load(k);$('presets').appendChild(a)});
+$('board').onclick=e=>{const q=e.target.closest('button');if(!q)return;const {r,c}=q.dataset;rows[r][c]=(rows[r][c]+1)%4;draw();$('board').querySelector('[data-r="'+r+'"][data-c="'+c+'"]').focus({preventScroll:true})};
+$('rule').onchange=draw;$('reset').onclick=()=>load(selected);load(0)
+</script>
+</html>

@@ -1,0 +1,33 @@
+inside.txt leaves 9 joins {(0, -2): 32, (0, 0): 19, (2, -2): 18, (2, 0): 13, (0, 2): 2}
+  0 Module(w=740, b=568, c=568, depth=1273, last=85447)
+  1 Module(w=738, b=568, c=568, depth=1273, last=85216)
+  2 Module(w=740, b=566, c=568, depth=1273, last=85297)
+  3 Module(w=738, b=566, c=568, depth=1273, last=85066)
+  4 Module(w=740, b=568, c=566, depth=1273, last=85296)
+  5 Module(w=738, b=568, c=566, depth=1273, last=85065)
+  6 Module(w=740, b=566, c=566, depth=1273, last=85146)
+  7 Module(w=738, b=566, c=566, depth=1273, last=84915)
+coefficients (85447, 231, 150, 151) mean 85181
+density 85181/420320 0.20265749904834413
+blocks.txt leaves 9 joins {(0, -2): 60, (0, 0): 27, (2, -2): 49, (2, 0): 27, (0, 2): 1}
+  0 Module(w=18154, b=11820, c=11820, depth=29921, last=43492918)
+  1 Module(w=18152, b=11820, c=11820, depth=29921, last=43488126)
+  2 Module(w=18154, b=11818, c=11820, depth=29921, last=43489239)
+  3 Module(w=18152, b=11818, c=11820, depth=29921, last=43484447)
+  4 Module(w=18154, b=11820, c=11818, depth=29921, last=43489238)
+  5 Module(w=18152, b=11820, c=11818, depth=29921, last=43484446)
+  6 Module(w=18154, b=11818, c=11818, depth=29921, last=43485559)
+  7 Module(w=18152, b=11818, c=11818, depth=29921, last=43480767)
+coefficients (43492918, 4792, 3679, 3680) mean 86973685/2
+density 17394737/85832112 0.2026600137720018
+Checking answer
+board: OK
+unreached 0 reached 21114389 5645 5645 area 31866025 T 6376492 at round 13896 last 6376492 rounds 13896 ratio 0.2001031506126
+side 5645 area 31866025 reachable 21114389 stranded 0
+T 6376492 round 13896 last 6376492 rounds 13896 5T-area 16435 ratio 0.200103150612604
+Checking smaller
+board: OK
+unreached 0 reached 20875200 5621 5621 area 31595641 T 6321270 at round 13910 last 6321270 rounds 13910 ratio 0.2000677878319
+side 5621 area 31595641 reachable 20875200 stranded 0
+T 6321270 round 13910 last 6321270 rounds 13910 5T-area 10709 ratio 0.200067787831872
+Both boards exceed 20%.

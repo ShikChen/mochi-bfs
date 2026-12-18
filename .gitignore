@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.o
+a.out
+*.exe
+.DS_Store
+/.work/
+/dist/
+/studies/plume/bin/
+/studies/plume/f2/
+/studies/plume/ids
+/studies/plume/joint.json
+/studies/plume/nodes

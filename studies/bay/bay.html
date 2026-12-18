@@ -1,0 +1,157 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>糰子大家族 · 右下角空著，也能守住 127 顆？</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 system-ui,"Noto Sans TC",sans-serif;color:#1a343b;background:#f7f6f1;margin:0 auto;padding:22px 24px;max-width:1120px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+small{font:600 12px/1.6 system-ui;letter-spacing:.13em;color:#44635d}h1{margin:4px 0;font-size:clamp(23px,3vw,32px);line-height:1.3;letter-spacing:.02em}
+main{display:grid;grid-template-columns:1.62fr 1fr;gap:18px;align-items:start}
+article,aside{background:#fff;border:1px solid #d8e0da;border-radius:15px;padding:18px;min-width:0}
+.row{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}button{background:white;font:inherit;font-size:14px;color:#264650;border:1px solid #b9c8c7;border-radius:7px;padding:7px 12px;cursor:pointer;line-height:1.3}
+button:hover{background:#ecf1ef}button[aria-pressed=true]{background:var(--c,#1b514f);color:white;border-color:transparent}button:focus-visible{outline:3px solid #d19126;outline-offset:2px}
+#chart{display:block;width:100%;aspect-ratio:42/33;margin:8px auto;overflow:visible}
+#count{font:700 26px/1.3 system-ui;color:#124945}
+label{font-weight:650}input{width:100%;margin:16px 0 10px;accent-color:#146557}
+p{margin:7px 0;color:#475f60;font-size:14px}h2{font-size:18px;margin:0}strong{color:#103e3a}
+#switches>div{padding:13px 0;border-bottom:1px solid #e2e6e1}
+#switches button{margin:0 0 0 4px;min-width:35px}
+#switches b{color:var(--c);font-size:15px}
+#switches span{display:block;font:13px/1.55 ui-monospace,monospace;color:#476168;margin-top:6px;overflow-wrap:anywhere}
+#legend{display:flex;gap:8px 14px;flex-wrap:wrap;margin:10px 0 2px;font-size:13px}
+i{display:inline-block;width:11px;height:11px;background:var(--ink);border-radius:6px;margin-right:4px}
+#view{margin-top:10px}footer{font-size:13px;color:#475e60;margin:16px 0}
+@media(max-width:795px){main{display:flex;flex-direction:column}article,aside{width:100%;padding:13px}body{padding:14px}#switches>div{padding:9px 0}h1{margin:0}header{gap:8px}button{padding:7px 9px}}
+@media(max-width:380px){body{padding:8px}#switches button{min-width:30px}article,aside{padding:10px}}
+
+#switches button{padding:7px 10px;min-width:38px}#switches .options{margin-top:7px;display:flex;gap:7px}
+#switches .options button{margin:0;flex:1}
+button:disabled{color:#acb3b3;background:repeating-linear-gradient(-45deg,#fff,#fff 3px,#ecefee 4px,#ecefee 5px);cursor:not-allowed}
+#mode{display:flex;gap:6px;margin:10px 0}#mode button{flex:1}
+#summary{background:#eff5ef;border-left:3px solid #196251;padding:9px 12px;font-size:14px}
+#loss{font-size:14px;color:#b24025;font-weight:bold}#switches>div{padding:9px 0}
+@media(max-width:380px){#switches button{padding:8px 5px}}
+
+h2:not(:first-child){margin-top:21px} #menu{margin:10px 0;gap:6px}#menu button{flex-grow:1;padding:7px 6px}
+select{width:100%;margin-top:3px;background:white;border:1px solid #a5bfbc;padding:8px 3px;border-radius:6px;color:#184444;font:15px system-ui}
+.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;font-size:13px;color:#4f635f}
+.pair label{min-width:0}#summary{margin:18px 0 10px;line-height:1.9}#summary b{font-size:18px}#hint{font-size:14px;line-height:1.65}
+.ring{cursor:pointer} .ring:hover .rim{stroke:#be322d;stroke-width:.3}#detail{min-height:50px}#mode button{padding:7px}
+@media(max-width:795px){#menu button{font-size:13px} #menu{gap:3px}#menu button{padding:6px 3px}}
+#demo{background:#faf5e8;border-radius:9px;padding:10px;margin-top:13px;font-size:14px;color:#684219}#demo b{display:block;margin-bottom:6px}#demo button{font-size:14px;padding:8px 2px}
+#summary{margin:10px 0}#detail{min-height:0}#demo .pair{gap:7px}
+</style>
+<header><div><small>糰子大家族　／　30 × 20 × 20 斜框　·　第 19 回合固定兩點　·　左右各可缺一格</small><h1>右下角空著，也能守住 127 顆？</h1></div><button id="download">下載斜框盤面 ↓</button></header>
+<main><article>
+<div class="row"><label id="round" for="time"></label><strong id="count"></strong><button id="rotate">切換直角座標</button></div>
+
+<div class="row" id="menu"><button id="reset">原圖 131</button><button id="one">左缺一格</button><button id="two">左右各缺</button><button id="more">再加兩枝</button></div>
+<svg id="chart" role="img" aria-label="盤面。可點選外邊的橘圈，或從選單指定缺口"></svg>
+<div id="legend"><span><i style="--ink:#184362"></i>本回合</span><span>◇ 第 21 回合</span><span style="color:#994619">◎ 可選缺口</span><span style="color:#ae3242">× 移去的位置</span></div>
+<input id="time" aria-label="回合" type="range" min="1" max="38" value="38">
+<div class="row"><button id="prev">上一回合</button><button id="early">第 21 回合</button><button id="end">第 38 回合</button><button id="next">下一回合</button></div>
+
+</article>
+<aside>
+<h2>選擇外邊的缺口</h2>
+<p>改選缺口或分枝會切回一般走法。點圖上的橘圈也可選擇。每側最多一格。選單中的數字是斜座標 (i, j)。</p>
+<div class="pair">
+<label>左側<select id="left"></select></label>
+<label>右側<select id="right"></select></label>
+</div>
+<h2>第 21 回合往下加枝</h2>
+<p>左右各選一種。這裡用只加一枝的盤面示範。</p>
+<div class="pair"><label>左側<select id="a"><option>不加</option><option>外 (18, −6)</option><option>內 (18, −4)</option></select></label><label>右側<select id="b"><option>不加</option><option>外 (16, 6)</option><option>內 (16, 4)</option></select></label></div>
+<div id="demo"><b>同樣的兩枝，兩種走法</b><div class="pair"><button id="all">外邊全滿</button><button id="special">空出右下角</button></div></div>
+<div id="summary" aria-live="polite"></div>
+<h2>若想突破 131 顆</h2>
+<p>先前 96 種末層有 119 個共同位置。打開標記，看看這次圈出來的兩區。</p>
+<div id="mode"><button id="normal">盤面</button><button id="common">119 格</button><button id="regions">兩區</button></div>
+<div id="hint"></div>
+<p id="detail"></p>
+</aside></main>
+<footer>標準斜框內，固定前段九格早到、第 19 回合兩點和第 21 回合必含的兩點。第 23 回合可自由選擇。每次變動都用四鄰 BFS 重算。「空出右下角」使用特別重排，其餘選單展示一般走法。下載檔依 i 由小到大列出 29 列，每列依 j 遞增，只列同奇偶的位置。起點 (0, 0) 另計。</footer>
+<script>
+const [boards,core,bands,edge,owed]=[[[".........#..########",".........#..#.#.#.#","########.##.########","#.#.#.#..#...##..#.","########.#####.#.###",".#..##...#.#.#..#.#","###.#.#########.#.##","#.#..#.#.#..#.###.#","##.#.#########.#####","#.###.#..#.#.##..#.","##############.#####",".#..#.##.#....#.#.#","##########.###.#####","#.#.#....######....","#####.#########.####","....#####.....#.#.#","####.####.##########","#.#.#.....#.#.#..#.","################.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"],[".........#..########",".........#..#.#.#.#","########.##.########","#.#.#.#..#...##..#.","########.#####.#.###",".#..##...#.#.#..#.#","###.#.#########.#.##","#.#..#.#.#..#.###.#","##.#.#########.#####","#.###.#..#.#.##..#.","##############.#####",".#..#.##.#....#.#.#","##########.###.#####","#.#.#....######....","#####.#########.####","....#####...#.#.#.#","####.####.##..######","#.#.#.....#.#.#..#.","################.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"],[".........#..########",".........#..#.#.#.#","########.##.########","#.#.#.#..#...##..#.","########.#####.#.###",".#..##...#.#.#..#.#","###.#.#########.#.##","#.#..#.#.#..#.###.#","##.#.#########.#####","#.###.#..#.#.##..#.","##############.#####",".#..#.##.#....#.#.#","##########.###.#####","#.#.#....######....","#####.#####.###.####","....#####..#..#.#.#","####.####.#..#######","#.#.#.....#.#.#..#.","################.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"],[".........#..########",".........#..#.#.#.#","########.##.########","#.#.#.#..#...##..#.","########.#####.#.###",".#..##...#.#.#..#.#","###.#.#########.#.##","#.#..#.#.#..#.###.#","##.#.#########.#####","#.###.#..#.#.##..#.","##############.#####",".#..#.##.#....#.#.#","##########.###.#####","#.#.#....######....","#####.#########.####","....#####.....#.#.#","####.####.##########","#.#.#.#...#.#.#..#.","######..########.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"],[".........#..########",".........#..#.#.#.#","########.##.########","#.#.#.#..#...##..#.","########.#####.#.###",".#..##...#.#.#..#.#","###.#.#########.#.##","#.#..#.#.#..#.###.#","##.#.#########.#####","#.###.#..#.#.##..#.","##############.#####",".#..#.##.#....#.#.#","##########.###.#####","#.#.#....######....","#####.#########.####","....#####...#.#.#.#","####.####.##..######","#.#.#.#...#.#.#..#.","######..########.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"],[".........#..########",".........#..#.#.#.#","########.##.########","#.#.#.#..#...##..#.","########.#####.#.###",".#..##...#.#.#..#.#","###.#.#########.#.##","#.#..#.#.#..#.###.#","##.#.#########.#####","#.###.#..#.#.##..#.","##############.#####",".#..#.##.#....#.#.#","##########.###.#####","#.#.#....######....","#####.#####.###.####","....#####..#..#.#.#","####.####.#..#######","#.#.#.#...#.#.#..#.","######..########.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"],[".........#..########",".........#..#.#.#.#","########.##.########","#.#.#.#..#...##..#.","########.#####.#.###",".#..##...#.#.#..#.#","###.#.#########.#.##","#.#..#.#.#..#.###.#","##.#.#########.#####","#.###.#..#.#.##..#.","##############.#####",".#..#.##.#....#.#.#","##########.###.#####","#.#.#....######....","#####.#########.####","....#####.....#.#.#","####.###..##########","#.#.#..#..#.#.#..#.","#######..#######.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"],[".........#..########",".........#..#.#.#.#","########.##.########","#.#.#.#..#...##..#.","########.#####.#.###",".#..##...#.#.#..#.#","###.#.#########.#.##","#.#..#.#.#..#.###.#","##.#.#########.#####","#.###.#..#.#.##..#.","##############.#####",".#..#.##.#....#.#.#","##########.###.#####","#.#.#....######....","#####.#########.####","....#####...#.#.#.#","####.###..##..######","#.#.#..#..#.#.#..#.","#######..#######.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"],[".........#..########",".........#..#.#.#.#","########.##.########","#.#.#.#..#...##..#.","########.#####.#.###",".#..##...#.#.#..#.#","###.#.#########.#.##","#.#..#.#.#..#.###.#","##.#.#########.#####","#.###.#..#.#.##..#.","##############.#####",".#..#.##.#....#.#.#","##########.###.#####","#.#.#....######....","#####.#####.###.####","....#####..#..#.#.#","####.###..#..#######","#.#.#..#..#.#.#..#.","#######..#######.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"]],[[1,5],[1,7],[1,9],[1,11],[1,13],[1,15],[1,17],[1,19],[3,-19],[3,-17],[3,-15],[3,-13],[3,-11],[3,-9],[3,-7],[3,-5],[3,11],[3,19],[5,-19],[5,-11],[5,3],[5,11],[5,19],[7,-19],[7,-11],[7,-3],[7,3],[7,17],[7,19],[9,-19],[9,-17],[9,-3],[9,3],[9,19],[11,-19],[11,-3],[11,3],[11,5],[11,7],[11,19],[13,-19],[13,-13],[13,-7],[13,-5],[13,-3],[13,13],[13,19],[15,-19],[15,-17],[15,-15],[15,-13],[15,13],[15,15],[15,17],[15,19],[17,-19],[17,-17],[17,-15],[17,-13],[17,1],[17,3],[17,5],[17,7],[17,13],[17,19],[19,-19],[19,-13],[19,-7],[19,-5],[19,-3],[19,-1],[19,1],[19,7],[19,19],[21,-19],[21,-7],[21,-1],[21,1],[21,19],[23,-19],[23,-17],[23,-1],[23,1],[23,3],[23,17],[23,19],[25,-19],[25,-11],[25,-1],[25,1],[25,9],[25,11],[25,19],[27,-19],[27,-11],[27,-9],[27,1],[27,9],[27,11],[27,19],[29,-19],[29,-17],[29,-15],[29,-13],[29,-11],[29,-9],[29,-7],[29,-5],[29,-3],[29,1],[29,3],[29,5],[29,7],[29,9],[29,11],[29,13],[29,15],[29,17],[29,19]],[[[15,-19],[15,-17],[15,-15],[15,-13],[17,-19],[17,-17],[17,-15],[17,-13],[19,-19],[19,-13],[19,-1],[21,-19],[21,-7],[21,-1],[23,-19],[23,-17],[23,-1],[25,-19],[25,-11],[25,-1],[27,-19],[27,-11],[27,-9],[29,-19],[29,-17],[29,-15],[29,-13],[29,-11],[29,-9],[29,-7],[29,-5],[29,-3]],[[13,13],[13,19],[15,13],[15,15],[15,17],[15,19],[17,1],[17,13],[17,19],[19,1],[19,7],[19,19],[21,1],[21,19],[23,1],[23,3],[23,17],[23,19],[25,1],[25,9],[25,11],[25,19],[27,1],[27,9],[27,11],[27,19],[29,1],[29,3],[29,5],[29,7],[29,9],[29,11],[29,13],[29,15],[29,17],[29,19]]],[[15,19],[17,-19],[17,19],[19,-19],[19,19],[21,-19],[21,19],[23,-19],[23,19],[25,-19],[25,19],[27,-19],[27,19],[29,-19],[29,-17],[29,-15],[29,-13],[29,-11],[29,-9],[29,-7],[29,-5],[29,-3],[29,3],[29,5],[29,7],[29,9],[29,11],[29,13],[29,15],[29,17],[29,19]],[[19,-7],[19,-5],[19,-3],[17,3],[17,5],[17,7]]],$=id=>document.getElementById(id),key=(x,y)=>(x+2)*64+22+y,moves=[-65,-63,63,65];
+const cells=[];for(let i=1;i<=29;i++)for(let j=-19;j<=19;j++)if(!((i+j)&1))cells.push([i,j,key(i,j)]);
+const bfs=sites=>{
+ let start=key(0,0),queue=[start],d=new Map([[start,1]]);
+ for(let z of queue)for(let t of moves)if(sites.has(z+t)&&!d.has(z+t)){
+    d.set(z+t,d.get(z)+1);queue.push(z+t)
+ }
+ if(d.size!==sites.size+1)throw Error('BFS');return d
+};
+
+const specialBoard=['.........#.#########', '.........#.#.#.#.##', '####################', '#.#.##.#.#.##..###.', '##############.#.###', '.#..####.#...#..#.#', '###.#.#########.#.##', '#.#..#...#.##.##...', '##.#.###########.###', '#.###.##.#.##.##.##', '###############.#.##', '.#..#.##.#....#.##.', '##########.###.#.###', '#.#.#....######..##', '#####.#########.####', '....#####...##..#.#', '####.#.#..##..#.####', '#.#..##.##.##.#....', '####.#..######.#####', '.#..#..#.#.#.##.#.#', '####.###.#####.#####', '#.#####......##..#.', '##.##..#####.#######', '#.#...#.#.#.#..####', '###.##.######.#..###', '.###.###...###..#.#', '####################', '#.##.#.##.##.#.#.#.', '###################.'];let special=false;let round=38,straight=false,mode=0,points,rows,missing,removed;
+const toSet=list=>new Set(list.map(([i,j])=>key(i,j))),common=toSet(core),zones=bands.map(toSet),rim=toSet(edge),local=toSet(owed);
+for(let id of ['left','right']){
+ let el=$(id);el.add(new Option('不留缺口',0));
+ for(let [i,j]of edge)if((j<0)===(id==='left'))el.add(new Option('('+i+', '+j+')',key(i,j)));
+}
+function build(){
+ const a=$('a').selectedIndex,b=$('b').selectedIndex,idx=a*3+b;
+ missing=new Set([+$('left').value,+$('right').value].filter(Boolean));
+ const sites=new Set();rows=Array(29).fill('');
+ for(let [i,j,z] of cells){
+    let c=missing.has(z)?'.':(special?specialBoard:boards[idx])[i-1][rows[i-1].length];
+    rows[i-1]+=c;if(c==='#')sites.add(z)
+ }
+ points=bfs(sites);const ends=new Set([...points].filter(([z,v])=>v===38).map(t=>t[0]));
+ removed=new Set([...common].filter(z=>!ends.has(z)));
+ const extra=Number(!!a)+Number(!!b),t=ends.size;
+ if(t!==131-2*extra-missing.size+Number(special)||(!special&&removed.size!==131-t))throw Error('mismatch');
+ $('summary').innerHTML='第 38 回合　<b>'+t+' 顆</b><br>'+(special?'與外邊全滿的示例相比，換出 19 格、換入 19 格。':'這張示例移去 '+removed.size+' 個共同位置。');
+ $('all').setAttribute('aria-pressed',!special&&a===1&&b===1&&missing.size===0);
+ $('special').setAttribute('aria-pressed',special);
+ draw();
+}
+function draw(){
+ let parts=[],n=0;
+ for(let [i,j,z]of [[0,0,key(0,0)],...cells]){
+   let [x,y]=straight?[(i+j)/2+11,(i-j)/2+11]:[j+21,i+2],v=points.get(z),hot=v===round;
+   if(hot)n++;
+   let c=hot?'#184362':v?(v<round?'#b6c7c4':'#e6ebe8'):'#f1f2ef',radius=(hot?.62:v?.49:.25)*(straight?.74:1);
+   let mark='<circle fill="'+c+'" r="'+radius+'"/>';
+
+   if(mode===1&&common.has(z))mark+='<circle class="common" r=".78" fill="none" stroke="#397769" stroke-width=".13"/>';
+   if(mode===2&&(zones[0].has(z)||zones[1].has(z)||local.has(z))){
+     const stroke=local.has(z)?'#7343ad':zones[0].has(z)?'#087f6a':'#2654b1';
+     mark+='<rect class="band" x="-.86" y="-.86" width="1.72" height="1.72" rx=".22" fill="'+stroke+'" fill-opacity=".22" stroke="'+stroke+'" stroke-width=".13"/>'
+   }
+   if(v===21)mark+='<path d="M0 -.70L.7 0 0 .7 -.7 0Z" stroke="#8a3816" stroke-width=".14" fill="'+(hot?'#184362':'#eb9766')+'"/>';
+   let clickable='';
+   if(rim.has(z)){
+      mark+='<circle class="rim" r=".78" fill="none" stroke="#d46b23" stroke-width=".16"/><circle r="1.0" fill="transparent"/>';
+      clickable='class="ring" data-z="'+z+'" data-side="'+(j<0?'left':'right')+'"';
+   }
+   if(removed.has(z))mark+='<path class="gone" d="M-.50 -.50 L.50 .50 M-.50 .50 L.50 -.50" stroke="#b82f44" stroke-width=".23" />';
+   if(i===0)mark+='<text font-size="1.1" y=".33" text-anchor="middle" font-weight="bold" fill="'+(hot?'white':'#1d393d')+'">S</text>';
+   parts.push('<g '+clickable+' transform="translate('+x+' '+y+')"><title>('+i+', '+j+') '+(v?'第 '+v+' 回合':'空')+'</title>'+mark+'</g>')
+ }
+ $('chart').setAttribute('viewBox',straight?'0 0 36 36':'0 0 42 33');$('chart').innerHTML=parts.join('');
+ $('time').value=round;$('round').textContent='第 '+round+' 回合';$('count').textContent=n+' 顆';$('rotate').textContent=straight?'切換斜座標':'切換直角座標';
+
+ ['normal','common','regions'].forEach((id,i)=>$(id).setAttribute('aria-pressed',mode===i));
+ $('hint').innerHTML=['橘色圈起的 31 格分成左側 15 格和右側 16 格。','綠圈表示 96 種舊末層都有的格子。這張少了 '+removed.size+' 格。','<b style="color:#087f6a">綠框 32 格</b>　<b style="color:#2654b1">藍框 36 格</b><br><b style="color:#7343ad">紫框 6 格</b> 是下方加枝會影響的位置。'][mode];
+ $('detail').textContent='想湊到 132 顆，至少有一側的橘圈要少兩格。綠、藍兩區也至少有一區要少五格。';
+}
+$('chart').onclick=e=>{const g=e.target.closest('.ring');if(g){special=false;let t=$(g.dataset.side);t.value=t.value===g.dataset.z?'0':g.dataset.z;round=38;build()}};
+['normal','common','regions'].forEach((id,i)=>$(id).onclick=()=>{mode=i;draw()});
+function choose(l,r,x,y,bonus=false){special=bonus;
+ ['left','right','a','b'].forEach((id,i)=>$(id).selectedIndex=[l,r,x,y][i]);
+ round=38;build()
+}
+for(let id of ['left','right','a','b'])$(id).onchange=()=>{special=false;round=38;build()};
+$('all').onclick=()=>choose(0,0,1,1);
+$('special').onclick=()=>choose(0,16,1,1,true);
+$('reset').onclick=()=>choose(0,0,0,0);
+$('one').onclick=()=>choose(4,0,0,0);
+$('two').onclick=()=>choose(4,13,0,0);
+$('more').onclick=()=>choose(4,13,1,2);
+$('rotate').onclick=()=>{straight=!straight;draw()};$('time').oninput=e=>{round=+e.target.value;draw()};
+for(let [b,f] of Object.entries({prev:n=>Math.max(n-1,1),next:n=>Math.min(n+1,38),early:n=>21,end:n=>38}))$(b).onclick=()=>{round=f(round);draw()};
+
+$('download').onclick=()=>{
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/plain'}));a.download=(special?'corner-':'bay-')+[...document.querySelectorAll('select')].map(e=>e.selectedIndex).join('-')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+choose(0,16,1,1,true)
+</script></html>

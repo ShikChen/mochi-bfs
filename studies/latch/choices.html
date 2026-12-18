@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>糰子大家族 · 第 38 回合的 96 種排法</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 system-ui,"Noto Sans TC",sans-serif;color:#1a343b;background:#f7f6f1;margin:0 auto;padding:22px 24px;max-width:1120px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+small{font:600 12px/1.6 system-ui;letter-spacing:.13em;color:#44635d}h1{margin:4px 0;font-size:clamp(23px,3vw,32px);line-height:1.3;letter-spacing:.02em}
+main{display:grid;grid-template-columns:1.62fr 1fr;gap:18px;align-items:start}
+article,aside{background:#fff;border:1px solid #d8e0da;border-radius:15px;padding:18px;min-width:0}
+.row{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}button{background:white;font:inherit;font-size:14px;color:#264650;border:1px solid #b9c8c7;border-radius:7px;padding:7px 12px;cursor:pointer;line-height:1.3}
+button:hover{background:#ecf1ef}button[aria-pressed=true]{background:var(--c,#1b514f);color:white;border-color:transparent}button:focus-visible{outline:3px solid #d19126;outline-offset:2px}
+#chart{display:block;width:100%;aspect-ratio:42/33;margin:8px auto;overflow:visible}
+#count{font:700 26px/1.3 system-ui;color:#124945}
+label{font-weight:650}input{width:100%;margin:16px 0 10px;accent-color:#146557}
+p{margin:7px 0;color:#475f60;font-size:14px}h2{font-size:18px;margin:0}strong{color:#103e3a}
+#switches>div{padding:13px 0;border-bottom:1px solid #e2e6e1}
+#switches button{margin:0 0 0 4px;min-width:35px}
+#switches b{color:var(--c);font-size:15px}
+#switches span{display:block;font:13px/1.55 ui-monospace,monospace;color:#476168;margin-top:6px;overflow-wrap:anywhere}
+#legend{display:flex;gap:8px 14px;flex-wrap:wrap;margin:10px 0 2px;font-size:13px}
+i{display:inline-block;width:11px;height:11px;background:var(--ink);border-radius:6px;margin-right:4px}
+#view{margin-top:10px}footer{font-size:13px;color:#475e60;margin:16px 0}
+@media(max-width:795px){main{display:flex;flex-direction:column}article,aside{width:100%;padding:13px}body{padding:14px}#switches>div{padding:9px 0}h1{margin:0}header{gap:8px}button{padding:7px 9px}}
+@media(max-width:380px){body{padding:8px}#switches button{min-width:30px}article,aside{padding:10px}}
+</style>
+<header><div><small>糰子大家族　／　30 × 20 × 20 斜框</small><h1>第 38 回合的 96 種排法</h1></div><button id="download">下載這張斜框圖 ↓</button></header>
+<main><article>
+<div class="row"><label id="round" for="time"></label><strong id="count" aria-live="polite"></strong><button id="rotate" aria-pressed="false">切換直角座標</button></div>
+<svg id="chart" role="img" aria-label="目前盤面和到達本回合的格子"></svg>
+<div id="legend"><span><i style="--ink:#184362"></i>固定 119 顆</span><span><i style="--ink:#b84332"></i>四組共 12 顆</span><span><i style="--ink:#ccd7d6"></i>其他可走格</span><span>□　接縫七格</span></div>
+<input id="time" type="range" min="1" max="38" value="38" aria-label="回合">
+<div class="row"><button id="prev">上一回合</button><button id="gate">第 23 回合</button><button id="end">第 38 回合</button><button id="next">下一回合</button></div>
+<p id="note"></p>
+</article>
+<aside>
+<div class="row"><h2 id="index"></h2><button id="advance">下一種 →</button></div>
+<p>四組可獨立切換。看 D 組，切換一次，四顆糰子會一起換位置。</p>
+<div id="switches"></div>
+<div id="view" class="row"><strong id="sides"></strong><button id="reset">回到第一種</button></div>
+<p>括號內是斜座標 (i, j)。圖上方為入口，往下 i 增加，往右 j 增加。切到直角座標就能按原題的上下左右走。</p>
+</aside></main>
+<footer>每一種計分位置提供一張代表盤面，切換時都重新跑四鄰 BFS。第 23 回合的兩個端點與前段 13 格須符合研究筆記的限制。下載的是可供 join.py 檢查的 29 列斜框文字，起點另加。</footer>
+<script>
+const examples=[
+ [
+  "0000000001010110100200122101030030001034402100200501101010600000000789AB101070000120060101003450020103004301022100200110101010",
+  "0000000001101010100221002101030030001034402100200501101010600000000789AB101070000120060101003450020103004301022100200110101010",
+  "0000000001010101000200120101030032101034402000200501101010600000000789AB101070000120060101003450020103004301022100200110101010",
+  "0000000001010101000200120001030030101034402000200501101010600000000789AB101070000120060101003450020103004301022100200110101010",
+  "0000000001010110100200122101030030001034402100200501101010600000000789AB101070000120060101003450020103004321022100201110101010",
+  "0000000001101010100221002101030030001034402100200501101010600000000789AB101070000120060101003450020103004321022100201110101010",
+  "0000000001010101000200120101030032101034402000200501101010600000000789AB101070000120060101003450020103004321022100201110101010",
+  "0000000001010101000200120001030030101034402000200501101010600000000789AB101070000120060101003450020103004321022100201110101010",
+  "0000000001010110100200122101030030001034402100200501101010600000000789AB101070000120060101003450020103004301022100220110101101",
+  "0000000001101010100221002101030030001034402100200501101010600000000789AB101070000120060101003450020103004301022100220110101101",
+  "0000000001010101000200120101030032101034402000200501101010600000000789AB101070000120060101003450020103004301022100220110101101",
+  "0000000001010101000200120001030030101034402000200501101010600000000789AB101070000120060101003450020103004301022100220110101101"
+ ],
+ [
+  "010101011002001220010300301002044000010150301000060020BA9870101000070000101060101020050020103404301103000301022101220110101101",
+  "010101011002001220010300301002044301010150020000060101BA9870000000070101101060020020050301103404000103000301022101220110101101",
+  "011010101012210020000300301012044000010150301000060020BA9870101000070000101060101020050020103404301103000301022101220110101101",
+  "011010101012210020000300301012044301010150020000060101BA9870000000070101101060020020050301103404000103000301022101220110101101",
+  "001010101010210020012300301002044000011050301000060020BA9870101000070000101060101020050020103404301103000301022101220110101101",
+  "001010101010210020012300301002044301011050020000060101BA9870000000070101101060020020050301103404000103000301022101220110101101",
+  "001010101000210020010300301002044000010150301000060020BA9870101000070000101060101020050020103404301103000301022101220110101101",
+  "001010101000210020010300301002044301010150020000060101BA9870000000070101101060020020050301103404000103000301022101220110101101"
+ ]
+]
+,groups=[[[[25, -3], [27, -3]], [[27, -3], [27, -1]], [[27, -1], [29, -1]]], [[[3, -3], [5, -13], [5, -3]], [[3, -3], [5, -9], [5, -3]], [[5, -13], [5, -5], [5, -3]], [[5, -13], [5, -5], [7, -5]]], [[[1, 3], [3, 3], [3, 9]], [[1, 3], [3, 3], [3, 13]], [[3, 3], [3, 5], [3, 13]], [[3, 5], [3, 13], [5, 5]]], [[[9, 17], [17, 15], [17, 17], [19, 13]], [[11, 13], [13, 15], [13, 17], [21, 17]]]];
+const $=id=>document.getElementById(id),inks=['#ad3f24','#127454','#6741af','#ac266a'];
+const sizes=groups.map(g=>g.length),choice=[0,0,0,0];
+let straight=false,round=38,points=new Map(),active=new Map(),rows=[],id=0;
+const key=(i,j)=>(i+2)*64+j+22;
+const each=(f)=>{for(let i=1;i<=29;i++)for(let j=-19;j<=19;j++)if(!((i+j)&1))f(i,j)};
+function build(){
+ let l=choice[0]*4+choice[1],r=choice[2]*2+choice[3];
+ id=l*8+r;let labels=new Map(),sites=new Set([key(0,0),key(1,-1)]);
+ for(let x=1;x<=7;x++)labels.set(key(2*x,0),19-x);
+ for(let s=0;s<=1;s++)for(let u=0;u<126;u++){
+  const k=parseInt(examples[s][s?r:l][u],20);
+  if(k)labels.set(key((1+Math.floor(u/9))*2,2*(u%9-9+10*s)),k)
+ }
+ for(let p of labels.keys())sites.add(p);
+ const moves=[63,65,-63,-65];
+ each((i,j)=>{
+   if(!(i&1)||(i===1&&j<=2))return;
+   let p=key(i,j),a=moves.map(h=>labels.get(p+h)).filter(Boolean);
+   if(Math.max(...a)===1||Math.max(...a)-Math.min(...a)===1)sites.add(p)
+ });
+ let queue=[key(0,0)];points=new Map([[queue[0],1]]);
+ for(let p of queue)for(let h of moves)if(sites.has(p+h)&&!points.has(p+h)){
+   points.set(p+h,points.get(p)+1);queue.push(p+h)
+ }
+ if(points.size!==sites.size||Math.max(...points.values())!==38||[...points.values()].filter(n=>n===38).length!==131)throw Error('BFS');
+ rows=Array(29).fill('');each((i,j)=>rows[i-1]+=points.has(key(i,j))?'#':'.');
+ active.clear();$('switches').innerHTML='';
+ for(let g=0;g<4;g++){
+   let box=document.createElement('div'),q=groups[g][choice[g]];
+   box.style.setProperty('--c',inks[g]);
+   let label=String.fromCharCode(65+g)+' 組 · '+q.length+' 顆';
+   let line=document.createElement('div');line.className='row';line.innerHTML='<b>'+label+'</b>';
+   let control=document.createElement('div');
+   groups[g].forEach((_,i)=>{
+     let b=document.createElement('button');b.textContent=i+1;
+     b.setAttribute('aria-label',label+' 選法 '+(i+1));b.setAttribute('aria-pressed',i===choice[g]);
+     b.onclick=()=>{choice[g]=i;round=38;build();$('switches').children[g].querySelectorAll('button')[i].focus({preventScroll:true})};control.append(b)
+   });line.append(control);box.append(line);
+   let list=document.createElement('span');list.textContent=q.map(p=>'('+p.join(', ')+')').join(' ');box.append(list);$('switches').append(box);
+   for(let [x,y] of q){let n=key(x,y);if(points.get(n)!==38)throw Error('group');active.set(n,g)}
+ }
+ $('index').textContent='第 '+(id+1)+' ／ 96 種';draw()
+}
+function draw(){
+ let parts=[],n=0,l=0,r=0;
+ function cell(i,j){
+   let k=key(i,j),v=points.get(k),hot=v===round;
+   const seam=j===0&&i>=16;
+   let [x,y]=straight?[(i+j)/2+11,(i-j)/2+11]:[j+21,i+2];
+   if(hot){n++;if(j<0)l++;if(j>0)r++}
+   const c=hot?(round===38?(active.has(k)?inks[active.get(k)]:'#184362'):'#ad3f24'):v?(v<round?'#ccd7d6':'#e4e9e4'):'#f0f2ee';
+   const radius=(hot?.63:v?.53:.27)*(straight?.73:1);
+   let mark=seam?'<rect x="-.42" y="-.42" width=".84" height=".84" fill="#fff" stroke="#ab6a27" stroke-width=".12"/>':'<circle r="'+radius+'" fill="'+c+'"/>';
+   if(i===0)mark+='<text font-size="1.1" y=".33" text-anchor="middle" font-weight="bold" fill="#1d393d">S</text>';
+   parts.push('<g transform="translate('+x+' '+y+')"><title>('+i+', '+j+') '+(v?'第 '+v+' 回合':'空')+'</title>'+mark+'</g>')
+ }
+ cell(0,0);each(cell);$('chart').setAttribute('viewBox',straight?'0 0 36 36':'0 0 42 33');$('chart').innerHTML=parts.join('');
+ $('round').textContent='第 '+round+' 回合';$('count').textContent=n+' 顆';$('time').value=round;
+ $('sides').textContent=round===38?'左側 '+l+' 顆 · 右側 '+r+' 顆':'兩側合計 '+(l+r)+' 顆 · 中線 '+(n-l-r)+' 顆';
+ $('legend').style.display=round===38?'flex':'none';
+ $('rotate').textContent=straight?'切換斜座標':'切換直角座標';$('rotate').setAttribute('aria-pressed',straight);
+ $('note').textContent=round===38?'119 顆深藍色糰子不動。切換任一組，另外三組的計分格也不會改變。':round===23?'這兩顆是距離 22 的唯二端點。再按兩次下一回合，會看到四個固定位置。':'紅色是本回合被吃掉的糰子。七個空心方格在所有最佳盤面中都必須留空。';
+}
+function select(n){for(let i=3;i>=0;i--){choice[i]=n%sizes[i];n=Math.floor(n/sizes[i])}round=38;build()}
+$('advance').onclick=()=>select((id+1)%96);$('reset').onclick=()=>select(0);
+$('rotate').onclick=()=>{straight=!straight;draw()};$('time').oninput=e=>{round=+e.target.value;draw()};
+for(let [b,f] of Object.entries({prev:n=>Math.max(n-1,1),next:n=>Math.min(n+1,38),gate:n=>23,end:n=>38}))$(b).onclick=()=>{round=f(round);draw()};
+$('download').onclick=()=>{
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/plain'}));a.download='frame-'+(id+1)+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+build();
+</script></html>

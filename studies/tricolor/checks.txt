@@ -1,0 +1,34 @@
+Previous example [(2, 4), (3, 3), (7, 5)] achieves all 5 goals
+Base 19 13 source (5, 11) D 35 positive centers 33
+Candidates and goals [((8, 6), [(8, 7)]), ((9, 5), [(9, 4)]), ((9, 7), [(8, 7)]), ((12, 6), [(13, 6)]), ((13, 7), [(13, 6)])]
+Minimal conflicts [[(8, 6)], [(9, 5), (9, 7), (12, 6)], [(13, 7)]]
+Selected [(9, 5), (9, 7)] goals [(8, 7), (9, 4)] all on routes False
+Selected [(9, 5), (12, 6)] goals [(9, 4), (13, 6)] all on routes False
+Selected [(9, 7), (12, 6)] goals [(8, 7), (13, 6)] all on routes True
+.......###...
+......##.##..
+.....##...##.
+....##.....#.
+....#......#.
+....#......S.
+....#.####.#.
+....###..#.#.
+.......O.#.#.
+......##.#.#.
+.....##.##.#.
+....##..#.##.
+....#.###.#..
+....#.O..##..
+....#..###...
+....#..#.....
+....##.##....
+.....##.#....
+......###....
+Counts for 0,1,2,3 goals [('pair', [1, 3, 3, 1]), ('exact', [1, 3, 3, 0])]
+Deletion: subsets after adjacency test 319 legal returns 319 all 3 prescribed goals in pair model 1 exact 0
+H-tree 32 x 32 copies 1 D 35 pair 3 BFS 2 cells on paths 71
+H-tree 64 x 64 copies 4 D 67 pair 12 BFS 8 cells on paths 377
+H-tree 128 x 128 copies 16 D 131 pair 48 BFS 32 cells on paths 1697
+H-tree 256 x 256 copies 64 D 259 pair 192 BFS 128 cells on paths 7169
+H-tree 512 x 512 copies 256 D 515 pair 768 BFS 512 cells on paths 29441
+Verified.

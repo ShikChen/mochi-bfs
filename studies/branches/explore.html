@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>糰子大家族｜分岔和累積格數</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f1e8;color:#173235;font:16px/1.65 system-ui,sans-serif}
+main{max-width:930px;padding:clamp(12px,4vw,38px);margin:auto}h1{font-size:clamp(24px,4vw,34px);margin:.1em 0}
+p{margin:.45em 0}header{letter-spacing:2px;font-size:14px;color:#49726c}
+section{background:white;padding:clamp(13px,3vw,24px);border-radius:16px;margin-top:16px}
+label{display:grid;grid-template-columns:5em 1fr 4.5em;align-items:center;gap:10px;min-height:36px}
+input{width:100%;min-width:0;accent-color:#086c63;margin:0}output{font-weight:600;text-align:right}
+button{font:inherit;border:0;border-radius:20px;padding:5px 13px;background:#e6f1ef;color:#134f4a;margin:2px 2px 10px 0;cursor:pointer}
+button:focus-visible,button:hover{background:#c3ddd7}svg{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
+dl{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:0;gap:4px}
+dt{color:#465d60;font-size:clamp(12px,2.6vw,16px)}dd{font-size:clamp(17px,3vw,25px);font-weight:700;margin:0}
+small{display:block;color:#506564}.strong{color:#086c63}.single{color:#a54a24}
+</style>
+<main><header>糰子大家族　／　早期路網</header>
+<h1>走了幾步，用了多少格？</h1>
+<p>把面積當成 100%。每次分岔後，多一條路同時往目標前進，累積用掉的格子就增加得更快。</p>
+<section>
+<button>一條長路</button> <button>分兩次岔</button> <button>同時分開</button> <button>接近極限</button>
+<label>路線甲<input type="range" min="1" max="660" value="200"><output></output></label>
+<label>路線乙<input type="range" min="0" max="660" value="100"><output></output></label>
+<label>路線丙<input type="range" min="0" max="660" value="50"><output></output></label>
+<small>計算時會將三條路長排序，總和最多可調到 66.6%。假設其餘每條路長除以面積都趨近零。</small>
+</section>
+<section>
+<dl><div><dt>起點至今</dt><dd class="single" id="one"></dd></div>
+<div><dt>累積路網</dt><dd class="strong" id="all"></dd></div>
+<div><dt>含鄰格至少占</dt><dd id="area"></dd></div></dl>
+<svg id="plot" viewBox="0 0 680 308" role="img" aria-label="橫軸為已走步數占面積比例，綠線為長路累積占比，橘線為只算一條路"></svg>
+<label>已走步數<input id="when" type="range" min="0" max="1000" value="900"><output></output></label>
+<p><span class="strong">綠線計入所有指定長路</span>，<span class="single">橘色虛線只算一條</span>。圖的右端取逼近指定回合的左極限，省略末段長度占比趨近零的路。</p>
+</section>
+<section><dl><div><dt>長路總和</dt><dd id="sum"></dd></div><div><dt>構造下界</dt><dd id="lo" class="strong"></dd></div>
+<div><dt>密度上界</dt><dd id="hi"></dd></div></dl>
+<p>這些密度界使用全部指定路長，與時間滑桿無關。構造下界用已知種子密度計算，上界取兩條面積不等式的較小值。</p>
+<small>所有數字都描述大盤面的極限，密度界顯示至小數第三位。精確分數請見證明。</small>
+</section></main>
+<script>
+const U=622036008383/2483000020606,L=5968189/33030144,B=1.5*80215354091/54279252040+.25/U
+const $=s=>document.querySelector(s), I=Array.from(document.querySelectorAll("input")), O=document.querySelectorAll("output")
+const pct=x=>(x*100).toFixed(2)+'%', write=(id,t)=>$(id).textContent=t
+const c=['#086c63','#a54a24'], svg=$('#plot')
+function draw(){
+ const a=I.slice(0,3).map(x=>+x.value/1000).sort((x,y)=>y-x),d=a[0],S=a.reduce((x,y)=>x+y)
+ const t=(+I[3].value)*d/1000, F=x=>a.reduce((p,u)=>p+Math.max(0,u-d+x),0)
+ I.forEach((el,i)=>O[i].value=pct(i===3?t:el.value/1000))
+ write('#one',pct(t));write('#all',pct(F(t)));write('#area',pct(1.5*F(t)));write('#sum',pct(S))
+ write('#lo',(Math.floor(1e5*L*(1-1.5*S))/1000).toFixed(3)+'%')
+ write('#hi',(Math.ceil(1e5*Math.min(U*(1-S),(1-1.5*S)/B))/1000).toFixed(3)+'%')
+ const X=x=>72+558*x/d,Y=y=>256-222*y/S
+ const line=(x,y,u,v,stroke,w,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'
+ const txt=(x,y,z,anchor)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="#445a5e" font-size="19">'+z+'</text>'
+ let html=''
+ for(let j=0;j<=4;j++){
+  let u=j*S/4,v=j*d/4
+  html+=line(72,Y(u),630,Y(u),'#d9e3e0',1)+txt(65,Y(u)+6,(100*u).toFixed(1)+'%','end')+txt(X(v),288,(100*v).toFixed(1)+'%','middle')
+ }
+ let pre=0
+ for(let u of a.map(v=>d-v).concat([d])){
+  html+=line(X(pre),Y(F(pre)),X(u),Y(F(u)),c[0],5)
+  if(pre>0&&pre<d)html+='<circle cx="'+X(pre)+'" cy="'+Y(F(pre))+'" r="6" fill="#086c63"/>'
+  pre=u
+ }
+ html+=line(X(0),Y(0),X(d),Y(d),c[1],3,'9 7')+line(X(t),18,X(t),256,'#486566',2,'5 4')
+ html+='<circle cx="'+X(t)+'" cy="'+Y(F(t))+'" r="8" fill="#086c63" stroke="white" stroke-width="2"/>'
+ svg.innerHTML=html
+}
+I.forEach((x,i)=>x.oninput=()=>{
+ if(i<3)x.value=Math.min(+x.value,666-I.slice(0,3).reduce((p,u,j)=>p+(j===i?0:+u.value),0))
+ draw()
+})
+document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+ const a=[[200,0,0],[200,100,50],[150,150,150],[260,220,180]][i]
+ a.forEach((v,j)=>I[j].value=v);draw()
+})
+svg.onclick=e=>{const r=svg.getBoundingClientRect();I[3].value=Math.round(1000*((e.clientX-r.left)*680/r.width-72)/558);draw()}
+draw()
+</script></html>

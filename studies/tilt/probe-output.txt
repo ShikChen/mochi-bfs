@@ -1,0 +1,9 @@
+multi rules 13 cost 185380419357
+focus rules 2 cost 66846649744 pair entries 138
+order groups 29572
+four-center entries 734 projections 4313
+rim type 3 entries 2912 projections 18188
+rim type 5 entries 4172 projections 30024
+rim type 7 entries 5676 projections 31628
+combined states 15382 69410 52104
+minimal boards 1155 centers 43043 projections 2066064 checked windows 190988

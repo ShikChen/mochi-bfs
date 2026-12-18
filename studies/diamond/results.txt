@@ -1,0 +1,13 @@
+0 576 768 cells 550685 reachable 550685 distance 1881 last 177021 peak 177021 nominal 884736 fiveT-minus-area 369 density 0.200083414714
+1 768 1152 cells 1102135 reachable 1102135 distance 2647 last 354042 peak 354042 nominal 1769472 fiveT-minus-area 738 density 0.200083414714
+2 1152 1536 cells 2205419 reachable 2205419 distance 3797 last 708084 peak 708084 nominal 3538944 fiveT-minus-area 1476 density 0.200083414714
+0 1152 1536 cells 2306980 reachable 2306980 distance 3797 last 709372 peak 709372 nominal 3538944 fiveT-minus-area 7916 density 0.20044736509
+1 1536 2304 cells 4615493 reachable 4615493 distance 5331 last 1418744 peak 1418744 nominal 7077888 fiveT-minus-area 15832 density 0.20044736509
+2 2304 3072 cells 9233287 reachable 9233287 distance 7633 last 2837488 peak 2837488 nominal 14155776 fiveT-minus-area 31664 density 0.20044736509
+m 6 side 9217 modules 2 entry distance 3832 checked cells 7639
+m 8 side 12289 modules 2 entry distance 4472 checked cells 8919
+m 12 side 18433 modules 8 entry distance 19448 checked cells 110819
+m 16 side 24577 modules 8 entry distance 23288 checked cells 132579
+m 4096 side 105553116266497 guarantee 1084384895464689713557380925051578047528960000/5419402733262662119379191441428543704632860697 20.009306354168%
+side 9217 tiles 2 reached 4621593 entry depth 3832 final distance 7629 last 1418744 peak 1418744
+side 18433 tiles 8 reached 18566635 entry depth 19448 final distance 23245 last 5674976 peak 5674976

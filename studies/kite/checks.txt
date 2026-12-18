@@ -1,0 +1,115 @@
+=== ziplog ===
+patch 14 must lose at least 3
+patch 14 must lose at least 3
+patch 30 must lose at least 4
+patch 8 must lose at least 2
+Verified containment Counter({'terminal': 10824, 'matches': 1152})
+0 base, one, both, exotic, ordinary, ex overlap, sum, sum exotic 234 13663 120 136 13566 39 13828 190
+0 0 12 739 0 0
+0 1 18 1101 27 2
+0 2 12 751 36 2
+0 3 45 2640 0 2
+0 4 12 715 0 0
+0 5 18 1065 27 2
+0 6 12 727 36 2
+0 7 45 2550 0 2
+0 8 12 715 0 0
+0 9 18 1065 27 2
+0 10 12 707 4 1
+0 11 18 1053 33 2
+1 base, one, both, exotic, ordinary, ex overlap, sum, sum exotic 156 10004 80 102 9928 26 10114 138
+1 0 8 538 0 0
+1 1 12 802 18 2
+1 2 8 545 23 2
+1 3 30 1930 0 2
+1 4 8 522 0 0
+1 5 12 778 18 2
+1 6 8 529 23 2
+1 7 30 1870 0 2
+1 8 8 522 0 0
+1 9 12 778 18 2
+1 10 8 522 8 1
+1 11 12 778 30 2
+exact 4462764 [(120, 45248), (121, 250128), (122, 519360), (123, 757778), (124, 995049), (125, 742832), (126, 672500), (127, 271196), (128, 165379), (129, 30782), (130, 12512)]
+ordinary 4436544 [(120, 45248), (121, 249872), (122, 517880), (123, 753540), (124, 990322), (125, 736480), (126, 668248), (127, 268272), (128, 163982), (129, 30332), (130, 12368)]
+exotic 26220 [(121, 256), (122, 1480), (123, 4238), (124, 4727), (125, 6352), (126, 4252), (127, 2924), (128, 1397), (129, 450), (130, 144)]
+at most 4471428 [(120, 45248), (121, 250128), (122, 519360), (123, 758642), (124, 995625), (125, 745232), (126, 673556), (127, 273404), (128, 165955), (129, 31574), (130, 12608), (131, 96)]
+overlap 27840 [(121, 384), (122, 2112), (123, 3480), (124, 5688), (125, 5766), (126, 4968), (127, 3204), (128, 1584), (129, 510), (130, 144)]
+tagged 4523844 61932
+Maximum change in new centres Counter({1: 75, 2: 44, 0: 25})
+Checked both two-loss examples for all 144 patterns
+Five new positions after two losses 0 121 5
+Five new positions after two losses 1 121 5
+mode 0 cumulative BFS 36504
+distinct 36504
+mode 1 cumulative BFS 2193672
+mode 2 cumulative BFS 4560348
+distinct 4462764
+24 DD files match initial runs byte by byte
+=== scans ===
+0 0 final 305 peak 51730 visits 707926 cpu 0.237032
+DD 5425
+0 1 final 305 peak 51730 visits 804479 cpu 0.293678
+DD 6228
+0 2 final 305 peak 51730 visits 780280 cpu 0.345487
+DD 6284
+0 3 final 305 peak 51730 visits 898077 cpu 0.311952
+DD 7125
+0 4 final 305 peak 52229 visits 1039572 cpu 0.371842
+DD 5797
+0 5 final 305 peak 52229 visits 1136358 cpu 0.406634
+DD 6738
+0 6 final 305 peak 52229 visits 1114176 cpu 0.386667
+DD 6689
+0 7 final 305 peak 52229 visits 1243988 cpu 0.428388
+DD 7962
+0 8 final 298 peak 49829 visits 827804 cpu 0.303617
+DD 5197
+0 9 final 298 peak 49829 visits 925768 cpu 0.319804
+DD 6005
+0 10 final 302 peak 68428 visits 1400162 cpu 0.44938
+DD 9113
+0 11 final 302 peak 68428 visits 1496948 cpu 0.458402
+DD 10046
+1 0 final 821 peak 212686 visits 3754316 cpu 1.06211
+DD 37806
+1 1 final 821 peak 284005 visits 5418782 cpu 1.5545
+DD 69690
+1 2 final 821 peak 212686 visits 4407426 cpu 1.34837
+DD 55001
+1 3 final 821 peak 310106 visits 6739630 cpu 2.17435
+DD 115946
+1 4 final 839 peak 573360 visits 7783634 cpu 2.43954
+DD 61671
+1 5 final 839 peak 573360 visits 9465031 cpu 2.88507
+DD 94455
+1 6 final 839 peak 576387 visits 8462079 cpu 3.00865
+DD 79302
+1 7 final 839 peak 612447 visits 10902054 cpu 3.4065
+DD 146406
+1 8 final 549 peak 179650 visits 4294309 cpu 1.24885
+DD 42284
+1 9 final 549 peak 284005 visits 5970281 cpu 1.8449
+DD 74129
+1 10 final 582 peak 1292610 visits 11593745 cpu 3.85049
+DD 144040
+1 11 final 582 peak 1292610 visits 13276260 cpu 4.35651
+DD 177136
+=== demoslog ===
+Five new positions after two losses 0 121 5
+Five new positions after two losses 1 121 5
+129 130 [(13, -7)] [(11, -7), (11, -5)]
+128 128 [(21, -7)] [(23, -3)]
+127 127 [(19, 7)] [(21, 3)]
+129 129 [(5, 11)] [(9, 5)]
+131 129 [(3, -11), (5, -11), (7, -11)] [(5, -9)]
+131 129 [(1, 11), (3, 11), (5, 11)] [(3, 9)]
+125 126 [(13, -3), (21, -7)] [(11, -7), (11, -5), (23, -3)]
+125 126 [(11, 3), (19, 7)] [(9, 5), (9, 7), (21, 3)]
+=== ui.log ===
+[4462764, 234, 13663, 156, 10004, [2131428, 1140456, 1190880]]
+1100 passed
+390 passed
+320 passed
+All individual halves checked in browser
+All six rank boundaries passed

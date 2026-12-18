@@ -1,0 +1,2 @@
+9 12 1 0 3 0 11 174682 884736 0.19744 1881 0.123483 43.7777 0 0 0 0 0
+Both certificates matched byte for byte.

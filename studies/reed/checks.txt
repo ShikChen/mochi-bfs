@@ -1,0 +1,219 @@
+=== cert ===
+96 earlier terminal sets. All 31 outer sites and both neighbours per added lower site checked.
+144 x 2 BFS checks passed. Improvements by removed terminal count [(8, 12), (20, 1), (23, 1), (26, 2), (28, 3), (30, 1)]
+2 131 1
+3 130 4
+4 130 2
+5 129 4
+6 129 1
+7 127 3
+8 125 3
+31 matching lower inputs
+0 0
+edges 34332 246621 crude 68 73
+left 37976514 records 889743
+right 2281309 matches 12653
+131 131 131 131 
+131 131 131 131 
+131 131 131 131 
+131 131 131 131 
+0 1
+edges 34332 201447 crude 68 75
+left 60296151 records 1276224
+right 3969334 matches 37415
+131 131 131 131 
+131 131 131 131 
+131 131 131 131 
+131 131 131 131 
+0 2
+edges 34332 96915 crude 68 74
+left 51924837 records 1141859
+right 2175548 matches 15422
+131 131 0 0 
+131 131 0 0 
+131 131 0 0 
+131 131 0 0 
+0 3
+edges 34332 97661 crude 68 75
+left 60296151 records 1276224
+right 4383279 matches 40231
+131 132 0 0 
+131 132 0 0 
+131 132 0 0 
+131 132 0 0 
+1 0
+edges 25327 246621 crude 69 73
+left 32186722 records 1046168
+right 3027349 matches 20427
+131 131 131 131 
+131 131 131 131 
+131 131 131 131 
+131 131 131 131 
+1 1
+edges 25327 201447 crude 69 75
+left 38170357 records 1281029
+right 5189752 matches 49693
+131 131 131 131 
+131 131 131 131 
+131 131 131 131 
+131 131 131 131 
+1 2
+edges 25327 96915 crude 69 74
+left 36022815 records 1196251
+right 2918438 matches 21853
+131 131 0 0 
+131 131 0 0 
+131 131 0 0 
+131 131 0 0 
+1 3
+edges 25327 97661 crude 69 75
+left 38170357 records 1281029
+right 5845050 matches 52967
+131 132 0 0 
+131 132 0 0 
+131 132 0 0 
+131 132 0 0 
+2 0
+edges 12654 246621 crude 68 73
+left 24424044 records 994757
+right 3065136 matches 13423
+131 131 131 131 
+131 131 131 131 
+0 0 0 0 
+0 0 0 0 
+2 1
+edges 12654 201447 crude 68 75
+left 30208324 records 1252536
+right 5329612 matches 37258
+131 131 131 131 
+131 131 131 131 
+0 0 0 0 
+0 0 0 0 
+2 2
+edges 12654 96915 crude 68 74
+left 28064560 records 1127326
+right 3032883 matches 16221
+131 131 0 0 
+131 131 0 0 
+0 0 0 0 
+0 0 0 0 
+2 3
+edges 12654 97661 crude 68 75
+left 30208324 records 1252536
+right 6147022 matches 39975
+131 132 0 0 
+131 132 0 0 
+0 0 0 0 
+0 0 0 0 
+3 0
+edges 12495 246621 crude 69 73
+left 26459057 records 1080879
+right 4951293 matches 23487
+131 131 131 131 
+131 131 131 131 
+0 0 0 0 
+0 0 0 0 
+3 1
+edges 12495 201447 crude 69 75
+left 30701490 records 1279444
+right 8338048 matches 56833
+131 132 132 132 
+131 132 132 132 
+0 0 0 0 
+0 0 0 0 
+3 2
+edges 12495 96915 crude 69 74
+left 28805015 records 1185588
+right 4859449 matches 24460
+131 131 0 0 
+131 131 0 0 
+0 0 0 0 
+0 0 0 0 
+3 3
+edges 12495 97661 crude 69 75
+left 30701490 records 1279444
+right 9489112 matches 58538
+132 132 0 0 
+132 132 0 0 
+0 0 0 0 
+0 0 0 0 
+Verified 144 upper bounds including 20 gains
+0 3
+edges 34332 97661 crude 68 75
+left 51924837 records 1141859
+right 1897465 matches 13255
+130 130 0 0 
+130 130 0 0 
+130 130 0 0 
+130 130 0 0 
+1 3
+edges 25327 97661 crude 69 75
+left 36022815 records 1196251
+right 2562084 matches 18937
+131 131 0 0 
+131 131 0 0 
+131 131 0 0 
+131 131 0 0 
+2 3
+edges 12654 97661 crude 68 75
+left 28064560 records 1127326
+right 2613591 matches 13320
+130 131 0 0 
+130 131 0 0 
+0 0 0 0 
+0 0 0 0 
+3 1
+edges 12495 201447 crude 69 75
+left 28805015 records 1185588
+right 3636743 matches 19123
+131 131 131 131 
+131 131 131 131 
+0 0 0 0 
+0 0 0 0 
+3 3
+edges 12495 97661 crude 69 75
+left 28805015 records 1185588
+right 4275476 matches 21277
+131 131 0 0 
+131 131 0 0 
+0 0 0 0 
+0 0 0 0 
+No gain remains without the delayed return
+=== scans ===
+tab/315 states 184503 best 63 peak 3994196 visits 62406323 cpu 19.9
+tab/335 states 90330 best 62 peak 3994196 visits 61343764 cpu 19.4974
+tab/100 states 34304 best 62 peak 599386 visits 9428748 cpu 3.09876
+tab/101 states 32871 best 61 peak 897405 visits 12809076 cpu 3.96277
+tab/102 states 32792 best 61 peak 1673450 visits 25830694 cpu 7.45787
+tab/111 states 25216 best 61 peak 897405 visits 12947388 cpu 3.92183
+tab/112 states 25195 best 61 peak 1673450 visits 27209138 cpu 7.917
+tab/113 states 25327 best 61 peak 594471 visits 9023566 cpu 3.06101
+tab/114 states 25327 best 61 peak 396588 visits 6026560 cpu 2.11936
+tab/121 states 12561 best 60 peak 897405 visits 12629240 cpu 3.69126
+tab/122 states 12552 best 59 peak 1673450 visits 26276796 cpu 7.44904
+tab/123 states 12654 best 60 peak 594471 visits 8798781 cpu 2.9085
+tab/124 states 12635 best 60 peak 396588 visits 5822941 cpu 2.06159
+tab/131 states 12470 best 60 peak 897405 visits 12833386 cpu 3.87426
+tab/132 states 12464 best 60 peak 1673450 visits 27095524 cpu 8.09478
+tab/133 states 12495 best 60 peak 594471 visits 8908448 cpu 2.90285
+tab/134 states 12495 best 60 peak 396588 visits 5911442 cpu 2.06802
+tab/300 states 246621 best 67 peak 2643090 visits 37874461 cpu 11.8248
+tab/301 states 236582 best 66 peak 3952881 visits 46999170 cpu 14.8532
+tab/311 states 201294 best 66 peak 2721799 visits 52617054 cpu 16.6944
+tab/312 states 190482 best 66 peak 4320252 visits 67665204 cpu 21.8355
+tab/313 states 201447 best 66 peak 1805038 visits 38949114 cpu 12.7487
+tab/314 states 201447 best 66 peak 1197317 visits 26624009 cpu 9.05184
+tab/321 states 96590 best 65 peak 2491347 visits 47680447 cpu 14.9737
+tab/322 states 77398 best 62 peak 4116354 visits 37024653 cpu 10.6187
+tab/323 states 96915 best 66 peak 2988091 visits 31852489 cpu 9.80325
+tab/324 states 96813 best 66 peak 1879222 visits 21772509 cpu 6.91993
+tab/331 states 97585 best 65 peak 2721799 visits 51377834 cpu 16.2149
+tab/332 states 92401 best 65 peak 4320252 visits 66542178 cpu 21.105
+tab/333 states 97661 best 65 peak 1805038 visits 37706685 cpu 12.1729
+tab/334 states 97661 best 65 peak 1197317 visits 25381580 cpu 8.56892
+scans 31 visits 925369202 peak 4320252 timed RSS 152888
+=== ui.log ===
+1100 passed
+390 passed
+320 passed
+Verified 144 x 2 BFS boards, modes, controls, downloads

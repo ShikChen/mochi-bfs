@@ -1,0 +1,36 @@
+3x3 321773
+3x4 10371323 prices 2591046
+4x4 after first comparisons 208051791 orbits 100479044 admitted 75088445
+scale 1000000000
+level 1 term 5 weight 50219041
+level 2 term 1 weight 288519
+level 2 term 2 weight 21794570
+level 2 term 3 weight 4798584
+level 2 term 4 weight 28563205
+level 2 term 5 weight 10463176
+level 3 term 1 weight 674513
+level 3 term 2 weight 12371996
+level 3 term 3 weight 3219942
+level 3 term 4 weight 6769544
+level 4 term 2 weight 3626394
+level 5 term 1 weight 7446063
+level 5 term 2 weight 11736406
+level 5 term 4 weight 103555
+level 5 term 5 weight 1708951
+level 5 term 6 weight 209694
+level 5 term 7 weight 115426
+level 6 term 1 weight 6932740
+level 6 term 2 weight 20122126
+level 6 term 5 weight 228071
+level 7 term 1 weight 74301496
+level 7 term 2 weight 75200300
+level 7 term 4 weight 77210633
+level 7 term 5 weight 82121382
+level 7 term 6 weight 2944525
+level 7 term 7 weight 4637034
+level 7 term 8 weight 545627
+level 7 term 10 weight 78991844
+priority 33653300 ordinary 41435145
+terminal 2453358 adjacent 36845410
+worst 479622144 claimed 479622144
+upper 479622144/2000000000

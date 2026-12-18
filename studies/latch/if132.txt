@@ -1,0 +1,62 @@
+174 132 60
+25 33 40 48 53 55 56 59
+30 20 20 0017fc0177ffafff72cfffdf7cd5cbf7b774eb73777eeed0afddd3e43d3fbc5feb86fef75e08743f7fbfaecbfbfcfe4d53edf7fbe87bf5ebf45517b7edfdef7ffffffbdeffffff
+32 20 22 005ff802f7ffafffb97bfff76f9aa8bf7bcfa757df7dffddac9f7efff2d75fff77fd0841f0f5f0fbcfff97ff4017ffffdf2ee97fffff53671fbff716acbfafd5d154bf6fdffdef67fffffef7b9ffffc
+0 1 -2 -4 +
+?
+34 20 22 000bff005ef7fdffbbaf7ffeedecd517af697caad9bbbbbdd595ebdf38dae9eeefbe9d05fb6fdfe8fc1f985ef782ef73df841d6fbffdfaec9fdfe5793577fffd7be8c8f3f55d1552f6ffdfdedbffffffef7dffffff
+3 4 -2 -2 +
+2 5 0 -2 +
+34 22 22 000bff002f7ffd7ffee5efffaedfd8a8bd3da5d355b37fbbbb9acaf3f7cf975d3f7efbfa082fefff783ef81e805e740177eff7f6bbadefffdf9364fa9f95eeaaefaffd7130646abd574aaa5efffdfdb6dfffffffbefbffffff
+1 7 -2 -4 +
+5 8 -2 -2 +
+6 9 -2 -2 +
+3 1 -2 0 +
+11 5 -2 0 +
+32 20 20 000bfe00bdffd7ffb979ffeebe6aa5fbdafa757befbaf76b4fbf7bf2d6bffefff4210f873f0fbcfff1dfd004ffff9f2eeeffff7d4d98fdff716af7f5ff74551fb7edfdef6ffffffbdeeffffe
+13 4 -2 -2 +
+4 7 -2 -2 +
+14 15 -2 -4 +
+12 16 -2 -2 +
+10 17 -2 -2 +
+30 20 22 0027fc013bdff7feeeadfffbb7b35c5e7dffffadefceedf2d74fef7dfd082ff0c6f0fbe0f79eff4017fffeff2eebfdff4f7366bbffff36accfffd5d1552f6ffdfdedbffffffef7dffffff
+19 7 0 -4 +
+11 20 -2 0 +
+8 15 -2 -4 +
+21 22 0 -2 +
+10 23 0 -2 +
+18 24 -2 -2 +
+30 20 18 000bfc0177ff5ffdcb1ffeffcd577ef7dd3adbbbb5eed73fbdbf908bfdebfebf83deef8205ffbf7faeaff7f4f936ef6fdfbeaf3ebd7d154bdbfdfdecffffffef77fffff
+26 13 -2 -4 +
+27 5 0 -2 +
+5 14 -2 -2 +
+28 29 0 -2 +
+30 17 -2 -2 +
+10 17 0 0 +
+31 32 0 -2 +
+28 20 20 002ff802ef7fdff7759fffbcf66bf79f67ffd69fceffe5a17fbddfe87e1f4c5e1f05fdefbfa0e9fbff3e5d95e7fbbb9ad9ffe974f517a7edfdaf7ffffffb9efffbff
+34 1 -2 -2 +
+35 11 0 -2 +
+36 9 -2 -2 +
+12 9 -2 0 +
+37 38 0 -2 +
+39 24 -2 -2 +
+30 20 18 000bfc01777fdfeeeb1ffeffb35d79f7fffad9f3b7f2d75fbdbfd089fc2df0ffdfdefff4021fff7f2ed7f7fdf7369effdf36af7ffddd154bdbf7fdef3fffffef7bfffff
+30 20 20 0013fc013bbfeffbbab3ffddfb35cbcfbdffeb77e77df2d69fdefff4217f861f0fbe1ef3ffd005ffffff2ee9fbfffdcd95dffbf36ad1ffebf45517b7edfdef7ffffffbdeffffff
+41 42 -2 0 +
+42 1 -2 -2 +
+43 44 -2 0 +
+45 29 0 -2 +
+46 38 0 -2 +
+47 32 0 -2 +
+44 20 -2 -2 +
+20 8 -2 -2 +
+49 50 0 -2 +
+37 51 0 -2 +
+18 52 -2 0 +
+30 17 0 0 +
+54 39 -2 0 +
+39 52 -2 0 +
+12 21 -2 0 +
+57 38 -2 0 +
+47 58 0 -2 +

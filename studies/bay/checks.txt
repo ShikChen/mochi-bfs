@@ -1,0 +1,71 @@
+=== cert ===
+2448 physical BFS checks, all 272 choices of gaps and 9 choices of branches
+16 corner constructions verified by BFS
+29 old upper sites, 436 patterns with at most 2 omissions eliminated
+30 old upper sites, 466 patterns with at most 2 omissions eliminated
+d 14 lower inputs matched visits 865368549 peak 4078852
+work/left merged 101605
+work/right merged 725819
+edges 101605 725819 crude 68 73
+left 183917591 records 2349489
+right 111134856 matches 1701822
+131 130 129 128 
+130 129 128 127 
+129 128 127 127 
+128 127 126 126 
+16 upper bounds for gaps and branches
+f 3 lower inputs matched visits 169108647 peak 3335133
+work/left merged 101605
+work/right merged 725819
+edges 101605 725819 crude 68 73
+left 183917591 records 2349489
+right 111132572 matches 1701822
+131 130 129 128 
+130 129 128 127 
+129 128 127 126 
+128 127 126 126 
+All right omissions except the corner bounded by 126 with both branches and left intact
+c 10 lower inputs matched visits 399751705 peak 4054340
+work/left merged 40145
+work/right merged 40706
+edges 40145 40706 crude 69 75
+left 80494322 records 1667223
+right 3278393 matches 30888
+131 0 0 0 
+0 0 0 0 
+0 0 0 0 
+0 0 0 0 
+Regional upper bound 131 verified
+=== scans ===
+tab/1d0_1-0 states 101565 best 62 peak 1525767 visits 21914007 cpu 7.07156
+tab/1d1_1-0 states 99558 best 61 peak 2300702 visits 30396395 cpu 9.0898
+tab/1d2_1-0 states 85039 best 61 peak 2372745 visits 36838576 cpu 10.9796
+tab/3d0_3-0 states 725819 best 67 peak 3335133 visits 74971379 cpu 25.8023
+tab/3d0_3-1 states 725819 best 66 peak 2808447 visits 67378660 cpu 23.8366
+tab/3d0_3-2 states 725819 best 65 peak 2132904 visits 58719405 cpu 21.3994
+tab/3d1_3-2 states 707646 best 64 peak 3915071 visits 79044877 cpu 26.7014
+tab/3d1_6-0 states 707650 best 66 peak 1664214 visits 44703672 cpu 15.9839
+tab/3d1_6-3 states 707650 best 64 peak 3795319 visits 75499982 cpu 25.1638
+tab/3d1_6-1 states 707650 best 64 peak 4078852 visits 79286080 cpu 25.9908
+tab/3d1_6-4 states 707644 best 65 peak 1183230 visits 37743599 cpu 14.4807
+tab/3d2_3-0 states 539970 best 66 peak 3696328 visits 84261822 cpu 28.8744
+tab/3d2_3-1 states 539970 best 64 peak 3895405 visits 88348874 cpu 29.7709
+tab/3d2_3-2 states 539666 best 65 peak 3764562 visits 86261221 cpu 28.9109
+tab/3f0_3-0 states 725819 best 67 peak 3335133 visits 67459917 cpu 23.7079
+tab/3f0_3-1 states 725819 best 66 peak 2808447 visits 60877965 cpu 21.9692
+tab/3f1_6-0 states 707650 best 66 peak 1664214 visits 40770765 cpu 15.0559
+tab/1c0_1-0 states 39030 best 63 peak 1073537 visits 14080147 cpu 4.83477
+tab/1c1_1-0 states 38706 best 63 peak 1825632 visits 21207155 cpu 6.83934
+tab/1c2_1-0 states 32891 best 63 peak 1136814 visits 17126044 cpu 5.78855
+tab/3c0_1-0 states 40706 best 68 peak 4054340 visits 63151635 cpu 21.19
+tab/3c1_3-0 states 36793 best 68 peak 3799930 visits 57448276 cpu 18.9766
+tab/3c1_3-1 states 36793 best 67 peak 3884705 visits 57871840 cpu 18.8662
+tab/3c1_3-2 states 36793 best 66 peak 3185307 visits 49242357 cpu 16.2241
+tab/3c2_3-0 states 26718 best 68 peak 2046249 visits 38510496 cpu 13.2523
+tab/3c2_3-1 states 19228 best 65 peak 2050327 visits 39618767 cpu 13.3776
+tab/3c2_3-2 states 26718 best 67 peak 2158904 visits 41494988 cpu 13.5792
+=== ui.log ===
+1100 passed
+390 passed
+320 passed
+Verified 2448 BFS boards, controls, indicators, downloads

@@ -1,0 +1,21 @@
+B= 8  target=53  K=3 max 57 244388702 8885979 19209
+B= 8  target=53  K=4 max 55 1972709 59036 2042
+B= 8  target=53  K=5 max 53 100851 3601 85
+B= 8  target=53  K=6 empty 4030 322
+B=10  target=54  K=3 max 56 140066583 6763846 2400
+B=10  target=54  K=4 max 54 184996 8479 159
+B=10  target=54  K=5 max 54 12825 387 38
+B=10  target=54  K=6 empty 1523 144
+B=12  target=54  K=3 max 55 80803476 3497941 378
+B=12  target=54  K=4 max 54 19502 970 26
+B=12  target=54  K=5 empty 204 12
+B=14  target=54  K=3 max 55 55183936 1268872 246
+B=14  target=54  K=4 empty 5421 370
+B=16  target=52  K=3 max 55 64451195 1299751 3516
+B=16  target=52  K=4 max 53 297018 10211 174
+B=16  target=52  K=5 max 52 10022 350 12
+B=16  target=52  K=6 empty 1626 72
+B=18  target=50  K=3 max 54 73480814 1544202 14309
+B=18  target=50  K=4 max 52 2766052 100965 1502
+B=18  target=50  K=5 max 50 141302 5932 34
+B=18  target=50  K=6 empty 2314 92

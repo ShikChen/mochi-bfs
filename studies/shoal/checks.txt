@@ -1,0 +1,68 @@
+=== cert ===
+31 lower inputs matched. With suffix: visits 1553452106 peak 6253288
+Packed arithmetic passed 200000 trials
+14 lose at least 3 excluded 106 at equality 7
+14 lose at least 3 excluded 106 at equality 7
+30 lose at least 4 excluded 4526 at equality 4
+8 lose at least 2 excluded 9 at equality 7
+10 lose at least 1 excluded 1 at equality 1
+400 candidates, 304 ruled out, 96 remain. Nodes 16171
+Verified 36504 distinct terminal sets by BFS [(121, 384), (122, 2112), (123, 4344), (124, 6264), (125, 8166), (126, 6024), (127, 5412), (128, 2160), (129, 1302), (130, 240), (131, 96)]
+Best scores by branch pattern [(123, 4), (124, 16), (125, 28), (126, 32), (127, 29), (128, 20), (129, 10), (130, 4), (131, 1)]
+All 144 classifications verified
+All forbidden sets excluded Counter({'nodes': 86140, 'other': 10848, 'six': 2016})
+work/tab/tail states 799228 best 68 peak 2655933 visits 35593413 cpu 19.0461
+Merged suffix byte-for-byte matched
+work/left merged 141268
+work/right merged 896740
+edges 141268 896740 crude 69 75
+left 152250168 records 2143556
+right 7646472 matches 82720
+131 0 0 0 
+0 0 0 0 
+0 0 0 0 
+0 0 0 0 
+Weighted bound 131 verified for up to 12 and 16 omissions
+=== scans ===
+tab/1u0-3-0-9 states 141263 best 63 peak 3602028 visits 43097122 cpu 14.9099
+tab/1u0-3-1-9 states 93254 best 60 peak 1146406 visits 17369980 cpu 6.52137
+tab/1u0-3-2-9 states 113157 best 62 peak 2472061 visits 29390495 cpu 10.3636
+tab/1u1-3-0-9 states 139304 best 63 peak 3292601 visits 40591057 cpu 13.7965
+tab/1u1-3-1-9 states 99423 best 61 peak 1534504 visits 20454944 cpu 7.36516
+tab/1u1-3-2-9 states 109604 best 60 peak 2787630 visits 32347476 cpu 10.8294
+tab/1u2-3-0-9 states 120542 best 63 peak 1787403 visits 28776540 cpu 10.5664
+tab/1u2-3-1-9 states 86130 best 61 peak 963942 visits 17217067 cpu 6.66457
+tab/1u2-3-2-9 states 88504 best 62 peak 1203148 visits 20256653 cpu 7.5023
+tab/relax-3u0-12-0-12 states 896740 best 68 peak 6253288 visits 114689346 cpu 45.5165
+tab/relax-3u0-12-6-12 states 799345 best 67 peak 5535473 visits 101621427 cpu 40.9819
+tab/block-3u0-6-1-12 states 482862 best 53 peak 2880913 visits 39173656 cpu 13.1755
+tab/block-3u0-12-2-12 states 581277 best 53 peak 4093966 visits 50311845 cpu 16.6594
+tab/block-3u0-12-8-12 states 761348 best 56 peak 3297622 visits 44582519 cpu 15.4812
+tab/block-3u0-6-3-12 states 588713 best 55 peak 4852075 visits 59610541 cpu 20.1811
+tab/block-3u0-6-4-12 states 492621 best 53 peak 2541777 visits 35507729 cpu 12.0763
+tab/block-3u0-6-5-12 states 619747 best 55 peak 3461011 visits 46090356 cpu 15.3215
+tab/relax-3u1-12-0-12 states 868214 best 68 peak 5974298 visits 101260756 cpu 39.5128
+tab/block-3u1-12-6-12 states 359910 best 55 peak 4117259 visits 49308450 cpu 16.272
+tab/block-3u1-6-1-12 states 201027 best 53 peak 2425156 visits 32827275 cpu 11.1483
+tab/block-3u1-12-2-12 states 296805 best 54 peak 3746010 visits 46860772 cpu 15.8133
+tab/block-3u1-12-8-12 states 319205 best 56 peak 3911976 visits 48087738 cpu 16.4029
+tab/block-3u1-6-3-12 states 382965 best 55 peak 4851314 visits 61944773 cpu 20.9885
+tab/block-3u1-6-4-12 states 369455 best 55 peak 4542920 visits 59229870 cpu 19.7331
+tab/block-3u1-6-5-12 states 314205 best 55 peak 4796482 visits 59719416 cpu 19.3755
+tab/relax-3u2-6-0-12 states 659369 best 68 peak 6105148 visits 96592397 cpu 34.7538
+tab/block-3u2-6-1-12 states 111296 best 52 peak 1776476 visits 29948194 cpu 10.1988
+tab/block-3u2-6-2-12 states 249561 best 55 peak 3398266 visits 54308748 cpu 18.4382
+tab/block-3u2-6-3-12 states 192471 best 53 peak 2700373 visits 45124905 cpu 15.5085
+tab/block-3u2-6-4-12 states 206749 best 54 peak 2981620 visits 48791568 cpu 16.5657
+tab/block-3u2-6-5-12 states 171332 best 54 peak 2799702 visits 42765078 cpu 14.7924
+tab/tail states 799228 best 68 peak 2655933 visits 35593413 cpu 18.745
+=== ui.log ===
+1100 passed
+390 passed
+320 passed
+Verified 36504 BFS boards, controls, indicators, downloads
+=== contrastlog ===
+side 0 upper 1 129 old, new [(9, -5)]
+side 0 upper 2 128 old, new [(11, -7), (11, -5)]
+side 1 upper 1 129 old, new [(7, 5)]
+side 1 upper 2 128 old, new [(9, 5), (9, 7)]

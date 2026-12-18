@@ -1,0 +1,3 @@
+00000 bound 822490 density 0.1992095463 unique 29640 truncated 0 nodes 142402811 time 52.526224
+cases 1 max 822490 truncated 0
+single 822490 / 4124673

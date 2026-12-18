@@ -1,0 +1,4 @@
+multi rules 15 cost 154889464573
+focus rules 5 cost 37880429398 pair entries 1153
+matched endpoint codes 1421248 target checks 74410
+BFS boards 1153 targets 14882 union 200639 table-cell checks 3009585

@@ -1,0 +1,3 @@
+Even cap K=2, six entrances together
+States in output frontiers 321942912 peak 3723436
+Upper bound 49
