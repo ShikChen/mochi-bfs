@@ -2,7 +2,7 @@
 
 [首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [待解問題](OPEN_PROBLEMS.md) · [重現方式](REPRODUCE.md) · [離線互動圖集](index.html)
 
-共 87 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
+共 88 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
 
 ## 01 極限、長寬與指定回合
 
@@ -77,6 +77,7 @@
 | [054](studies/00-timeline/README.md#s054) | [只剩三扇窗，還能拿幾分？](studies/dune/README.md) | [dune](studies/dune/) | — |
 | [055](studies/00-timeline/README.md#s055) | [倒數第 21 步，怎麼看見較遠的路？](studies/stone/README.md) | [stone](studies/stone/) | — |
 | [088](studies/00-timeline/README.md#s088) | [把高分的窗再拼兩次](studies/loft/README.md) | [loft](studies/loft/) | — |
+| [090](studies/00-timeline/README.md#s090) | [缺一角，還能算幾分？](studies/nook/README.md) | [nook](studies/nook/) | [互動圖](studies/nook/nook.html) |
 
 ## 05 接縫與倒數幾步
 

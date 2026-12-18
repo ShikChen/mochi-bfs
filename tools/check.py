@@ -77,18 +77,8 @@ def frames():
     print("Fixed-frame examples verified ", ", ".join(name for _, name, _ in cases))
 
 
-def interval():
-    log = (DATA / "summit/checks.txt").read_text()
-    lo = Fraction(1875540489953098994293643422263, 9248718647319666452716314411088)
-    require(log.count("ratio " + str(lo) + " percent") == 2, "two lower certificates")
-    report = (DATA / "stone/upper-report.txt").read_text()
-    vals = [int(re.search(word + r" bound (\d+)", report)[1])
-            for word in ("missing", "skipped", "listed")]
-    hi = Fraction(max(vals), 8 * 10**9)
-    record = (DATA / "stone/exact-report.txt").read_text().strip()
-    require(record == f"upper {hi}" and hi == Fraction(919958153, 4000000000), "upper report")
-    previous = hi
-    report = (DATA / "loft/upper-report.txt").read_text()
+def overlap(slug, expected):
+    report = (DATA / f"{slug}/upper-report.txt").read_text()
     widths = re.findall(r"^width (\d+) bias (\d+) cap (\d+)$", report, re.M)
     limits = re.findall(r"^missing (\d+) excluded (\d+) listed (\d+) high (\d+)$", report, re.M)
     bounds = re.findall(r"^upper (\d+)/(\d+)$", report, re.M)
@@ -100,13 +90,32 @@ def interval():
         missing, excluded, listed, positive = map(int, scores)
         require(width == n and cap > 0 and 3 * excess <= missing <= bias, "missing corner")
         require(excluded <= bias and (positive > 0) == (listed > bias), "overlap threshold")
+        if slug == "nook" and n >= 6:
+            require(missing == max(3 * excess, 2 * excess + cap), "two or three windows")
+            require(n != 7 or positive == 0, "no positive windows at width seven")
         offset, denominator = 4 * offset + bias, 4 * denominator
         excess = max(0, listed - bias)
         require(tuple(map(int, result)) == (offset + excess, denominator), "overlap bound")
     hi = Fraction(offset + excess, denominator)
-    record = (DATA / "loft/exact-report.txt").read_text().strip()
-    require(record == f"upper {hi}" and hi == Fraction(588413, 2560000), "loft report")
-    require(Fraction(1, 5) < lo < hi < previous < Fraction(23, 100), "interval")
+    record = (DATA / f"{slug}/exact-report.txt").read_text().strip()
+    require(record == f"upper {hi}" and hi == expected, f"{slug} report")
+    return hi
+
+
+def interval():
+    log = (DATA / "summit/checks.txt").read_text()
+    lo = Fraction(1875540489953098994293643422263, 9248718647319666452716314411088)
+    require(log.count("ratio " + str(lo) + " percent") == 2, "two lower certificates")
+    report = (DATA / "stone/upper-report.txt").read_text()
+    vals = [int(re.search(word + r" bound (\d+)", report)[1])
+            for word in ("missing", "skipped", "listed")]
+    hi = Fraction(max(vals), 8 * 10**9)
+    record = (DATA / "stone/exact-report.txt").read_text().strip()
+    require(record == f"upper {hi}" and hi == Fraction(919958153, 4000000000), "upper report")
+    stone = hi
+    previous = overlap("loft", Fraction(588413, 2560000))
+    hi = overlap("nook", Fraction(58827, 256000))
+    require(Fraction(1, 5) < lo < hi < previous < stone < Fraction(23, 100), "interval")
     with localcontext() as ctx:
         ctx.prec = 30
         for k, x in [("lower", lo), ("upper", hi)]:

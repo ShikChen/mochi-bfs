@@ -36,7 +36,8 @@ python3 -B tools/frame.py studies/plume/six0.txt
 |---|---|---|
 | [原賽大盤](studies/flex/README.md) | `(cd studies/flex && bash run.sh)` | 兩張盤面都超過 20%，佇列與位元模擬一致。 |
 | [漸近下界](studies/summit/README.md) | `(cd studies/summit && python3 -B verify.py)` | 兩種第 96 層構造得到相同分數，最後顯示 `All independent checks passed.` |
-| [全域上界](studies/loft/README.md) | `(cd studies/loft && python3 -B verify.py)` | 重新解壓、編譯並枚舉，結果為 `588413/2560000`。 |
+| [逐層拼窗](studies/loft/README.md) | `(cd studies/loft && python3 -B verify.py)` | 重新解壓、編譯並枚舉，結果為 `588413/2560000`。 |
+| [全域上界](studies/nook/README.md) | `python3 -B studies/nook/verify.py` | 比對四份報告，得到 `58827/256000`。加 `--quick` 可只跑三色小圖與報告算術。 |
 | [固定斜框](studies/plume/README.md) | `(cd studies/plume && bash replay.sh)` | `all 2 271357114` 和 `Only optimal first probe [(29, -1)]`。 |
 | [固定斜框的加枝上限](studies/sprout/README.md) | `python3 -B studies/sprout/verify.py` | 實盤 2,160 組，720 個上界全部吻合，依序得到 4、4、5、6、8。 |
 | [放開第 23 回合和外邊](studies/harbor/README.md) | `python3 -B studies/harbor/verify.py` | 144 組上下界相符，20 組繞路可多拿一顆，總數最多 131。加 `--examples` 可只驗盤面和分區。 |
@@ -54,7 +55,9 @@ $$
 
 ### 上界怎麼驗？
 
-[verify.py](studies/loft/verify.py) 會解開兩張整數表，比對實盤、座標與枚舉三份報告。它沿用 [055](studies/stone/README.md) 的 1,847,613,186 種距離標記，重新計算邊長 5、6、7 的費用和上限。只想核對數值時，可讀[完整報告](studies/loft/upper-report.txt)最後三個 `upper`。每多拼一次，分母乘四。最後得到 $29420650000/128000000000=588413/2560000$，即 22.9848828125%。
+[090 的驗證器](studies/nook/verify.py) 解開四張係數表，重跑三色小圖、實盤、座標與完整枚舉。它沿用 [055](studies/stone/README.md) 的 1,847,613,186 種距離標記，重算邊長 5、6、7 的費用和上限，並把 4,741 類帶缺角的 6×6 窗送進下一輪。Apple Silicon 上完整重算約需 8 分鐘，視負載而定。
+
+只想核對數值時，可讀[完整報告](studies/nook/upper-report.txt)最後三個 `upper`。每多拼一次，分母乘四。最後得到 $29413500000/128000000000=58827/256000$，即 22.979296875%。
 
 ### 斜框的 131 顆怎麼驗？
 

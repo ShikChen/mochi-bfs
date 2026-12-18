@@ -3,7 +3,7 @@
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
 <!-- study-nav -->
-**089 · harbor**　[← 088 loft](../loft/README.md) · [研究年表](../00-timeline/README.md#s089)
+**089 · harbor**　[← 088 loft](../loft/README.md) · [研究年表](../00-timeline/README.md#s089) · [090 nook →](../nook/README.md)
 
 建議先讀 [087 sprout](../sprout/README.md)、[081 reed](../reed/README.md)、[080 delta](../delta/README.md)
 <!-- /study-nav -->
