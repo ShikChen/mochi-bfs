@@ -73,6 +73,13 @@ def interval():
     print("Report arithmetic only. See REPRODUCE.md for full verification.")
 
 
+def check_percent_escapes(path, text):
+    """GitHub drops the backslash in a bare $...$ or $$...$$ percentage."""
+    unprotected = re.sub(r"(?ms)^```.*?^```|\$`[^`\n]+`\$", "", text)
+    require(r"\%" not in unprotected,
+            f"{path}: protect TeX percentages with a math fence or $`...`$")
+
+
 def links():
     docs = list(ROOT.glob("*.md")) + list(DATA.glob("*/README.md"))
     index = (ROOT / "INDEX.md").read_text()
@@ -84,6 +91,7 @@ def links():
     count = 0
     for path in docs:
         text = path.read_text()
+        check_percent_escapes(path, text)
         for url in re.findall(r"\]\(([^)\n]+)\)", text):
             parts = urlsplit(url)
             if parts.scheme == "https":
